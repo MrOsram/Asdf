@@ -22,9 +22,9 @@ const TRIAL_TITLES: Record<TrialKey, { jp: string; en: string }> = {
 };
 
 const AVATAR: Record<string, string> = {
-  male: assetUrl("char-male.svg"),
-  female: assetUrl("char-female.svg"),
-  neutral: assetUrl("char-neutral.svg"),
+  male: assetUrl("portrait-male.jpg"),
+  female: assetUrl("portrait-female.jpg"),
+  neutral: assetUrl("portrait-neutral.jpg"),
 };
 
 export function RevealScene() {
@@ -52,7 +52,7 @@ export function RevealScene() {
         animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
         transition={{ duration: 1.5, delay: 0.45, ease }}
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${assetUrl("reveal-summit.svg")})` }}
+        style={{ backgroundImage: `url(${assetUrl("journey-hero.jpg")})` }}
       />
       <motion.div
         initial={{ scaleY: 0, opacity: 0 }}

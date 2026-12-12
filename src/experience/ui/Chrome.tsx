@@ -160,8 +160,13 @@ export function Chrome({ children }: { children: ReactNode }) {
       </aside>
 
       {/* ----------------------------------------------------------- top HUD */}
-      <header className="fixed left-0 top-0 z-30 flex h-12 w-full items-center justify-between border-b border-washi/12 bg-ink/85 px-3 backdrop-blur md:left-16 md:h-[52px] md:w-[calc(100%-4rem)] md:px-6">
-        <div className="flex min-w-0 items-center gap-3">
+      <header className="fixed left-0 top-0 z-30 flex h-12 w-full items-center justify-between border-b border-white/[0.08] bg-ink/80 px-4 shadow-[0_8px_32px_rgba(0,0,0,.12)] backdrop-blur-xl md:left-16 md:h-[52px] md:w-[calc(100%-4rem)] md:px-7">
+        <div className="flex min-w-0 items-center gap-3 md:gap-5">
+          <div className="hidden items-center gap-2.5 sm:flex">
+            <span className="grid h-7 w-7 rotate-45 place-items-center border border-gold/45"><span className="-rotate-45 font-display text-[10px] text-gold">拉</span></span>
+            <span className="smallcaps whitespace-nowrap text-[9px] tracking-[0.2em] text-washi/65">LaLaMoz</span>
+          </div>
+          <span className="hidden h-4 w-px bg-washi/15 sm:block" />
           <span className="font-display text-[11px] tracking-[0.3em] text-shu-bright md:text-xs">
             {chapter.jp}
           </span>

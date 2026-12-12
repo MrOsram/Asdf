@@ -1,86 +1,58 @@
 "use client";
 
 import { assetUrl } from "@/lib/site";
-
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useJourney } from "../JourneyContext";
 import { sfx, unlockAudio } from "@/lib/sfx";
 import { ease } from "../ui/atoms";
 
-const LINES: { who: string; jp: string; text: string }[] = [
-  {
-    who: "Kagemaru",
-    jp: "影丸",
-    text: "Above the cloud line there is a temple that keeps no register of names — only of trials.",
-  },
-  {
-    who: "Kagemaru",
-    jp: "影丸",
-    text: "I am Kagemaru. Long ago I was measured on these same stones, and the measurement was not kind.",
-  },
-  {
-    who: "Kagemaru",
-    jp: "影丸",
-    text: "Four challenges stand between you and your true measure: the hand, the mind, the memory, and the stillness of the heart.",
-  },
-  {
-    who: "Kagemaru",
-    jp: "影丸",
-    text: "They will not flatter you. They will only tell the truth.",
-  },
-  {
-    who: "Kagemaru",
-    jp: "影丸",
-    text: "Step through the gate. Show me who you are.",
-  },
-];
+const LINES = [
+  { who: "Kagemaru", jp: "影丸", text: "Above the cloud line, a temple keeps no record of names — only of the trials you choose to face." },
+  { who: "Kagemaru", jp: "影丸", text: "I am Kagemaru. I once stood where you stand now, certain I already knew my own measure." },
+  { who: "Kagemaru", jp: "影丸", text: "Five trials wait beyond this gate: the hand, the mind, memory, stillness, and sight." },
+  { who: "Kagemaru", jp: "影丸", text: "They will not flatter you. They will give you something more useful: a place to begin." },
+  { who: "Kagemaru", jp: "影丸", text: "Step forward. Your story is yours to write." },
+] as const;
+
+type Phase = "title" | "dialogue" | "invite";
 
 function Typewriter({ text, onDone }: { text: string; onDone: () => void }) {
-  const [n, setN] = useState(0);
+  const [visible, setVisible] = useState(0);
   const doneRef = useRef(false);
-  /* keep the callback in a ref so a new inline arrow never restarts the typing */
-  const cb = useRef(onDone);
-  cb.current = onDone;
+  const callbackRef = useRef(onDone);
+  callbackRef.current = onDone;
 
   useEffect(() => {
-    setN(0);
+    setVisible(0);
     doneRef.current = false;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      setN(text.length);
-      if (!doneRef.current) {
-        doneRef.current = true;
-        cb.current();
-      }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setVisible(text.length);
+      doneRef.current = true;
+      callbackRef.current();
       return;
     }
-    let i = 0;
-    const id = window.setInterval(() => {
-      i += 1;
-      setN(i);
-      if (i >= text.length) {
-        window.clearInterval(id);
+    let index = 0;
+    const timer = window.setInterval(() => {
+      index += 1;
+      setVisible(index);
+      if (index >= text.length) {
+        window.clearInterval(timer);
         if (!doneRef.current) {
           doneRef.current = true;
-          cb.current();
+          callbackRef.current();
         }
       }
-    }, 26);
-    return () => window.clearInterval(id);
+    }, 22);
+    return () => window.clearInterval(timer);
   }, [text]);
 
-  return (
-    <span>
-      {text.slice(0, n)}
-      {n < text.length && <span className="anim-caret text-shu-bright">▌</span>}
-    </span>
-  );
+  return <>{text.slice(0, visible)}{visible < text.length && <span aria-hidden className="anim-caret ml-1 text-gold">▍</span>}</>;
 }
 
 export function IntroScene() {
   const { next } = useJourney();
-  const [phase, setPhase] = useState<"title" | "dialogue" | "invite">("title");
+  const [phase, setPhase] = useState<Phase>("title");
   const [line, setLine] = useState(0);
   const [typed, setTyped] = useState(false);
   const [held, setHeld] = useState(false);
@@ -89,7 +61,7 @@ export function IntroScene() {
   const advance = useCallback(() => {
     if (!typed) return;
     if (line < LINES.length - 1) {
-      setLine((l) => l + 1);
+      setLine((current) => current + 1);
       setTyped(false);
       sfx.tick();
     } else {
@@ -100,7 +72,7 @@ export function IntroScene() {
 
   useEffect(() => {
     if (phase !== "dialogue" || !typed || held) return;
-    holdRef.current = window.setTimeout(advance, 2600);
+    holdRef.current = window.setTimeout(advance, 4500);
     return () => {
       if (holdRef.current) window.clearTimeout(holdRef.current);
     };
@@ -113,188 +85,97 @@ export function IntroScene() {
   };
 
   return (
-    <section className="relative min-h-[calc(100vh-3rem)] w-full overflow-hidden md:min-h-[calc(100vh-52px)]">
-      {/* ---------------------------------------------- environment layers */}
+    <section className="relative isolate min-h-[calc(100svh-3rem)] overflow-hidden bg-ink md:min-h-[calc(100svh-52px)]">
       <motion.div
-        initial={{ scale: 1.16, opacity: 0 }}
-        animate={{ scale: phase === "title" ? 1.16 : 1.04, opacity: 1 }}
-        transition={{ duration: phase === "title" ? 1.4 : 16, ease: "linear" }}
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${assetUrl("intro-gate.svg")})` }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-ink/70" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_40%,transparent_10%,rgba(8,9,11,0.75)_85%)]" />
-
-      {/* drifting fog */}
-      <div
         aria-hidden
-        className="anim-drift absolute -bottom-10 left-0 h-72 w-[130%] bg-[radial-gradient(ellipse_at_50%_100%,rgba(237,228,211,0.14),transparent_70%)] blur-xl"
+        initial={{ scale: 1.08, opacity: 0.55 }}
+        animate={{ scale: phase === "title" ? 1.04 : 1, opacity: 1 }}
+        transition={{ duration: 18, ease: "linear" }}
+        className="absolute inset-0 bg-cover bg-[38%_center] md:bg-center"
+        style={{ backgroundImage: `url(${assetUrl("journey-hero.jpg")})` }}
       />
-      <div
-        aria-hidden
-        className="anim-drift-rev absolute bottom-24 left-0 h-52 w-[130%] bg-[radial-gradient(ellipse_at_40%_100%,rgba(70,104,143,0.18),transparent_70%)] blur-2xl"
-      />
+      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,9,11,.08)_0%,rgba(8,9,11,.14)_30%,rgba(8,9,11,.78)_53%,#08090b_100%)] max-md:bg-[linear-gradient(180deg,rgba(8,9,11,.16)_0%,rgba(8,9,11,.35)_34%,rgba(8,9,11,.93)_76%,#08090b_100%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_25%_45%,transparent_5%,rgba(8,9,11,.42)_75%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-5 border border-white/[0.07] md:inset-8" />
+      <div aria-hidden className="pointer-events-none absolute bottom-8 left-8 top-8 hidden w-px bg-gradient-to-b from-transparent via-gold/40 to-transparent md:block" />
 
-      {/* --------------------------------------------------------- content */}
-      <div className="relative z-10 flex min-h-[calc(100vh-3rem)] flex-col justify-end px-5 pb-10 pt-24 md:min-h-[calc(100vh-52px)] md:px-14 md:pb-16">
-        <AnimatePresence mode="wait">
-          {phase === "title" && (
-            <motion.div
-              key="title"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0, y: -30 }}
-              transition={{ duration: 0.6 }}
-              className="mb-auto pt-10 md:pt-20"
-            >
-              <motion.div
-                initial={{ scaleY: 0 }}
-                animate={{ scaleY: 1 }}
-                transition={{ duration: 0.9, ease }}
-                className="mb-7 h-28 w-px origin-top bg-gradient-to-b from-transparent via-gold to-transparent"
-              />
-              <div className="overflow-hidden">
-                <motion.h1
-                  initial={{ y: "110%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.9, ease, delay: 0.25 }}
-                  className="font-display text-[clamp(3rem,13vw,9rem)] leading-[0.86] font-extrabold tracking-[-0.03em] text-washi"
-                >
-                  LA LA MOZ
-                </motion.h1>
-              </div>
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.9, duration: 0.8 }}
-                className="smallcaps-lg mt-5 text-gold"
-              >
-                The Four Trials · 四つの試練
-              </motion.p>
-              <motion.button
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.15, duration: 0.6, ease }}
-                onClick={begin}
-                className="btn-primary mt-9"
-              >
-                Enter the Gate
-                <span aria-hidden>→</span>
-              </motion.button>
-            </motion.div>
-          )}
-
-          {phase === "dialogue" && (
-            <motion.div
-              key="dialogue"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.5 }}
-              className="max-w-3xl"
-            >
-              <motion.div
-                key={line}
-                initial={{ opacity: 0, x: -18 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, ease }}
-                className="flex items-end gap-4"
-              >
-                {/* mentor portrait chip */}
-                <div className="relative hidden h-24 w-24 shrink-0 overflow-hidden border border-washi/20 sm:block">
-                  <div
-                    className="absolute inset-0 bg-cover bg-[center_18%]"
-                    style={{ backgroundImage: `url(${assetUrl("char-neutral.svg")})` }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent" />
+      <div className="relative mx-auto flex min-h-[calc(100svh-3rem)] max-w-[1600px] items-center px-6 pb-16 pt-20 sm:px-10 md:min-h-[calc(100svh-52px)] md:justify-end md:px-16 lg:px-24">
+        <div className="w-full max-w-[590px] md:mr-[3vw]">
+          <AnimatePresence mode="wait">
+            {phase === "title" && (
+              <motion.div key="title" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.65, ease }}>
+                <div className="mb-7 flex items-center gap-3">
+                  <span className="h-px w-8 bg-shu-bright" />
+                  <span className="smallcaps text-gold-bright">A quiet test of who you are</span>
                 </div>
-
-                <div className="flex-1">
-                  <div className="flex items-center gap-3">
-                    <span className="bg-shu px-2 py-0.5 font-display text-[11px] font-bold tracking-[0.2em] text-white">
-                      {LINES[line].jp}
-                    </span>
-                    <span className="smallcaps text-gold">{LINES[line].who}</span>
-                  </div>
-                  <p
-                    onClick={advance}
-                    className="font-display mt-3 cursor-pointer text-[clamp(1.15rem,2.6vw,1.85rem)] leading-snug text-washi"
-                  >
-                    <Typewriter text={LINES[line].text} onDone={() => setTyped(true)} />
-                    {typed && (
-                      <span className="ml-2 inline-block animate-bounce text-shu-bright">
-                        ▾
-                      </span>
-                    )}
-                  </p>
+                <p className="font-display text-sm tracking-[0.54em] text-washi/65">L A L A M O Z</p>
+                <h1 className="font-display mt-4 text-[clamp(3.25rem,7vw,6.6rem)] font-medium leading-[0.92] tracking-[-0.045em] text-washi">
+                  The art of<br /><span className="text-gold-bright">your measure.</span>
+                </h1>
+                <p className="mt-7 max-w-md text-[15px] leading-7 text-washi/72 md:text-base">
+                  Five small trials. A clearer view of the strengths you carry — and the ones still waiting to emerge.
+                </p>
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <button onClick={begin} className="btn-primary group">
+                    <span>Begin the journey</span>
+                    <span aria-hidden className="text-lg transition-transform group-hover:translate-x-1">↗</span>
+                  </button>
+                  <span className="smallcaps text-washi/45">About 5 minutes · No account</span>
+                </div>
+                <div className="mt-12 flex items-center gap-5 border-t border-washi/15 pt-5">
+                  <div><div className="font-display text-xl text-washi">05</div><div className="smallcaps mt-1 text-[9px] text-washi/45">Trials</div></div>
+                  <span className="h-8 w-px bg-washi/15" />
+                  <div><div className="font-display text-xl text-washi">06</div><div className="smallcaps mt-1 text-[9px] text-washi/45">Attributes</div></div>
+                  <span className="h-8 w-px bg-washi/15" />
+                  <div><div className="font-display text-xl text-washi">01</div><div className="smallcaps mt-1 text-[9px] text-washi/45">Personal profile</div></div>
                 </div>
               </motion.div>
+            )}
 
-              <div className="mt-7 flex items-center gap-5">
-                <div className="flex gap-1.5">
-                  {LINES.map((_, i) => (
-                    <span
-                      key={i}
-                      className={`h-[3px] w-8 transition-colors duration-300 ${
-                        i <= line ? "bg-shu" : "bg-washi/20"
-                      }`}
-                    />
-                  ))}
+            {phase === "dialogue" && (
+              <motion.div key="dialogue" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.45, ease }}>
+                <div className="smallcaps mb-7 text-gold-bright">Before the first step <span className="ml-2 text-washi/40">— A word from your guide</span></div>
+                <motion.div key={line} initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45, ease }} className="border-l border-gold/45 pl-5 sm:pl-8">
+                  <div className="flex items-center gap-3">
+                    <div className="h-12 w-12 overflow-hidden rounded-full border border-gold/35 bg-ink-3 sm:h-14 sm:w-14">
+                      <div className="h-full w-full bg-cover bg-[center_20%]" style={{ backgroundImage: `url(${assetUrl("portrait-neutral.jpg")})` }} />
+                    </div>
+                    <div><div className="smallcaps text-gold">{LINES[line].who}</div><div className="mt-1 font-display text-sm text-washi/50">{LINES[line].jp} <span className="ml-2 font-ui text-xs">Keeper of the pass</span></div></div>
+                  </div>
+                  <p aria-live="polite" className="font-display mt-7 min-h-[8rem] text-[clamp(1.55rem,3.5vw,2.65rem)] leading-[1.32] text-washi">
+                    <Typewriter text={LINES[line].text} onDone={() => setTyped(true)} />
+                  </p>
+                </motion.div>
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-5 border-t border-washi/15 pt-5">
+                  <div className="flex items-center gap-2" aria-label={`Story ${line + 1} of ${LINES.length}`}>
+                    {LINES.map((_, index) => <span key={index} className={`h-1 transition-all duration-500 ${index === line ? "w-8 bg-gold" : index < line ? "w-4 bg-gold/50" : "w-4 bg-washi/15"}`} />)}
+                    <span className="tnum ml-2 text-xs text-washi/45">0{line + 1} / 0{LINES.length}</span>
+                  </div>
+                  <button onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)} onTouchStart={() => setHeld(true)} onTouchEnd={() => setHeld(false)} onClick={() => typed ? advance() : setTyped(true)} className="btn-ghost min-w-36">
+                    {typed ? line === LINES.length - 1 ? "Finish story" : "Continue" : "Reveal line"}
+                    <span aria-hidden>{typed ? "→" : "⌄"}</span>
+                  </button>
                 </div>
-                <button
-                  onMouseEnter={() => setHeld(true)}
-                  onMouseLeave={() => setHeld(false)}
-                  onTouchStart={() => setHeld(true)}
-                  onTouchEnd={() => setHeld(false)}
-                  onClick={() => {
-                    if (typed) advance();
-                    else setTyped(true);
-                  }}
-                  className="smallcaps text-washi-faint transition hover:text-washi"
-                >
-                  {typed ? "Continue ▸" : "Reveal now"}
-                </button>
-              </div>
-            </motion.div>
-          )}
+              </motion.div>
+            )}
 
-          {phase === "invite" && (
-            <motion.div
-              key="invite"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease }}
-              className="max-w-2xl"
-            >
-              <span className="smallcaps text-gold">The gate is open</span>
-              <h2 className="font-display mt-3 text-[clamp(2rem,5vw,3.4rem)] leading-[1.05] font-extrabold">
-                First, you choose <span className="text-shu-bright">who you are</span>.
-              </h2>
-              <p className="mt-4 text-washi-dim">
-                Five minutes. Four trials. One profile that could not belong to anyone
-                else.
-              </p>
-              <button onClick={next} className="btn-primary mt-8">
-                Begin Character Creation
-                <span aria-hidden>→</span>
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            {phase === "invite" && (
+              <motion.div key="invite" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease }}>
+                <div className="mb-7 flex items-center gap-3"><span className="h-px w-8 bg-shu-bright" /><span className="smallcaps text-gold-bright">The gate is open</span></div>
+                <p className="font-display text-sm tracking-[0.36em] text-washi/55">FIVE TRIALS · ONE PERSONAL JOURNEY</p>
+                <h2 className="font-display mt-5 text-[clamp(2.8rem,6vw,5.4rem)] font-medium leading-[0.98] tracking-[-0.035em]">First, choose<br /><span className="text-gold-bright">how you arrive.</span></h2>
+                <p className="mt-6 max-w-md text-base leading-7 text-washi/70">There is no perfect score here. Just your own starting point — and a chance to see it more clearly.</p>
+                <button onClick={next} className="btn-primary group mt-9"><span>Choose your profile</span><span aria-hidden className="text-lg transition-transform group-hover:translate-x-1">↗</span></button>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
 
-      {/* skip */}
-      {phase !== "invite" && (
-        <button
-          onClick={() => {
-            unlockAudio();
-            next();
-          }}
-          className="smallcaps absolute right-4 top-4 z-20 border border-washi/25 bg-ink/60 px-3 py-2 text-washi-dim backdrop-blur transition hover:border-washi/60 hover:text-washi md:right-8 md:top-6"
-        >
-          Skip intro
-        </button>
-      )}
+      <div className="absolute bottom-7 left-8 z-10 hidden items-center gap-3 md:flex">
+        <span className="h-px w-8 bg-washi/40" /><span className="smallcaps text-[9px] text-washi/45">Walk your own path</span>
+      </div>
+      {phase !== "invite" && <button onClick={() => { unlockAudio(); next(); }} className="smallcaps absolute right-8 top-7 z-20 rounded-full border border-white/15 bg-ink/30 px-4 py-2.5 text-[9px] text-washi/70 backdrop-blur-md transition hover:border-gold/50 hover:text-washi">Skip introduction <span aria-hidden className="ml-2">↗</span></button>}
     </section>
   );
 }

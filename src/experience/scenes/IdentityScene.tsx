@@ -20,7 +20,7 @@ const OPTIONS: {
   {
     key: "male",
     avatar: "male",
-    img: assetUrl("char-male.svg"),
+    img: assetUrl("portrait-male.jpg"),
     jp: "男",
     en: "Male",
     desc: "Steady stance, drawn blade — the front-line discipline.",
@@ -28,7 +28,7 @@ const OPTIONS: {
   {
     key: "female",
     avatar: "female",
-    img: assetUrl("char-female.svg"),
+    img: assetUrl("portrait-female.jpg"),
     jp: "女",
     en: "Female",
     desc: "Light on the stone — precision over brute force.",
@@ -36,7 +36,7 @@ const OPTIONS: {
   {
     key: "undisclosed",
     avatar: "neutral",
-    img: assetUrl("char-neutral.svg"),
+    img: assetUrl("portrait-neutral.jpg"),
     jp: "無",
     en: "Prefer not to disclose",
     desc: "The hooded wanderer — identity stays behind the veil.",
