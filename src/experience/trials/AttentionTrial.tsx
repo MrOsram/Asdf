@@ -1,0 +1,331 @@
+"use client";
+
+import { assetUrl } from "@/lib/site";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import { useJourney } from "../JourneyContext";
+import { TrialFrame, type StatRow, type TrialPhase } from "./TrialFrame";
+import { useDrain } from "../ui/atoms";
+import { scoreTrial } from "@/lib/scoring";
+import { sfx } from "@/lib/sfx";
+import type { TrialResult } from "@/lib/types";
+
+/* =========================================================================
+   TRIAL 05 — SELECTIVE ATTENTION (bonus) · "The Unseen Blade"
+   Shadows and sealed targets cross the courtyard together. Strike only the
+   gold seals: a wrong strike or a target you let pass both cost accuracy.
+   25 seconds. Its accuracy and speed feed the Accuracy / Processing Speed
+   axes rather than an axis of their own.
+   ========================================================================= */
+
+const DURATION = 25_000;
+
+type Shade = {
+  id: number;
+  kind: "target" | "decoy";
+  top: number;
+  dur: number;
+  born: number;
+  enterAt: number;
+  dir: 1 | -1;
+  hit: boolean;
+};
+
+export function AttentionTrial() {
+  const { recordTrial, next } = useJourney();
+  const [frame, setFrame] = useState<TrialPhase>("brief");
+  const [result, setResult] = useState<TrialResult | null>(null);
+  const [stats, setStats] = useState<StatRow[]>([]);
+  const [shades, setShades] = useState<Shade[]>([]);
+  const [left, setLeft] = useState(DURATION / 1000);
+
+  const tally = useRef({
+    hits: 0,
+    wrong: 0,
+    missed: 0,
+    lats: [] as number[],
+  });
+  const struckRef = useRef<Set<number>>(new Set());
+  const drainRef = useDrain(DURATION, frame === "play", frame);
+
+  const finish = useCallback(() => {
+    const t = tally.current;
+    const total = t.hits + t.wrong + t.missed;
+    const avg = t.lats.length
+      ? Math.round(t.lats.reduce((a, b) => a + b, 0) / t.lats.length)
+      : 0;
+    const m = {
+      hits: t.hits,
+      wrongTaps: t.wrong,
+      missed: t.missed,
+      accuracyPct: total ? Math.round((t.hits / total) * 100) : 0,
+      avgTapMs: avg,
+      bestTapMs: t.lats.length ? Math.round(Math.min(...t.lats)) : 0,
+      durationMs: DURATION,
+      completed: 1,
+    };
+    const base = { key: "attention" as const, metrics: m, completedAt: Date.now() };
+    const r: TrialResult = { ...base, ...scoreTrial(base) };
+    setStats([
+      { label: "Seals struck", value: `${t.hits}`, tone: "moss" },
+      { label: "Shadows struck by mistake", value: `${t.wrong}`, tone: "shu" },
+      { label: "Seals let pass", value: `${t.missed}`, tone: "shu" },
+      {
+        label: "Average strike latency",
+        value: avg ? `${avg} ms` : "—",
+        hint: "from entering the courtyard to your strike",
+        tone: "gold",
+      },
+      { label: "Fastest strike", value: t.lats.length ? `${m.bestTapMs} ms` : "—" },
+      { label: "Accuracy", value: `${m.accuracyPct}%` },
+      { label: "Targets offered", value: `${total}` },
+      {
+        label: "Outcome",
+        value: m.accuracyPct >= 80 ? "Unseen blade" : m.accuracyPct >= 60 ? "Steady hand" : "Wild swing",
+        tone: "gold",
+      },
+    ]);
+    setResult(r);
+    recordTrial(r);
+    setShades([]);
+    setFrame("debrief");
+  }, [recordTrial]);
+
+  const start = () => {
+    tally.current = { hits: 0, wrong: 0, missed: 0, lats: [] };
+    struckRef.current = new Set();
+    setShades([]);
+    setLeft(DURATION / 1000);
+    setFrame("play");
+  };
+
+  /* ------------------------------------------------------- spawning ----- */
+  useEffect(() => {
+    if (frame !== "play") return;
+    let cancelled = false;
+    let id = 0;
+    let spawnTimer = 0;
+
+    const spawnOne = () => {
+      if (cancelled) return;
+      const dur = 3.0 + Math.random() * 1.7;
+      const isTarget = Math.random() < 0.56;
+      const shade: Shade = {
+        id: id++,
+        kind: isTarget ? "target" : "decoy",
+        top: 14 + Math.random() * 62,
+        dur,
+        born: performance.now(),
+        /* the figure becomes hittable ~14% into its crossing */
+        enterAt: performance.now() + dur * 140,
+        dir: Math.random() < 0.5 ? 1 : -1,
+        hit: false,
+      };
+      setShades((s) => [...s, shade]);
+      spawnTimer = window.setTimeout(spawnOne, 480 + Math.random() * 360);
+    };
+
+    spawnTimer = window.setTimeout(spawnOne, 400);
+
+    const clock = window.setInterval(() => {
+      setLeft((v) => Math.max(0, v - 0.25));
+    }, 250);
+
+    const endTimer = window.setTimeout(() => {
+      if (!cancelled) finish();
+    }, DURATION);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(spawnTimer);
+      window.clearInterval(clock);
+      window.clearTimeout(endTimer);
+    };
+  }, [frame, finish]);
+
+  /* --------------------------------------------------------- actions ---- */
+  const strike = (s: Shade) => {
+    if (s.hit || frame !== "play" || struckRef.current.has(s.id)) return;
+    struckRef.current.add(s.id);
+    const now = performance.now();
+    const t = tally.current;
+    if (s.kind === "target") {
+      t.hits += 1;
+      t.lats.push(Math.max(0, now - s.enterAt));
+      sfx.slice();
+    } else {
+      t.wrong += 1;
+      sfx.buzz();
+    }
+    setShades((list) => list.map((x) => (x.id === s.id ? { ...x, hit: true } : x)));
+    window.setTimeout(() => {
+      setShades((list) => list.filter((x) => x.id !== s.id));
+    }, 460);
+  };
+
+  const expire = (s: Shade) => {
+    if (s.hit) return;
+    if (s.kind === "target") tally.current.missed += 1;
+    setShades((list) => list.filter((x) => x.id !== s.id));
+  };
+
+  return (
+    <TrialFrame
+      index={5}
+      kanji="視"
+      title="The Unseen Blade"
+      subtitle="The courtyard fills with moving shapes. Sealed marks are yours to strike; shadows must be allowed to pass. One wrong strike and your accuracy pays for it."
+      rules={[
+        "Strike only the figures carrying the gold seal.",
+        "Let every shadow pass — striking one is a penalty.",
+        "A seal you let cross the courtyard is counted as a miss.",
+        "Twenty-five seconds, no pauses, no second chances.",
+      ]}
+      measures={["Seals struck", "Wrong strikes", "Missed seals", "Strike latency", "Accuracy"]}
+      image={assetUrl("trial-attention.svg")}
+      phase={frame}
+      onStart={start}
+      result={result}
+      stats={stats}
+      onContinue={() => next()}
+    >
+      {frame === "play" && (
+        <div className="relative h-[calc(100vh-3rem)] overflow-hidden md:h-[calc(100vh-52px)]">
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url(${assetUrl("trial-attention.svg")})` }}
+          />
+          <div className="absolute inset-0 bg-ink/55" />
+
+          {/* HUD */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between p-4 md:p-6">
+            <div className="flex gap-5 md:gap-7">
+              <div>
+                <div className="smallcaps text-gold">Seals</div>
+                <div className="font-display tnum text-3xl font-extrabold text-washi md:text-4xl">
+                  {tally.current.hits}
+                </div>
+              </div>
+              <div>
+                <div className="smallcaps text-washi-faint">Wrong</div>
+                <div
+                  className={`font-display tnum text-3xl font-extrabold md:text-4xl ${
+                    tally.current.wrong ? "text-shu-bright" : "text-washi-dim"
+                  }`}
+                >
+                  {tally.current.wrong}
+                </div>
+              </div>
+              <div>
+                <div className="smallcaps text-washi-faint">Passed</div>
+                <div className="font-display tnum text-3xl font-extrabold text-washi-dim md:text-4xl">
+                  {tally.current.missed}
+                </div>
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="smallcaps text-washi-faint">Time</div>
+              <div
+                className={`font-display tnum text-3xl font-extrabold md:text-4xl ${
+                  left <= 5 ? "text-shu-bright" : "text-washi"
+                }`}
+              >
+                {Math.ceil(left)}s
+              </div>
+            </div>
+          </div>
+
+          {/* drain */}
+          <div className="pointer-events-none absolute inset-x-0 top-[68px] z-30 mx-4 h-[5px] overflow-hidden bg-washi/12 md:mx-6">
+            <div
+              ref={drainRef}
+              className="h-full w-full bg-gradient-to-r from-gold via-shu to-shu-bright"
+              style={{ transformOrigin: "left", transform: "scaleX(1)" }}
+            />
+          </div>
+
+          {/* courtyard */}
+          <div className="absolute inset-0 z-20">
+            <AnimatePresence>
+              {shades.map((s) => (
+                <div
+                  key={s.id}
+                  onPointerDown={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    strike(s);
+                  }}
+                  onAnimationEnd={(e) => {
+                    if (e.target === e.currentTarget) expire(s);
+                  }}
+                  className="absolute left-0 cursor-pointer select-none"
+                  style={{
+                    top: `${s.top}%`,
+                    opacity: s.hit ? 0.1 : 1,
+                    transition: "opacity .42s ease",
+                    animation: `${s.dir === 1 ? "run-across" : "run-across-rev"} ${s.dur}s linear forwards`,
+                    willChange: "transform",
+                    touchAction: "manipulation",
+                  }}
+                  role="button"
+                  aria-label={s.kind === "target" ? "Sealed mark" : "Shadow"}
+                  tabIndex={-1}
+                >
+                  <div style={{ animation: "bob 1.15s ease-in-out infinite alternate" }}>
+                    {s.kind === "target" ? (
+                      <div className="relative grid h-16 w-16 place-items-center border-2 border-gold bg-gradient-to-br from-shu-bright to-shu-deep shadow-[0_0_28px_-4px_rgba(240,101,74,0.9)] md:h-20 md:w-20">
+                        <span className="font-display text-3xl font-extrabold text-white md:text-4xl">
+                          印
+                        </span>
+                        <span className="absolute -bottom-1 smallcaps bg-gold px-1.5 py-0.5 text-[9px] font-bold text-ink">
+                          seal
+                        </span>
+                      </div>
+                    ) : (
+                      <div className="relative h-20 w-14 md:h-24 md:w-16">
+                        <div className="absolute inset-0 rounded-t-full bg-gradient-to-b from-ai-bright/40 via-[#12151b] to-[#05060900] shadow-[inset_0_0_20px_rgba(70,104,143,0.55)]" />
+                        <div className="absolute left-1/2 top-6 h-1.5 w-1.5 -translate-x-2 rounded-full bg-ai-bright/80" />
+                        <div className="absolute left-1/2 top-6 h-1.5 w-1.5 translate-x-1 rounded-full bg-ai-bright/80" />
+                      </div>
+                    )}
+                  </div>
+                  {s.hit && (
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute inset-0 grid place-items-center"
+                      style={{ animation: "slash-pop .45s ease-out forwards" }}
+                    >
+                      <span
+                        className="block h-24 w-[3px] rotate-45"
+                        style={{
+                          background:
+                            s.kind === "target"
+                              ? "linear-gradient(180deg,transparent,#fff,transparent)"
+                              : "linear-gradient(180deg,transparent,#f0654a,transparent)",
+                          boxShadow:
+                            s.kind === "target"
+                              ? "0 0 18px #eccd87"
+                              : "0 0 18px #f0654a",
+                        }}
+                      />
+                    </span>
+                  )}
+                </div>
+              ))}
+            </AnimatePresence>
+          </div>
+
+          <div className="pointer-events-none absolute inset-x-0 bottom-5 z-30 text-center">
+            <span className="smallcaps text-washi">
+              Strike the <span className="text-gold-bright">seals</span> · let the{" "}
+              <span className="text-ai-bright">shadows</span> pass
+            </span>
+          </div>
+        </div>
+      )}
+    </TrialFrame>
+  );
+}
+
+
