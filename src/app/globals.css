@@ -1,0 +1,445 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   LALAMOZ — DESIGN SYSTEM
+   Art direction: "Sumi & Vermillion" — dark ukiyo-e cinema × premium game HUD.
+   Surface is lacquered ink (a temple at night), never pure black; the light
+   source in this world is lantern fire (vermillion) and gold leaf.
+   ========================================================================= */
+
+@theme {
+  /* --- surface: lacquer & ink --- */
+  --color-ink: #08090b;
+  --color-ink-2: #0e1116;
+  --color-ink-3: #161a21;
+  --color-ink-4: #20252e;
+
+  /* --- washi (paper) neutrals: warm, never grey --- */
+  --color-washi: #ede4d3;
+  --color-washi-dim: #a49b8a;
+  --color-washi-faint: #6f695d;
+
+  /* --- shu-iro: vermillion, the lantern flame --- */
+  --color-shu: #d8452f;
+  --color-shu-bright: #f0654a;
+  --color-shu-deep: #8e2a1c;
+
+  /* --- gold leaf --- */
+  --color-gold: #c9a44c;
+  --color-gold-bright: #eccd87;
+
+  /* --- ai (indigo), the night --- */
+  --color-ai: #22344f;
+  --color-ai-bright: #46688f;
+
+  /* --- matcha: success / correct --- */
+  --color-moss: #7f9160;
+
+  --font-display: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho",
+    Georgia, serif;
+  --font-ui: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic",
+    system-ui, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-washi);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+}
+
+::selection {
+  background: var(--color-shu);
+  color: #fff;
+}
+
+/* ---------------------------------------------------------------- type ---- */
+/* Declared inside the components layer so Tailwind utilities (utilities
+   layer) can still override size/colour on top of them. */
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-ui {
+    font-family: var(--font-ui);
+  }
+
+  /* tracked small caps: the voice of every HUD label in this product */
+  .smallcaps {
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  .smallcaps-lg {
+    text-transform: uppercase;
+    letter-spacing: 0.36em;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+  .tategaki {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+}
+
+/* ------------------------------------------------------------- surfaces --- */
+.grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.42'/></svg>");
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+}
+
+.vignette {
+  background: radial-gradient(
+    ellipse 120% 90% at 50% 45%,
+    transparent 35%,
+    rgba(4, 5, 7, 0.55) 78%,
+    rgba(4, 5, 7, 0.92) 100%
+  );
+}
+
+.hairline {
+  border: 1px solid color-mix(in srgb, var(--color-washi) 14%, transparent);
+}
+
+.panel {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-ink-3) 92%, transparent),
+      color-mix(in srgb, var(--color-ink-2) 96%, transparent)
+    );
+  border: 1px solid color-mix(in srgb, var(--color-washi) 13%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-washi) 6%, transparent),
+    0 24px 60px -30px rgba(0, 0, 0, 0.9);
+}
+
+/* diagonal cut corner — the blade signature used on every primary panel */
+.cut-tr {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% 100%,
+    0 100%
+  );
+}
+.cut-bl {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    18px 100%,
+    0 calc(100% - 18px)
+  );
+}
+
+/* -------------------------------------------------------------- motion ---- */
+@keyframes drift-x {
+  0% {
+    transform: translate3d(-6%, 0, 0);
+  }
+  100% {
+    transform: translate3d(6%, 0, 0);
+  }
+}
+@keyframes drift-x-rev {
+  0% {
+    transform: translate3d(5%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-5%, 0, 0);
+  }
+}
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(-14vw, 108vh, 0) rotate(560deg);
+    opacity: 0;
+  }
+}
+@keyframes ember {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-120px) scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes seal-in {
+  0% {
+    transform: scale(1.9) rotate(-14deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.94) rotate(-7deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-8deg);
+    opacity: 1;
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+@keyframes caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+@keyframes run-across {
+  from {
+    transform: translate3d(-18vw, 0, 0);
+  }
+  to {
+    transform: translate3d(114vw, 0, 0);
+  }
+}
+@keyframes run-across-rev {
+  from {
+    transform: translate3d(114vw, 0, 0);
+  }
+  to {
+    transform: translate3d(-18vw, 0, 0);
+  }
+}
+@keyframes bob {
+  from {
+    transform: translateY(-11px);
+  }
+  to {
+    transform: translateY(11px);
+  }
+}
+@keyframes slash-pop {
+  0% {
+    transform: scale(0.4) rotate(-30deg);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1.15) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.6) rotate(10deg);
+    opacity: 0;
+  }
+}
+
+.anim-drift {
+  animation: drift-x 26s ease-in-out infinite alternate;
+}
+.anim-drift-rev {
+  animation: drift-x-rev 32s ease-in-out infinite alternate;
+}
+.anim-petal {
+  animation: petal-fall linear infinite;
+}
+.anim-breathe {
+  animation: breathe 4.5s ease-in-out infinite;
+}
+.anim-caret {
+  animation: caret 1s steps(1) infinite;
+}
+.anim-seal {
+  animation: seal-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ------------------------------------------------------------- controls --- */
+.btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.9rem 2.2rem;
+  background: linear-gradient(180deg, #e5573d, var(--color-shu));
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+  transition:
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.18s ease,
+    box-shadow 0.18s ease;
+  box-shadow: 0 12px 34px -18px rgba(216, 69, 47, 0.9);
+}
+.btn-primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+.btn-primary:active {
+  transform: translateY(0) scale(0.985);
+}
+.btn-primary:disabled {
+  opacity: 0.4;
+  filter: grayscale(0.6);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.8rem;
+  border: 1px solid color-mix(in srgb, var(--color-washi) 26%, transparent);
+  color: var(--color-washi);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+  background: color-mix(in srgb, var(--color-ink-2) 70%, transparent);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-ghost:hover {
+  background: color-mix(in srgb, var(--color-washi) 10%, transparent);
+  border-color: color-mix(in srgb, var(--color-washi) 52%, transparent);
+  transform: translateY(-2px);
+}
+.btn-ghost:active {
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-bright);
+  outline-offset: 3px;
+}
+
+/* --- slider: a bamboo measuring rod --- */
+input[type="range"].rod {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 34px;
+  background: transparent;
+  cursor: ew-resize;
+}
+input[type="range"].rod::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-gold) 70%, transparent),
+    color-mix(in srgb, var(--color-shu) 65%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--color-washi) 18%, transparent);
+}
+input[type="range"].rod::-moz-range-track {
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-gold) 70%, transparent),
+    color-mix(in srgb, var(--color-shu) 65%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--color-washi) 18%, transparent);
+}
+input[type="range"].rod::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 34px;
+  margin-top: -15px;
+  background: linear-gradient(180deg, var(--color-washi), #c3b9a5);
+  border: 1px solid #05060700;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.7),
+    0 8px 18px -8px rgba(0, 0, 0, 0.9);
+}
+input[type="range"].rod::-moz-range-thumb {
+  width: 18px;
+  height: 34px;
+  border-radius: 0;
+  background: linear-gradient(180deg, var(--color-washi), #c3b9a5);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7);
+}
+
+/* --- scrollbars --- */
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-track {
+  background: #0b0d11;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2a303a;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-shu-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-drift,
+  .anim-drift-rev,
+  .anim-petal,
+  .anim-breathe,
+  .anim-seal {
+    animation: none !important;
+  }
+}

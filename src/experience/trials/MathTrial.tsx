@@ -1,0 +1,429 @@
+"use client";
+
+import { assetUrl } from "@/lib/site";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useJourney } from "../JourneyContext";
+import { TrialFrame, type StatRow, type TrialPhase } from "./TrialFrame";
+import { useDrain } from "../ui/atoms";
+import { scoreTrial } from "@/lib/scoring";
+import { sfx } from "@/lib/sfx";
+import type { TrialResult } from "@/lib/types";
+
+/* =========================================================================
+   TRIAL 02 — MATHEMATICAL INTELLIGENCE · "Mind of the Strategist"
+   Six generated questions: 2 easy, 2 medium, 2 hard. Every sum is valid by
+   construction (division is exact, subtraction stays positive), each has a
+   hard time budget and four options. A wrong or timed-out answer never
+   blocks progression — you always advance.
+   ========================================================================= */
+
+type Level = 1 | 2 | 3;
+
+interface Q {
+  text: string;
+  answer: number;
+  options: number[];
+  level: Level;
+  budget: number;
+}
+
+const BUDGET: Record<Level, number> = { 1: 15000, 2: 12000, 3: 10000 };
+const LEVEL_NAME: Record<Level, string> = { 1: "Easy", 2: "Medium", 3: "Hard" };
+const LEVEL_JP: Record<Level, string> = { 1: "易", 2: "中", 3: "難" };
+
+const ri = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = <T,>(xs: T[]): T => xs[Math.floor(Math.random() * xs.length)];
+
+function shuffle<T>(xs: T[]): T[] {
+  const a = [...xs];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildOptions(answer: number, level: Level): number[] {
+  const set = new Set<number>([answer]);
+  const mag = Math.max(2, Math.round(Math.abs(answer) * (level === 1 ? 0.2 : 0.13)));
+  const cands = shuffle([
+    answer - mag,
+    answer + mag,
+    answer + mag * 2,
+    answer - mag * 2,
+    answer + mag * 3,
+    answer - mag * 3,
+    answer + 1,
+    answer - 1,
+    answer + mag + 3,
+  ]);
+  for (const c of cands) {
+    if (set.size >= 4) break;
+    if (c !== answer && c >= 0) set.add(c);
+  }
+  let g = 1;
+  while (set.size < 4) set.add(answer + mag * (3 + g++));
+  return shuffle([...set]);
+}
+
+function makeQuestion(level: Level): Q {
+  let text = "";
+  let answer = 0;
+
+  if (level === 1) {
+    if (Math.random() < 0.5) {
+      const a = ri(12, 89);
+      const b = ri(4, 39);
+      text = `${a} + ${b}`;
+      answer = a + b;
+    } else {
+      const a = ri(40, 99);
+      const b = ri(5, a - 6);
+      text = `${a} − ${b}`;
+      answer = a - b;
+    }
+  } else if (level === 2) {
+    if (Math.random() < 0.5) {
+      const a = ri(6, 15);
+      const b = ri(4, 12);
+      text = `${a} × ${b}`;
+      answer = a * b;
+    } else {
+      const b = ri(3, 12);
+      const q = ri(4, 15);
+      text = `${b * q} ÷ ${b}`;
+      answer = q;
+    }
+  } else {
+    const mode = pick(["mul-add", "group", "mul-sub"]);
+    if (mode === "mul-add") {
+      const a = ri(7, 15);
+      const b = ri(6, 14);
+      const c = ri(4, 45);
+      text = `${a} × ${b} + ${c}`;
+      answer = a * b + c;
+    } else if (mode === "group") {
+      const a = ri(12, 38);
+      const b = ri(9, 30);
+      const c = ri(3, 9);
+      text = `(${a} + ${b}) × ${c}`;
+      answer = (a + b) * c;
+    } else {
+      const a = ri(9, 18);
+      const b = ri(6, 14);
+      const c = ri(3, a * b - 8);
+      text = `${a} × ${b} − ${c}`;
+      answer = a * b - c;
+    }
+  }
+
+  return { text, answer, options: buildOptions(answer, level), level, budget: BUDGET[level] };
+}
+
+function makeSet(): Q[] {
+  return [
+    makeQuestion(1),
+    makeQuestion(1),
+    makeQuestion(2),
+    makeQuestion(2),
+    makeQuestion(3),
+    makeQuestion(3),
+  ];
+}
+
+export function MathTrial() {
+  const { recordTrial, next } = useJourney();
+  const [phase, setPhase] = useState<TrialPhase>("brief");
+  const [result, setResult] = useState<TrialResult | null>(null);
+  const [stats, setStats] = useState<StatRow[]>([]);
+  const [questions, setQuestions] = useState<Q[]>([]);
+  const [qi, setQi] = useState(0);
+  const [chosen, setChosen] = useState<number | null>(null);
+  const [timedOut, setTimedOut] = useState(false);
+  const [answered, setAnswered] = useState(false);
+
+  const tally = useRef({ correct: 0, incorrect: 0, timeouts: 0, msSum: 0, msCount: 0, speedSum: 0, bestLevel: 0, answered: 0 });
+  const startRef = useRef(0);
+  const timerRef = useRef<number | null>(null);
+
+  const start = () => {
+    tally.current = {
+      correct: 0,
+      incorrect: 0,
+      timeouts: 0,
+      msSum: 0,
+      msCount: 0,
+      speedSum: 0,
+      bestLevel: 0,
+      answered: 0,
+    };
+    setQuestions(makeSet());
+    setQi(0);
+    setChosen(null);
+    setTimedOut(false);
+    setAnswered(false);
+    setPhase("play");
+  };
+
+  const finish = useCallback(() => {
+    const t = tally.current;
+    const m = {
+      correct: t.correct,
+      incorrect: t.incorrect,
+      answered: t.answered,
+      timedOut: t.timeouts,
+      avgMs: t.msCount ? Math.round(t.msSum / t.msCount) : 0,
+      speedSumPct: Math.round(t.speedSum),
+      accuracyPct: Math.round((t.correct / 6) * 100),
+      maxLevelCompleted: t.bestLevel,
+    };
+    const base = { key: "math" as const, metrics: m, completedAt: Date.now() };
+    const r: TrialResult = { ...base, ...scoreTrial(base) };
+    setStats([
+      { label: "Correct answers", value: `${m.correct} / 6`, tone: "moss" },
+      { label: "Incorrect or timed out", value: `${m.incorrect}`, tone: "shu" },
+      {
+        label: "Average response",
+        value: m.avgMs ? `${m.avgMs} ms` : "—",
+        hint: "timed-out questions excluded from the mean",
+        tone: "gold",
+      },
+      { label: "Accuracy", value: `${m.accuracyPct}%` },
+      {
+        label: "Highest difficulty cleared",
+        value: m.maxLevelCompleted
+          ? `${LEVEL_NAME[m.maxLevelCompleted as Level]} ${LEVEL_JP[m.maxLevelCompleted as Level]}`
+          : "—",
+        tone: "gold",
+      },
+      { label: "Questions timed out", value: `${m.timedOut}` },
+      { label: "Difficulty mix", value: "2 easy · 2 medium · 2 hard" },
+      { label: "Questions seen", value: "6" },
+    ]);
+    setResult(r);
+    recordTrial(r);
+    setPhase("debrief");
+  }, [recordTrial]);
+
+  const clearTimer = () => {
+    if (timerRef.current) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  };
+
+  const drainRef = useDrain(
+    questions[qi]?.budget ?? 15000,
+    phase === "play" && !answered,
+    qi
+  );
+
+  const advance = useCallback(() => {
+    if (qi + 1 >= 6) {
+      finish();
+      return;
+    }
+    setQi((i) => i + 1);
+    setChosen(null);
+    setTimedOut(false);
+    setAnswered(false);
+    sfx.tick();
+  }, [qi, finish]);
+
+  /* question clock */
+  useEffect(() => {
+    if (phase !== "play" || answered) return;
+    const q = questions[qi];
+    if (!q) return;
+    startRef.current = performance.now();
+    timerRef.current = window.setTimeout(() => {
+      const t = tally.current;
+      t.timeouts += 1;
+      t.incorrect += 1;
+      t.answered += 1;
+      setTimedOut(true);
+      setAnswered(true);
+      sfx.buzz();
+      window.setTimeout(advance, 1500);
+    }, q.budget);
+    return clearTimer;
+  }, [phase, qi, questions, answered, advance]);
+
+  const answer = (v: number) => {
+    if (answered) return;
+    clearTimer();
+    const q = questions[qi];
+    const ms = Math.round(performance.now() - startRef.current);
+    const t = tally.current;
+    t.answered += 1;
+    t.speedSum += Math.max(0, (1 - ms / q.budget) * 100);
+    t.msSum += ms;
+    t.msCount += 1;
+    if (v === q.answer) {
+      t.correct += 1;
+      if (q.level > t.bestLevel) t.bestLevel = q.level;
+      sfx.chime();
+    } else {
+      t.incorrect += 1;
+      sfx.buzz();
+    }
+    setChosen(v);
+    setAnswered(true);
+    window.setTimeout(advance, 1150);
+  };
+
+  const q = questions[qi];
+
+  return (
+    <TrialFrame
+      index={2}
+      kanji="算"
+      title="Mind of the Strategist"
+      subtitle="Six problems on the strategist's table — two gentle, two sharp, two lethal. The candle burns down on each one. Answer and move on; a wrong stroke never stops the duel."
+      rules={[
+        "Six questions: 2 easy, 2 medium, 2 hard, in that order.",
+        "Easy 15 s · Medium 12 s · Hard 10 s per question.",
+        "Pick one of four answers — wrong and timeout both advance you.",
+        "Speed is recorded alongside accuracy, so hurry but do not guess blindly.",
+      ]}
+      measures={["Correct", "Incorrect", "Avg response", "Accuracy", "Max difficulty"]}
+      image={assetUrl("trial-strategist.svg")}
+      phase={phase}
+      onStart={start}
+      result={result}
+      stats={stats}
+      onContinue={() => next()}
+    >
+      {phase === "play" && q && (
+        <div className="relative min-h-[calc(100vh-3rem)] md:min-h-[calc(100vh-52px)]">
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url(${assetUrl("trial-strategist.svg")})` }}
+          />
+          <div className="absolute inset-0 bg-ink/78" />
+
+          <div className="relative mx-auto flex min-h-[calc(100vh-3rem)] max-w-4xl flex-col justify-center px-5 py-10 md:min-h-[calc(100vh-52px)] md:px-10">
+            {/* progress + timer */}
+            <div className="flex items-end justify-between gap-6">
+              <div>
+                <div className="smallcaps text-gold">
+                  Question {qi + 1} of 6 · {LEVEL_NAME[q.level]} {LEVEL_JP[q.level]}
+                </div>
+                <div className="mt-2 flex gap-1.5">
+                  {Array.from({ length: 6 }, (_, i) => (
+                    <span
+                      key={i}
+                      className={`h-1.5 w-8 ${
+                        i < qi
+                          ? "bg-gold"
+                          : i === qi
+                            ? "bg-shu"
+                            : "bg-washi/18"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+              <div className="text-right">
+                <div className="smallcaps text-washi-faint">Window</div>
+                <div className="font-display tnum text-2xl font-bold text-washi">
+                  {(q.budget / 1000).toFixed(0)}s
+                </div>
+              </div>
+            </div>
+
+            {/* burning-down candle bar */}
+            <div className="relative mt-3 h-[6px] w-full overflow-hidden bg-washi/12">
+              <div
+                ref={drainRef}
+                className="absolute inset-0 h-full w-full bg-gradient-to-r from-gold via-shu to-shu-bright"
+                style={{ transformOrigin: "left", transform: "scaleX(1)" }}
+              />
+            </div>
+
+            {/* the problem */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={qi}
+                initial={{ opacity: 0, y: 24, filter: "blur(6px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                exit={{ opacity: 0, y: -18, filter: "blur(6px)" }}
+                transition={{ duration: 0.4 }}
+                className="mt-10"
+              >
+                <div className="font-display tnum text-center text-[clamp(2.8rem,10vw,6rem)] leading-none font-extrabold text-washi">
+                  {q.text}
+                  <span className="ml-4 text-shu-bright">=</span>
+                </div>
+
+                <div className="mt-10 grid grid-cols-2 gap-3 md:gap-4">
+                  {q.options.map((opt) => {
+                    const isChosen = chosen === opt;
+                    const isRight = answered && opt === q.answer;
+                    const revealWrong = answered && isChosen && opt !== q.answer;
+                    return (
+                      <button
+                        key={opt}
+                        onClick={() => answer(opt)}
+                        disabled={answered}
+                        className={`font-display tnum relative border py-5 text-2xl font-bold transition-all duration-200 md:py-7 md:text-4xl ${
+                          isRight
+                            ? "border-gold bg-gold/20 text-gold-bright"
+                            : revealWrong
+                              ? "border-shu bg-shu/20 text-shu-bright"
+                              : answered
+                                ? "border-washi/12 text-washi-faint"
+                                : "border-washi/22 bg-ink-2/80 text-washi hover:-translate-y-1 hover:border-gold hover:bg-ink-3"
+                        }`}
+                      >
+                        {opt}
+                        {isRight && (
+                          <span className="smallcaps absolute right-3 top-2 text-gold">✓</span>
+                        )}
+                        {revealWrong && (
+                          <span className="smallcaps absolute right-3 top-2 text-shu-bright">✕</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-7 text-center">
+                  <AnimatePresence>
+                    {answered && (
+                      <motion.span
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0 }}
+                        className={`smallcaps-lg ${
+                          timedOut
+                            ? "text-shu-bright"
+                            : chosen === q.answer
+                              ? "text-gold-bright"
+                              : "text-shu-bright"
+                        }`}
+                      >
+                        {timedOut
+                          ? "The candle went out"
+                          : chosen === q.answer
+                            ? "Correct stroke"
+                            : `Answer: ${q.answer}`}
+                      </motion.span>
+                    )}
+                    {!answered && (
+                      <span className="smallcaps text-washi-faint">
+                        choose your answer
+                      </span>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+      )}
+    </TrialFrame>
+  );
+}
