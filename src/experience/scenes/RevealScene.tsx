@@ -14,12 +14,12 @@ import { achievementsFor } from "@/lib/achievements";
 import { sfx } from "@/lib/sfx";
 import type { TrialKey } from "@/lib/types";
 
-const TRIAL_TITLES: Record<TrialKey, { jp: string; fa: string }> = {
-  reaction: { jp: "果", fa: "میوه و سایه" },
-  math: { jp: "算", fa: "ذهن راهبردی" },
-  memory: { jp: "記", fa: "معبد حافظه" },
-  focus: { jp: "心", fa: "تمرکز ذهن" },
-  attention: { jp: "視", fa: "تیغهٔ نادیدنی" },
+const TRIAL_TITLES: Record<TrialKey, { fa: string }> = {
+  reaction: { fa: "میوه و سایه" },
+  math: { fa: "ذهن راهبردی" },
+  memory: { fa: "معبد حافظه" },
+  focus: { fa: "تمرکز ذهن" },
+  attention: { fa: "تیغهٔ نادیدنی" },
 };
 
 const AVATAR: Record<string, string> = {
@@ -74,10 +74,10 @@ export function RevealScene() {
           className="max-w-3xl"
         >
           <div className="flex items-baseline gap-4">
-            <span className="font-display text-3xl text-shu md:text-4xl">開</span>
+            <span className="font-display text-3xl text-shu md:text-4xl">ن</span>
             <span className="smallcaps text-gold">جمع‌بندی مسیر · نتیجهٔ آزمون‌ها</span>
           </div>
-          <h1 className="font-display mt-3 text-[clamp(2.2rem,6vw,4.4rem)] leading-[1.02] font-extrabold text-washi">
+          <h1 className="font-display mt-3 text-[clamp(2.2rem,6vw,4.4rem)] leading-[1.18] font-extrabold text-washi">
             این تصویرِ امروز توئه.
           </h1>
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-washi-dim md:text-base">
@@ -85,7 +85,7 @@ export function RevealScene() {
               ? "هر شش مهارت از روی آزمون‌هایی که انجام دادی حساب شدن؛ چیزی رو حدس نزدیم."
               : `${faDigits(present)} تا از ۶ مهارت اندازه‌گیری شدن. برای آزمون‌هایی که انجام ندادی، امتیازی نساختیم.`}
           </p>
-          <div className="mt-6 h-px w-full max-w-xl bg-gradient-to-r from-shu via-gold/60 to-transparent" />
+          <div className="mt-6 h-px w-full max-w-xl bg-gradient-to-l from-shu via-gold/60 to-transparent" />
         </motion.div>
 
         {/* --------------------------------------------------- radar + card */}
@@ -149,8 +149,8 @@ export function RevealScene() {
                 className="panel cut-bl p-5"
               >
                 <div className="flex items-baseline gap-3">
-                  <span className="font-display text-2xl text-shu">{t.jp}</span>
-                  <span className="smallcaps text-washi-faint">آزمون {faDigits(i + 1)}</span>
+                  <span className="font-display text-2xl text-shu">{faDigits(i + 1)}</span>
+                  <span className="smallcaps text-washi-faint">آزمون</span>
                 </div>
                 <div className="font-display mt-1 text-lg font-bold text-washi">
                   {t.fa}

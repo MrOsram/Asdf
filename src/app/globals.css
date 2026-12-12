@@ -36,7 +36,7 @@
   /* --- matcha: success / correct --- */
   --color-moss: #7f9160;
 
-  --font-display: "Shippori Mincho B1", "Vazirmatn Variable", Tahoma, serif;
+  --font-display: "Vazirmatn Variable", Tahoma, sans-serif;
   --font-ui: "Vazirmatn Variable", Tahoma, system-ui, sans-serif;
 }
 
@@ -89,10 +89,34 @@ body {
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum" 1;
   }
-  .tategaki {
-    writing-mode: vertical-rl;
-    text-orientation: mixed;
-  }
+}
+
+/* Persian typography: Latin small-caps tracking does not suit connected Persian script. */
+html[lang="fa"] .smallcaps,
+html[lang="fa"] .smallcaps-lg {
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.7;
+}
+
+html[lang="fa"] .smallcaps {
+  font-size: 0.75rem;
+}
+
+html[lang="fa"] .smallcaps-lg {
+  font-size: 0.9rem;
+}
+
+html[lang="fa"] .font-display {
+  letter-spacing: normal;
+}
+
+html[lang="fa"] .btn-primary,
+html[lang="fa"] .btn-ghost {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.9rem;
+  line-height: 1.55;
 }
 
 /* ------------------------------------------------------------- surfaces --- */
@@ -375,8 +399,9 @@ input[type="range"].rod {
 }
 input[type="range"].rod::-webkit-slider-runnable-track {
   height: 6px;
+  direction: rtl;
   background: linear-gradient(
-    90deg,
+    270deg,
     color-mix(in srgb, var(--color-gold) 70%, transparent),
     color-mix(in srgb, var(--color-shu) 65%, transparent)
   );
@@ -384,8 +409,9 @@ input[type="range"].rod::-webkit-slider-runnable-track {
 }
 input[type="range"].rod::-moz-range-track {
   height: 6px;
+  direction: rtl;
   background: linear-gradient(
-    90deg,
+    270deg,
     color-mix(in srgb, var(--color-gold) 70%, transparent),
     color-mix(in srgb, var(--color-shu) 65%, transparent)
   );

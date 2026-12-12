@@ -84,7 +84,7 @@ export function RegisterScene() {
       <div className="relative mx-auto grid max-w-6xl gap-10 px-5 py-12 md:px-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]">
         <div>
           <StageHeading
-            kanji="名"
+            kanji="پ"
             kicker="پایان مسیر · ۰۵"
             title="پروفایلت رو بساز."
             lead="یه اسم برای پروفایلت انتخاب کن. شمارهٔ همراه کاملاً اختیاریه؛ بدون اون هم می‌تونی مسیر رو تموم کنی."
@@ -125,7 +125,7 @@ export function RegisterScene() {
             />
 
             <div className="mt-4 flex items-start gap-3 border border-white/[0.07] bg-white/[0.025] p-4">
-              <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border border-gold/30 text-xs text-gold" aria-hidden>i</span>
+              <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border border-gold/30 text-xs text-gold" aria-hidden="true"><svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="currentColor"/></svg></span>
               <p className="text-xs leading-relaxed text-washi-dim">
                 <span className="font-semibold text-washi">اطلاعاتت پیش خودت می‌مونه.</span>{" "}
                 شماره اختیاریه و فقط توی همین نشست مرورگر ذخیره می‌شه؛ نه پیامکی میاد، نه اطلاعاتی جایی فرستاده می‌شه.
@@ -134,10 +134,10 @@ export function RegisterScene() {
 
             {error && (
               <motion.p
-                initial={{ opacity: 0, x: -8 }}
+                initial={{ opacity: 0, x: 8 }}
                 animate={{ opacity: 1, x: 0 }}
                 role="alert"
-                className="mt-4 border-l-2 border-shu bg-shu/10 px-3 py-2 text-sm text-shu-bright"
+                className="mt-4 border-r-2 border-shu bg-shu/10 px-3 py-2 text-sm text-shu-bright"
               >
                 {error}
               </motion.p>
@@ -208,7 +208,7 @@ export function SealedScene() {
           transition={{ duration: 0.7, ease }}
           className="text-center"
         >
-          <div className="smallcaps text-gold">پروفایلت آماده‌ست · 完了</div>
+          <div className="smallcaps text-gold">پروفایلت آماده‌ست</div>
           <h1 className="font-display mt-3 text-[clamp(2rem,6vw,4rem)] leading-tight font-extrabold">
             خب {state.displayName}، مسیرت رو تموم کردی!
           </h1>

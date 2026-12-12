@@ -7,19 +7,19 @@ import { STAGE_FLOW, type Stage } from "@/lib/types";
 import { useJourney } from "../JourneyContext";
 import { sfx, setMuted, isMuted, unlockAudio } from "@/lib/sfx";
 
-const CHAPTERS: Record<Stage, { jp: string; fa: string }> = {
-  intro: { jp: "آغاز", fa: "دروازهٔ شروع" },
-  identity: { jp: "هویت", fa: "انتخاب شخصیت" },
-  height: { jp: "قد", fa: "اندازهٔ قد" },
-  weight: { jp: "وزن", fa: "اندازهٔ وزن" },
-  reaction: { jp: "واکنش", fa: "آزمون واکنش" },
-  math: { jp: "محاسبه", fa: "آزمون حساب‌وکتاب" },
-  memory: { jp: "حافظه", fa: "آزمون حافظه" },
-  focus: { jp: "تمرکز", fa: "آزمون تمرکز" },
-  attention: { jp: "دقت", fa: "آزمون توجه" },
-  reveal: { jp: "نتیجه", fa: "جمع‌بندی مسیر" },
-  register: { jp: "پروفایل", fa: "ثبت مشخصات" },
-  sealed: { jp: "پایان", fa: "پروفایل تو" },
+const CHAPTERS: Record<Stage, { short: string; fa: string }> = {
+  intro: { short: "آغاز", fa: "دروازهٔ شروع" },
+  identity: { short: "هویت", fa: "انتخاب شخصیت" },
+  height: { short: "قد", fa: "اندازهٔ قد" },
+  weight: { short: "وزن", fa: "اندازهٔ وزن" },
+  reaction: { short: "واکنش", fa: "آزمون واکنش" },
+  math: { short: "محاسبه", fa: "آزمون حساب‌وکتاب" },
+  memory: { short: "حافظه", fa: "آزمون حافظه" },
+  focus: { short: "تمرکز", fa: "آزمون تمرکز" },
+  attention: { short: "دقت", fa: "آزمون توجه" },
+  reveal: { short: "نتیجه", fa: "جمع‌بندی مسیر" },
+  register: { short: "پروفایل", fa: "ثبت مشخصات" },
+  sealed: { short: "پایان", fa: "پروفایل تو" },
 };
 
 const TRIAL_STAGES: Stage[] = ["reaction", "math", "memory", "focus", "attention"];
@@ -54,12 +54,12 @@ export function Chrome({ children }: { children: ReactNode }) {
 
       <aside className="fixed right-0 top-0 z-30 hidden h-full w-16 flex-col items-center justify-between border-l border-white/[0.08] bg-ink-2/75 py-4 backdrop-blur-sm md:flex">
         <button onClick={() => go("intro")} className="group flex flex-col items-center gap-3" title="برگشت به دروازهٔ شروع">
-          <span className="grid h-7 w-7 rotate-45 place-items-center border border-gold/55 transition group-hover:border-gold"><span className="-rotate-45 font-display text-[10px] text-gold">拉</span></span>
-          <span className="tategaki font-display text-[12px] tracking-[0.28em] text-washi/80 group-hover:text-gold-bright">لالاموز</span>
+          <span className="grid h-7 w-7 rotate-45 place-items-center border border-gold/55 transition group-hover:border-gold"><span className="-rotate-45 font-display text-[10px] text-gold">ل</span></span>
+          <span className="font-display text-center text-[11px] text-washi/80 group-hover:text-gold-bright">لالاموز</span>
         </button>
 
         <div className="flex flex-col items-center gap-4">
-          <span className="tategaki text-[10px] tracking-[0.35em] text-washi-faint">مسیر تو</span>
+          <span className="text-center text-[10px] text-washi-faint">مسیر تو</span>
           <div className="relative h-40 w-px bg-washi/15">
             <motion.div className="absolute right-0 top-0 w-px bg-gradient-to-b from-gold to-shu" animate={{ height: `${progress * 100}%` }} transition={{ type: "spring", stiffness: 120, damping: 24 }} />
             {TRIAL_STAGES.map((stage, index) => {
@@ -83,9 +83,9 @@ export function Chrome({ children }: { children: ReactNode }) {
 
       <header className="fixed right-0 top-0 z-30 flex h-12 w-full items-center justify-between border-b border-white/[0.08] bg-ink/80 px-4 shadow-[0_8px_32px_rgba(0,0,0,.12)] backdrop-blur-xl md:right-16 md:h-[52px] md:w-[calc(100%-4rem)] md:px-7">
         <div className="flex min-w-0 items-center gap-3 md:gap-5">
-          <div className="hidden items-center gap-2.5 sm:flex"><span className="grid h-7 w-7 rotate-45 place-items-center border border-gold/45"><span className="-rotate-45 font-display text-[10px] text-gold">拉</span></span><span className="smallcaps whitespace-nowrap text-[9px] tracking-[0.16em] text-washi/65">لالاموز</span></div>
+          <div className="hidden items-center gap-2.5 sm:flex"><span className="grid h-7 w-7 rotate-45 place-items-center border border-gold/45"><span className="-rotate-45 font-display text-[10px] text-gold">ل</span></span><span className="smallcaps whitespace-nowrap text-[9px] tracking-[0.16em] text-washi/65">لالاموز</span></div>
           <span className="hidden h-4 w-px bg-washi/15 sm:block" />
-          <span className="font-display text-[11px] tracking-[0.12em] text-shu-bright md:text-xs">{chapter.jp}</span>
+          <span className="font-display text-[11px] tracking-[0.12em] text-shu-bright md:text-xs">{chapter.short}</span>
           <span className="h-3 w-px bg-washi/20" />
           <AnimatePresence mode="wait"><motion.span key={chapter.fa} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.28 }} className="smallcaps truncate text-washi-dim">{chapter.fa}</motion.span></AnimatePresence>
         </div>

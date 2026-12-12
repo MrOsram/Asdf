@@ -20,16 +20,16 @@ import type { TrialResult } from "@/lib/types";
    ========================================================================= */
 
 const PADS = [
-  { kanji: "火", name: "آتش", color: "#d8452f", glow: "#f0654a" },
-  { kanji: "月", name: "ماه", color: "#c9a44c", glow: "#eccd87" },
-  { kanji: "水", name: "آب", color: "#46688f", glow: "#7ea4d0" },
-  { kanji: "木", name: "درخت", color: "#7f9160", glow: "#a3b781" },
+  { symbol: "آ", name: "آتش", color: "#d8452f", glow: "#f0654a" },
+  { symbol: "م", name: "ماه", color: "#c9a44c", glow: "#eccd87" },
+  { symbol: "آب", name: "آب", color: "#46688f", glow: "#7ea4d0" },
+  { symbol: "د", name: "درخت", color: "#7f9160", glow: "#a3b781" },
 ];
 
 const LEVELS = [
-  { name: "آسون", jp: "易", lengths: [3, 3, 4], on: 680, off: 300 },
-  { name: "معمولی", jp: "中", lengths: [4, 5, 5], on: 560, off: 250 },
-  { name: "سخت", jp: "難", lengths: [6, 6, 7], on: 480, off: 210 },
+  { name: "آسون", lengths: [3, 3, 4], on: 680, off: 300 },
+  { name: "معمولی", lengths: [4, 5, 5], on: 560, off: 250 },
+  { name: "سخت", lengths: [6, 6, 7], on: 480, off: 210 },
 ];
 
 type GamePhase = "intro" | "show" | "input" | "feedback";
@@ -107,7 +107,7 @@ export function MemoryTrial() {
         },
         {
           label: "بالاترین درجه",
-          value: passed === 0 ? "—" : `${LEVELS[passed - 1].name} ${LEVELS[passed - 1].jp}`,
+          value: passed === 0 ? "—" : LEVELS[passed - 1].name,
           tone: "gold",
         },
         { label: "بلندترین الگوی به‌خاطرسپرده‌شده", value: `${faDigits(st.longest)} فانوس`, tone: "gold" },
@@ -236,7 +236,7 @@ export function MemoryTrial() {
   return (
     <TrialFrame
       index={3}
-      kanji="記"
+      kanji="ح"
       title="معبد حافظه"
       subtitle="چهار فانوس یکی‌یکی روشن می‌شن. ترتیبشون رو به خاطر بسپار و دقیقاً همون‌جوری انتخابشون کن. با دو بار پاسخ درست، از این مرحله رد می‌شی."
       rules={[
@@ -265,7 +265,7 @@ export function MemoryTrial() {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <div className="smallcaps text-gold">
-                  {LEVELS[level].name} {LEVELS[level].jp} · تلاش {faDigits(attempt + 1)} از ۳
+                  {LEVELS[level].name} · تلاش {faDigits(attempt + 1)} از ۳
                 </div>
                 <div className="font-display mt-2 text-3xl font-extrabold text-washi md:text-4xl">
                   {watching
@@ -320,7 +320,7 @@ export function MemoryTrial() {
                 const isEntered = gp === "input" && entered.includes(i);
                 return (
                   <button
-                    key={p.kanji}
+                    key={p.symbol}
                     onClick={() => tap(i)}
                     disabled={gp !== "input"}
                     aria-label={p.name}
@@ -345,7 +345,7 @@ export function MemoryTrial() {
                       className="font-display absolute inset-0 grid place-items-center text-5xl font-bold transition-colors md:text-7xl"
                       style={{ color: isLit ? "#08090b" : p.color }}
                     >
-                      {p.kanji}
+                      {p.symbol}
                     </span>
                     <span className="smallcaps absolute inset-x-0 bottom-2 text-[10px] text-washi-faint">
                       {p.name}
@@ -372,17 +372,17 @@ export function MemoryTrial() {
                 >
                   {gp === "intro" && (
                     <span className="smallcaps-lg text-gold">
-                      {LEVELS[level].name} {LEVELS[level].jp} — {faDigits(seq.length)} فانوس
+                      {LEVELS[level].name} — {faDigits(seq.length)} فانوس
                     </span>
                   )}
                   {gp === "show" && (
                     <span className="smallcaps-lg tnum text-washi-dim">
-                      {showIdx >= 0 ? `${showIdx + 1} / ${faDigits(seq.length)}` : "…"}
+                      {showIdx >= 0 ? `${faDigits(showIdx + 1)} از ${faDigits(seq.length)}` : "…"}
                     </span>
                   )}
                   {gp === "input" && (
                     <span className="smallcaps-lg tnum text-shu-bright">
-                      {entered.length} / {faDigits(seq.length)}
+                      {faDigits(entered.length)} از {faDigits(seq.length)}
                     </span>
                   )}
                   {gp === "feedback" && (

@@ -8,11 +8,11 @@ import { sfx, unlockAudio } from "@/lib/sfx";
 import { ease } from "../ui/atoms";
 
 const LINES = [
-  { who: "کامه‌مارو", jp: "影丸", text: "بالای ابرها معبدی هست که توش اسم کسی رو نمی‌نویسن؛ فقط معلوم می‌شه از پس چه چیزهایی برمیای." },
-  { who: "کامه‌مارو", jp: "影丸", text: "من کامه‌مارو هستم. یه روزی خودم جای تو ایستاده بودم و فکر می‌کردم خودم رو خوب می‌شناسم." },
-  { who: "کامه‌مارو", jp: "影丸", text: "پنج آزمون پیش روت هست: سرعت دست، حساب‌وکتاب، حافظه، تمرکز و دقت." },
-  { who: "کامه‌مارو", jp: "影丸", text: "اینجا خبری از تعریف الکی نیست؛ در عوض، یه نقطهٔ شروع واقعی پیدا می‌کنی." },
-  { who: "کامه‌مارو", jp: "影丸", text: "حالا نوبت توئه. داستان خودت رو از همین‌جا شروع کن." },
+  { who: "کامه‌مارو", text: "بالای ابرها معبدی هست که توش اسم کسی رو نمی‌نویسن؛ فقط معلوم می‌شه از پس چه چیزهایی برمیای." },
+  { who: "کامه‌مارو", text: "من کامه‌مارو هستم. یه روزی خودم جای تو ایستاده بودم و فکر می‌کردم خودم رو خوب می‌شناسم." },
+  { who: "کامه‌مارو", text: "پنج آزمون پیش روت هست: سرعت دست، حساب‌وکتاب، حافظه، تمرکز و دقت." },
+  { who: "کامه‌مارو", text: "اینجا خبری از تعریف الکی نیست؛ در عوض، یه نقطهٔ شروع واقعی پیدا می‌کنی." },
+  { who: "کامه‌مارو", text: "حالا نوبت توئه. داستان خودت رو از همین‌جا شروع کن." },
 ] as const;
 
 type Phase = "title" | "dialogue" | "invite";
@@ -108,8 +108,8 @@ export function IntroScene() {
                   <span className="h-px w-8 bg-shu-bright" />
                   <span className="smallcaps text-gold-bright">یه فرصت برای شناختن خودت</span>
                 </div>
-                <p className="font-display text-sm tracking-[0.54em] text-washi/65">L A L A M O Z</p>
-                <h1 className="font-display mt-4 text-[clamp(3.25rem,7vw,6.6rem)] font-medium leading-[0.92] tracking-[-0.045em] text-washi">
+                <p className="font-display text-sm text-washi/65">لالاموز</p>
+                <h1 className="font-display mt-4 text-[clamp(3.25rem,7vw,6.6rem)] font-medium leading-[1.16] text-washi">
                   خودت رو<br /><span className="text-gold-bright">از نو بشناس.</span>
                 </h1>
                 <p className="mt-7 max-w-md text-[15px] leading-7 text-washi/72 md:text-base">
@@ -140,7 +140,7 @@ export function IntroScene() {
                     <div className="h-12 w-12 overflow-hidden rounded-full border border-gold/35 bg-ink-3 sm:h-14 sm:w-14">
                       <div className="h-full w-full bg-cover bg-[center_20%]" style={{ backgroundImage: `url(${assetUrl("portrait-neutral.jpg")})` }} />
                     </div>
-                    <div><div className="smallcaps text-gold">{LINES[line].who}</div><div className="mt-1 font-display text-sm text-washi/50">{LINES[line].jp} <span className="mr-2 font-ui text-xs">نگهبان گذرگاه</span></div></div>
+                    <div><div className="smallcaps text-gold">{LINES[line].who}</div><div className="mt-1 font-display text-sm text-washi/50"><span className="font-ui text-xs">راهنمای گذرگاه</span></div></div>
                   </div>
                   <p aria-live="polite" className="font-display mt-7 min-h-[8rem] text-[clamp(1.55rem,3.5vw,2.65rem)] leading-[1.32] text-washi">
                     <Typewriter text={LINES[line].text} onDone={() => setTyped(true)} />
@@ -162,8 +162,8 @@ export function IntroScene() {
             {phase === "invite" && (
               <motion.div key="invite" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease }}>
                 <div className="mb-7 flex items-center gap-3"><span className="h-px w-8 bg-shu-bright" /><span className="smallcaps text-gold-bright">دروازه بازه</span></div>
-                <p className="font-display text-sm tracking-[0.2em] text-washi/55">پنج آزمون کوتاه · یه مسیر مخصوص خودت</p>
-                <h2 className="font-display mt-5 text-[clamp(2.8rem,6vw,5.4rem)] font-medium leading-[0.98] tracking-[-0.035em]">اول انتخاب کن<br /><span className="text-gold-bright">چطور شروع می‌کنی.</span></h2>
+                <p className="font-display text-sm text-washi/55">پنج آزمون کوتاه · یه مسیر مخصوص خودت</p>
+                <h2 className="font-display mt-5 text-[clamp(2.8rem,6vw,5.4rem)] font-medium leading-[1.2]">اول انتخاب کن<br /><span className="text-gold-bright">چطور شروع می‌کنی.</span></h2>
                 <p className="mt-6 max-w-md text-base leading-7 text-washi/70">اینجا جواب درست و غلطی وجود نداره؛ فقط قراره نقطهٔ شروع خودت رو بهتر بشناسی.</p>
                 <button onClick={next} className="btn-primary group mt-9"><span>انتخاب پروفایل</span><span aria-hidden className="text-lg transition-transform group-hover:-translate-x-1">←</span></button>
               </motion.div>

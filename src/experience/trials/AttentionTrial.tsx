@@ -175,7 +175,7 @@ export function AttentionTrial() {
   return (
     <TrialFrame
       index={5}
-      kanji="視"
+      kanji="د"
       title="تیغهٔ تیزبین"
       subtitle="شکل‌های مختلف از جلوت رد می‌شن. نشان‌های طلایی رو بزن و بذار سایه‌ها رد بشن. هر ضربهٔ اشتباه از دقتت کم می‌کنه."
       rules={[
@@ -278,7 +278,7 @@ export function AttentionTrial() {
                     {s.kind === "target" ? (
                       <div className="relative grid h-16 w-16 place-items-center border-2 border-gold bg-gradient-to-br from-shu-bright to-shu-deep shadow-[0_0_28px_-4px_rgba(240,101,74,0.9)] md:h-20 md:w-20">
                         <span className="font-display text-3xl font-extrabold text-white md:text-4xl">
-                          印
+                          ن
                         </span>
                         <span className="absolute -bottom-1 smallcaps bg-gold px-1.5 py-0.5 text-[9px] font-bold text-ink">
                           seal

@@ -71,7 +71,7 @@ export function TrialFrame({
                 آزمون {faDigits(index)} از ۵
               </span>
             </div>
-            <h2 className="font-display mt-4 text-[clamp(2.2rem,6vw,4.4rem)] leading-[1] font-extrabold text-washi">
+            <h2 className="font-display mt-4 text-[clamp(2.2rem,6vw,4.4rem)] leading-[1.16] font-extrabold text-washi">
               {title}
             </h2>
             <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-washi-dim md:text-base">
@@ -118,7 +118,7 @@ export function TrialFrame({
                 {measures.map((m) => (
                   <span
                     key={m}
-                    className="border border-washi/18 px-2 py-1 text-[11px] tracking-wide text-washi-dim"
+                    className="border border-washi/18 px-2 py-1 text-xs text-washi-dim"
                   >
                     {m}
                   </span>

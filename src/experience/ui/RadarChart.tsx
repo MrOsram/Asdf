@@ -104,7 +104,7 @@ export function RadarChart({
                 textAnchor="middle"
                 fill={missing ? "#6f695d" : "#c9a44c"}
                 fontSize="15"
-                fontFamily="Shippori Mincho B1, serif"
+                fontFamily="Vazirmatn Variable, Tahoma, sans-serif"
               >
                 {missing ? "—" : a.value}
               </text>

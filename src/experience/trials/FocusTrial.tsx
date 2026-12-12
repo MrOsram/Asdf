@@ -21,10 +21,10 @@ import type { TrialResult } from "@/lib/types";
    ========================================================================= */
 
 const INK = [
-  { name: "قرمز", jp: "赤", hex: "#e2553c" },
-  { name: "آبی", jp: "青", hex: "#5b83b8" },
-  { name: "سبز", jp: "緑", hex: "#8fa56e" },
-  { name: "زرد", jp: "黄", hex: "#d9b25c" },
+  { name: "قرمز", hex: "#e2553c" },
+  { name: "آبی", hex: "#5b83b8" },
+  { name: "سبز", hex: "#8fa56e" },
+  { name: "زرد", hex: "#d9b25c" },
 ];
 
 const BUDGET = 6000;
@@ -192,7 +192,7 @@ export function FocusTrial() {
   return (
     <TrialFrame
       index={4}
-      kanji="心"
+      kanji="ت"
       title="تمرکز ذهن"
       subtitle="پنج کلمه می‌بینی که رنگ نوشته با معنی‌شون فرق داره. رنگ نوشته رو انتخاب کن، نه خود کلمه رو؛ اینجا ذهن ممکنه گولت بزنه."
       rules={[
@@ -271,13 +271,13 @@ export function FocusTrial() {
                     رنگ نوشته چیه؟
                   </div>
                   <div
-                    className="font-display mt-4 text-[clamp(3.4rem,15vw,9rem)] leading-none font-extrabold tracking-[0.04em] uppercase transition-colors duration-200"
+                    className="font-display mt-4 text-[clamp(3.4rem,15vw,9rem)] leading-none font-extrabold transition-colors duration-200"
                     style={{ color: INK[item.ink].hex }}
                   >
                     {INK[item.word].name}
                   </div>
                   <div className="mt-3 font-display text-xl text-washi-dim">
-                    {INK[item.word].jp} — به رنگ نوشته نگاه کن، نه خود کلمه
+                    معنی کلمه {INK[item.word].name}ـه؛ رنگ نوشته رو انتخاب کن
                   </div>
                 </div>
 
