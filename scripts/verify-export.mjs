@@ -8,11 +8,10 @@ for (const page of ["index.html", "home/index.html", ".nojekyll"]) {
 }
 
 const assets = [
-  "char-female.svg",
-  "char-male.svg",
-  "char-neutral.svg",
-  "intro-gate.svg",
-  "reveal-summit.svg",
+  "journey-hero.jpg",
+  "portrait-female.jpg",
+  "portrait-male.jpg",
+  "portrait-neutral.jpg",
   "trial-attention.svg",
   "trial-fruit.svg",
   "trial-strategist.svg",

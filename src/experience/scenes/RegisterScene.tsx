@@ -13,9 +13,9 @@ import { achievementsFor } from "@/lib/achievements";
 import { sfx } from "@/lib/sfx";
 
 const AVATAR: Record<string, string> = {
-  male: assetUrl("char-male.svg"),
-  female: assetUrl("char-female.svg"),
-  neutral: assetUrl("char-neutral.svg"),
+  male: assetUrl("portrait-male.jpg"),
+  female: assetUrl("portrait-female.jpg"),
+  neutral: assetUrl("portrait-neutral.jpg"),
 };
 
 const cleanPhone = (v: string) => v.replace(/[\s\-().]/g, "");
@@ -25,8 +25,8 @@ function validate(name: string, phone: string): string | null {
   if (n.length < 2) return "Please enter the name you want on your card.";
   if (n.length > 80) return "That name is too long (80 characters max).";
   const p = cleanPhone(phone);
-  if (!/^\+?\d{7,15}$/.test(p)) {
-    return "Enter a valid phone number: 7–15 digits, optional leading +.";
+  if (p && !/^\+?\d{7,15}$/.test(p)) {
+    return "Enter 7–15 digits and an optional leading +, or leave this field blank.";
   }
   return null;
 }
@@ -67,13 +67,13 @@ export function RegisterScene() {
   };
 
   const field =
-    "w-full border border-washi/22 bg-ink-2/80 px-4 py-3.5 font-ui text-base text-washi outline-none transition placeholder:text-washi-faint focus:border-gold focus:bg-ink-3";
+    "w-full rounded-sm border border-white/10 bg-ink/55 px-4 py-3.5 font-ui text-base text-washi outline-none transition placeholder:text-washi-faint/70 focus:border-gold/70 focus:bg-ink-2";
 
   return (
     <section className="relative min-h-[calc(100vh-3rem)] overflow-hidden md:min-h-[calc(100vh-52px)]">
       <div
         className="absolute inset-0 bg-cover bg-center opacity-45"
-        style={{ backgroundImage: `url(${assetUrl("reveal-summit.svg")})` }}
+        style={{ backgroundImage: `url(${assetUrl("journey-hero.jpg")})` }}
       />
       <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/92 to-ink" />
 
@@ -83,10 +83,10 @@ export function RegisterScene() {
             kanji="名"
             kicker="The Register · 最終"
             title="Sign the register."
-            lead="Two lines, no SMS, no code to wait for. Your trials are already recorded — this only attaches them to a name."
+            lead="Give your profile a name. A contact number is optional; nothing is sent, and you can complete the journey without one."
           />
 
-          <form onSubmit={submit} className="mt-8 max-w-lg" noValidate>
+          <form onSubmit={submit} className="mt-8 max-w-lg border border-white/10 bg-ink-2/75 p-5 shadow-2xl backdrop-blur-md sm:p-7" noValidate>
             <label className="smallcaps block text-gold" htmlFor="reg-name">
               Name on the card
             </label>
@@ -98,13 +98,14 @@ export function RegisterScene() {
                 setName(e.target.value);
                 setError(null);
               }}
-              placeholder="Kenji Arata, or any name you prefer"
+              placeholder="The name on your profile"
               autoComplete="name"
               maxLength={80}
+              required
             />
 
-            <label className="smallcaps mt-6 block text-gold" htmlFor="reg-phone">
-              Mobile number
+            <label className="smallcaps mt-6 flex items-center justify-between text-gold" htmlFor="reg-phone">
+              <span>Mobile number</span><span className="text-[9px] text-washi-faint">OPTIONAL</span>
             </label>
             <input
               id="reg-phone"
@@ -119,15 +120,11 @@ export function RegisterScene() {
               autoComplete="tel"
             />
 
-            <div className="mt-3 flex items-start gap-2 border border-washi/15 bg-ink-2/60 p-3">
-              <span className="mt-0.5 text-shu-bright" aria-hidden>
-                ◆
-              </span>
+            <div className="mt-4 flex items-start gap-3 border border-white/[0.07] bg-white/[0.025] p-4">
+              <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border border-gold/30 text-xs text-gold" aria-hidden>i</span>
               <p className="text-xs leading-relaxed text-washi-dim">
-                <span className="font-bold text-washi">Not verified — by design.</span>{" "}
-                No SMS is sent and no code is requested. Your number and profile stay in
-                this browser session only and are not uploaded; the number is never used
-                to prove your identity.
+                <span className="font-semibold text-washi">Private by default.</span>{" "}
+                This number is optional, never verified, and stays in this browser session. Nothing is uploaded and no message is sent.
               </p>
             </div>
 
@@ -144,7 +141,7 @@ export function RegisterScene() {
 
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <button type="submit" disabled={busy} className="btn-primary">
-                {busy ? "Signing…" : "Sign & Enter LaLaMoz"}
+                {busy ? "Creating profile…" : "Create my profile"}
                 {!busy && <span aria-hidden>→</span>}
               </button>
               <button
@@ -196,7 +193,7 @@ export function SealedScene() {
     <section className="relative min-h-[calc(100vh-3rem)] overflow-hidden md:min-h-[calc(100vh-52px)]">
       <div
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${assetUrl("reveal-summit.svg")})` }}
+        style={{ backgroundImage: `url(${assetUrl("journey-hero.jpg")})` }}
       />
       <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/90 to-ink" />
 
@@ -212,9 +209,8 @@ export function SealedScene() {
             {state.displayName}, your trial is complete.
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-washi-dim">
-            Local profile <span className="tnum text-washi">{state.playerId?.slice(0, 8)}</span>{" "}
-            is ready with your five trial results. This is stored only in this browser session;
-            your number is <span className="text-shu-bright">unverified</span> and no message was sent.
+            Your five trial results are now part of a profile created for this browser session.
+            {state.phone ? " Your optional number remains private, unverified, and on this device." : " Nothing was uploaded and no contact details were needed."}
           </p>
         </motion.div>
 

@@ -23,4 +23,4 @@ npm run build
 
 The workflow automatically sets the project-site base path from `GITHUB_REPOSITORY`, so the site and artwork work under `https://<owner>.github.io/<repository>/`. The site profile is **browser-session only**: no server/API or database is deployed; registration does not upload the name, phone number, or trial results. A profile disappears when its browser session ends or storage is cleared.
 
-The illustrated SVG artwork in `public/images/` is original, self-contained, and available offline. GitHub Pages is already configured to deploy using GitHub Actions.
+The original cinematic key art and character portraits plus the supporting SVG illustrations are self-contained under `public/images/` and work without external image services. GitHub Pages is already configured to deploy using GitHub Actions.

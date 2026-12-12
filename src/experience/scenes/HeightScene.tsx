@@ -9,9 +9,9 @@ import { sfx } from "@/lib/sfx";
 import type { AvatarKey } from "@/lib/types";
 
 const IMG: Record<AvatarKey, string> = {
-  male: assetUrl("char-male.svg"),
-  female: assetUrl("char-female.svg"),
-  neutral: assetUrl("char-neutral.svg"),
+  male: assetUrl("portrait-male.jpg"),
+  female: assetUrl("portrait-female.jpg"),
+  neutral: assetUrl("portrait-neutral.jpg"),
 };
 
 const avatarFor = (g: string | null): AvatarKey =>
