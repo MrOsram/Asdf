@@ -1,7 +1,7 @@
 import type { TrialKey, TrialResult } from "./types";
 
 export interface Achievement {
-  jp: string;
+  symbol: string;
   label: string;
 }
 
@@ -20,22 +20,22 @@ export function achievementsFor(
   const a = results.attention?.metrics;
 
   if (r && r.completed === 1 && r.bombs === 0) {
-    out.push({ jp: "影", label: "ده هدف رو زدی و به هیچ سایه‌ای نخوردی" });
+    out.push({ symbol: "۱", label: "ده هدف رو زدی و به هیچ سایه‌ای نخوردی" });
   }
   if (m && m.correct === 6) {
-    out.push({ jp: "算", label: "هر شش محاسبه رو درست جواب دادی" });
+    out.push({ symbol: "۲", label: "هر شش محاسبه رو درست جواب دادی" });
   }
   if (mem && mem.levelsPassed === 3) {
-    out.push({ jp: "殿", label: "از هر سه تالار معبد گذشتی" });
+    out.push({ symbol: "۳", label: "از هر سه تالار معبد گذشتی" });
   }
   if (f && f.correct === 5) {
-    out.push({ jp: "心", label: "هر پنج مرحله رو توی زمان مشخص تموم کردی" });
+    out.push({ symbol: "۴", label: "هر پنج مرحله رو توی زمان مشخص تموم کردی" });
   }
   if (a && a.wrongTaps === 0 && a.hits >= 12) {
-    out.push({ jp: "視", label: "هیچ هدف اشتباهی رو نزدی" });
+    out.push({ symbol: "۵", label: "هیچ هدف اشتباهی رو نزدی" });
   }
   if (r && r.avgReactionMs > 0 && r.avgReactionMs <= 450) {
-    out.push({ jp: "疾", label: "میانگین واکنشت کمتر از ۴۵۰ میلی‌ثانیه بود" });
+    out.push({ symbol: "۶", label: "میانگین واکنشت کمتر از ۴۵۰ میلی‌ثانیه بود" });
   }
   return out.slice(0, 4);
 }

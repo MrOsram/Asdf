@@ -32,7 +32,6 @@ interface Q {
 
 const BUDGET: Record<Level, number> = { 1: 15000, 2: 12000, 3: 10000 };
 const LEVEL_NAME: Record<Level, string> = { 1: "آسون", 2: "معمولی", 3: "سخت" };
-const LEVEL_JP: Record<Level, string> = { 1: "易", 2: "中", 3: "難" };
 
 const ri = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = <T,>(xs: T[]): T => xs[Math.floor(Math.random() * xs.length)];
@@ -195,7 +194,7 @@ export function MathTrial() {
       {
         label: "سخت‌ترین مرحلهٔ ردشده",
         value: m.maxLevelCompleted
-          ? `${LEVEL_NAME[m.maxLevelCompleted as Level]} ${LEVEL_JP[m.maxLevelCompleted as Level]}`
+          ? LEVEL_NAME[m.maxLevelCompleted as Level]
           : "—",
         tone: "gold",
       },
@@ -280,7 +279,7 @@ export function MathTrial() {
   return (
     <TrialFrame
       index={2}
-      kanji="算"
+      kanji="ح"
       title="ذهن راهبردی"
       subtitle="شش سؤال پیش روته؛ دو تا آسون، دو تا معمولی و دو تا سخت. برای هرکدوم زمان محدودی داری. جواب بده و برو سراغ بعدی؛ یه اشتباه قرار نیست متوقفت کنه."
       rules={[

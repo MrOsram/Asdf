@@ -29,7 +29,7 @@ export function PlayerCard({
   subtitle?: string;
   animate?: boolean;
   className?: string;
-  achievements?: { jp: string; label: string }[];
+  achievements?: { symbol: string; label: string }[];
 }) {
   const Wrap = animate ? motion.div : "div";
   const wrapProps = animate
@@ -64,8 +64,8 @@ export function PlayerCard({
         {/* header */}
         <div className="flex items-start justify-between">
           <div>
-            <div className="smallcaps text-[9px] text-washi-faint">لالاموز · 拉</div>
-            <div className="font-display text-[13px] font-bold tracking-[0.24em] text-washi">
+            <div className="smallcaps text-[9px] text-washi-faint">لالاموز</div>
+            <div className="font-display text-[13px] font-bold text-washi">
               {subtitle}
             </div>
           </div>
@@ -105,7 +105,7 @@ export function PlayerCard({
               className="anim-seal grid h-14 w-14 shrink-0 place-items-center rounded-full border-[3px] font-display text-xl font-bold"
               style={{ borderColor: "#d8452f", color: "#f0654a" }}
             >
-              {rank.jp}
+              {rank.symbol}
             </div>
           </div>
         </div>
@@ -130,7 +130,7 @@ export function PlayerCard({
                 className="grid h-7 w-7 place-items-center border font-display text-[13px] font-bold"
                 style={{ borderColor: `${rank.hex}99`, color: rank.hex }}
               >
-                {a.jp}
+                {a.symbol}
                 <span className="sr-only">{a.label}</span>
               </span>
             ))}
@@ -141,7 +141,7 @@ export function PlayerCard({
         <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5">
           {axes.map((a) => (
             <div key={a.key} className="flex items-center gap-2">
-              <span className="w-[74px] shrink-0 text-[10px] tracking-[0.1em] text-washi-dim uppercase">
+              <span className="w-[74px] shrink-0 text-[9px] leading-snug text-washi-dim">
                 {a.label}
               </span>
               <span className="relative h-[5px] flex-1 bg-washi/15">

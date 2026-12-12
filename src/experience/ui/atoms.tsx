@@ -27,7 +27,7 @@ export function StageHeading({
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.06 }}
-        className="font-display mt-3 text-[clamp(2rem,5.4vw,3.9rem)] leading-[1.04] font-extrabold tracking-[-0.01em] text-washi"
+        className="font-display mt-3 text-[clamp(2rem,5.4vw,3.9rem)] leading-[1.18] font-extrabold text-washi"
       >
         {title}
       </motion.h1>
@@ -45,7 +45,7 @@ export function StageHeading({
         initial={{ scaleX: 0 }}
         animate={{ scaleX: 1 }}
         transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-6 h-px origin-left bg-gradient-to-r from-shu via-gold/60 to-transparent"
+        className="mt-6 h-px origin-right bg-gradient-to-l from-shu via-gold/60 to-transparent"
       />
     </div>
   );

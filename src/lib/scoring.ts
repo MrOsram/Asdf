@@ -113,7 +113,6 @@ export type AxisKey =
 export interface RadarAxis {
   key: AxisKey;
   label: string;
-  sub: string;
   value: number | null;
 }
 
@@ -125,13 +124,13 @@ export interface Profile {
   assessedCount: number;
 }
 
-export const AXIS_LABELS: Record<AxisKey, { label: string; sub: string }> = {
-  reaction: { label: "سرعت واکنش", sub: "手" },
-  math: { label: "حل مسئله", sub: "算" },
-  memory: { label: "حافظه", sub: "記" },
-  focus: { label: "تمرکز", sub: "心" },
-  accuracy: { label: "دقت", sub: "的" },
-  speed: { label: "سرعت عمل", sub: "速" },
+export const AXIS_LABELS: Record<AxisKey, { label: string }> = {
+  reaction: { label: "سرعت واکنش" },
+  math: { label: "حل مسئله" },
+  memory: { label: "حافظه" },
+  focus: { label: "تمرکز" },
+  accuracy: { label: "دقت" },
+  speed: { label: "سرعت عمل" },
 };
 
 const mean = (xs: number[]) =>
@@ -168,7 +167,6 @@ export function computeProfile(
     return {
       key: k,
       label: AXIS_LABELS[k].label,
-      sub: AXIS_LABELS[k].sub,
       value: value === null ? null : clamp100(value),
     };
   });
@@ -190,7 +188,7 @@ export function computeProfile(
 export interface RankBadge {
   grade: string;
   name: string;
-  jp: string;
+  symbol: string;
   hex: string;
   note: string;
 }
@@ -199,9 +197,9 @@ const RANKS: { min: number; badge: RankBadge }[] = [
   {
     min: 88,
     badge: {
-      grade: "S",
+      grade: "۱",
       name: "تیغهٔ آسمانی",
-      jp: "天",
+      symbol: "۱",
       hex: "#eccd87",
       note: "تو بالاترین بازه‌ای قرار گرفتی که ثبت می‌کنیم.",
     },
@@ -209,9 +207,9 @@ const RANKS: { min: number; badge: RankBadge }[] = [
   {
     min: 76,
     badge: {
-      grade: "A",
+      grade: "۲",
       name: "استاد سایه‌ها",
-      jp: "影",
+      symbol: "۲",
       hex: "#f0654a",
           note: "عملکردت از بیشتر شرکت‌کننده‌ها بهتر بوده.",
     },
@@ -219,9 +217,9 @@ const RANKS: { min: number; badge: RankBadge }[] = [
   {
     min: 64,
     badge: {
-      grade: "B",
+      grade: "۳",
       name: "نگهبان سرخ",
-      jp: "衛",
+      symbol: "۳",
       hex: "#c9a44c",
       note: "در بیشتر آزمون‌ها نتیجهٔ خوبی گرفتی.",
     },
@@ -229,9 +227,9 @@ const RANKS: { min: number; badge: RankBadge }[] = [
   {
     min: 50,
     badge: {
-      grade: "C",
+      grade: "۴",
       name: "فولاد آبدیده",
-      jp: "鋼",
+      symbol: "۴",
       hex: "#9fb0c9",
       note: "پایه‌ات خوبه؛ هنوز کلی جا برای پیشرفت داری.",
     },
@@ -239,9 +237,9 @@ const RANKS: { min: number; badge: RankBadge }[] = [
   {
     min: 0,
     badge: {
-      grade: "D",
+      grade: "۵",
       name: "فانوس اول",
-      jp: "灯",
+      symbol: "۵",
       hex: "#a49b8a",
       note: "تازه اول راهی؛ ادامه بده و بیشتر خودت رو بشناس.",
     },

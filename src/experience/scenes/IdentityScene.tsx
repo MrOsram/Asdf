@@ -13,32 +13,28 @@ const OPTIONS: {
   key: Gender;
   avatar: AvatarKey;
   img: string;
-  jp: string;
-  en: string;
+  label: string;
   desc: string;
 }[] = [
   {
     key: "male",
     avatar: "male",
     img: assetUrl("portrait-male.jpg"),
-    jp: "男",
-    en: "مرد",
+    label: "مرد",
     desc: "آمادهٔ روبه‌رو شدن با هر آزمونی.",
   },
   {
     key: "female",
     avatar: "female",
     img: assetUrl("portrait-female.jpg"),
-    jp: "女",
-    en: "زن",
+    label: "زن",
     desc: "با دقت و تمرکز، قدم‌به‌قدم جلو می‌ره.",
   },
   {
     key: "undisclosed",
     avatar: "neutral",
     img: assetUrl("portrait-neutral.jpg"),
-    jp: "無",
-    en: "ترجیح می‌دم نگم",
+    label: "ترجیح می‌دم نگم",
     desc: "انتخابش با خودته؛ این گزینه هم کاملاً اوکیه.",
   },
 ];
@@ -58,7 +54,7 @@ export function IdentityScene() {
   return (
     <section className="min-h-[calc(100vh-3rem)] px-5 py-10 md:min-h-[calc(100vh-52px)] md:px-14 md:py-14">
       <StageHeading
-        kanji="魂"
+        kanji="ه"
         kicker="ساخت پروفایل · ۰۱"
         title="چه کسی قراره این راه رو بره؟"
         lead="این انتخاب فقط ظاهر شخصیتت رو عوض می‌کنه؛ نتیجهٔ آزمون‌ها به انتخابت ربطی نداره."
@@ -80,13 +76,13 @@ export function IdentityScene() {
             <div className="flex items-end justify-between gap-4">
               <div>
                 <div className="font-display text-4xl text-shu-bright">
-                  {activeOpt.jp}
+                  {activeOpt.label}
                 </div>
-                <div className="smallcaps mt-1 text-washi-dim">{activeOpt.en}</div>
+                <div className="smallcaps mt-1 text-washi-dim">{chosen === activeOpt.key ? "انتخاب تو" : "پیش‌نمایش"}</div>
               </div>
               {chosen === activeOpt.key && (
                 <span className="anim-seal grid h-16 w-16 place-items-center rounded-full border-[3px] border-shu font-display text-xl font-bold text-shu">
-                  選
+                  ✓
                 </span>
               )}
             </div>
@@ -129,12 +125,7 @@ export function IdentityScene() {
                     />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="flex items-baseline gap-2">
-                      <span className="font-display text-2xl text-gold">{o.jp}</span>
-                      <span className="font-display text-lg font-bold text-washi">
-                        {o.en}
-                      </span>
-                    </span>
+                    <span className="font-display text-lg font-bold text-washi">{o.label}</span>
                     <span className="mt-1 block text-xs leading-relaxed text-washi-dim">
                       {o.desc}
                     </span>
