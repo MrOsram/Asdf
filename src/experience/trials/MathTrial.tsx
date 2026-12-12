@@ -1,6 +1,7 @@
 "use client";
 
 import { assetUrl } from "@/lib/site";
+import { faDigits } from "@/lib/format";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -30,7 +31,7 @@ interface Q {
 }
 
 const BUDGET: Record<Level, number> = { 1: 15000, 2: 12000, 3: 10000 };
-const LEVEL_NAME: Record<Level, string> = { 1: "Easy", 2: "Medium", 3: "Hard" };
+const LEVEL_NAME: Record<Level, string> = { 1: "آسون", 2: "معمولی", 3: "سخت" };
 const LEVEL_JP: Record<Level, string> = { 1: "易", 2: "中", 3: "難" };
 
 const ri = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1));
@@ -182,25 +183,25 @@ export function MathTrial() {
     const base = { key: "math" as const, metrics: m, completedAt: Date.now() };
     const r: TrialResult = { ...base, ...scoreTrial(base) };
     setStats([
-      { label: "Correct answers", value: `${m.correct} / 6`, tone: "moss" },
-      { label: "Incorrect or timed out", value: `${m.incorrect}`, tone: "shu" },
+      { label: "جواب‌های درست", value: `${faDigits(m.correct)} از ۶`, tone: "moss" },
+      { label: "جواب‌های اشتباه یا بی‌پاسخ", value: faDigits(m.incorrect), tone: "shu" },
       {
-        label: "Average response",
-        value: m.avgMs ? `${m.avgMs} ms` : "—",
-        hint: "timed-out questions excluded from the mean",
+        label: "میانگین زمان پاسخ",
+        value: m.avgMs ? `${faDigits(m.avgMs)} میلی‌ثانیه` : "—",
+        hint: "سؤال‌های بی‌پاسخ توی میانگین حساب نمی‌شن",
         tone: "gold",
       },
-      { label: "Accuracy", value: `${m.accuracyPct}%` },
+      { label: "دقت", value: `٪${faDigits(m.accuracyPct)}` },
       {
-        label: "Highest difficulty cleared",
+        label: "سخت‌ترین مرحلهٔ ردشده",
         value: m.maxLevelCompleted
           ? `${LEVEL_NAME[m.maxLevelCompleted as Level]} ${LEVEL_JP[m.maxLevelCompleted as Level]}`
           : "—",
         tone: "gold",
       },
-      { label: "Questions timed out", value: `${m.timedOut}` },
-      { label: "Difficulty mix", value: "2 easy · 2 medium · 2 hard" },
-      { label: "Questions seen", value: "6" },
+      { label: "سؤال‌های بی‌پاسخ", value: faDigits(m.timedOut) },
+      { label: "ترکیب سؤال‌ها", value: "۲ آسون · ۲ معمولی · ۲ سخت" },
+      { label: "تعداد سؤال‌ها", value: "۶" },
     ]);
     setResult(r);
     recordTrial(r);
@@ -280,15 +281,15 @@ export function MathTrial() {
     <TrialFrame
       index={2}
       kanji="算"
-      title="Mind of the Strategist"
-      subtitle="Six problems on the strategist's table — two gentle, two sharp, two lethal. The candle burns down on each one. Answer and move on; a wrong stroke never stops the duel."
+      title="ذهن راهبردی"
+      subtitle="شش سؤال پیش روته؛ دو تا آسون، دو تا معمولی و دو تا سخت. برای هرکدوم زمان محدودی داری. جواب بده و برو سراغ بعدی؛ یه اشتباه قرار نیست متوقفت کنه."
       rules={[
-        "Six questions: 2 easy, 2 medium, 2 hard, in that order.",
-        "Easy 15 s · Medium 12 s · Hard 10 s per question.",
-        "Pick one of four answers — wrong and timeout both advance you.",
-        "Speed is recorded alongside accuracy, so hurry but do not guess blindly.",
+        "شش سؤال داریم: اول دو تا آسون، بعد دو تا معمولی و آخر هم دو تا سخت.",
+        "برای سؤال‌های آسون ۱۵ ثانیه، معمولی ۱۲ ثانیه و سخت ۱۰ ثانیه وقت داری.",
+        "یکی از چهار جواب رو انتخاب کن؛ حتی اگه اشتباه کنی یا وقتت تموم بشه، آزمون ادامه پیدا می‌کنه.",
+        "هم دقتت مهمه هم سرعتت؛ پس عجله کن، ولی شانسی جواب نده.",
       ]}
-      measures={["Correct", "Incorrect", "Avg response", "Accuracy", "Max difficulty"]}
+      measures={["جواب درست", "جواب اشتباه", "زمان پاسخ", "دقت", "سخت‌ترین مرحله"]}
       image={assetUrl("trial-strategist.svg")}
       phase={phase}
       onStart={start}
@@ -309,7 +310,7 @@ export function MathTrial() {
             <div className="flex items-end justify-between gap-6">
               <div>
                 <div className="smallcaps text-gold">
-                  Question {qi + 1} of 6 · {LEVEL_NAME[q.level]} {LEVEL_JP[q.level]}
+                  سؤال {faDigits(qi + 1)} از ۶ · {LEVEL_NAME[q.level]}
                 </div>
                 <div className="mt-2 flex gap-1.5">
                   {Array.from({ length: 6 }, (_, i) => (
@@ -327,9 +328,9 @@ export function MathTrial() {
                 </div>
               </div>
               <div className="text-right">
-                <div className="smallcaps text-washi-faint">Window</div>
+                <div className="smallcaps text-washi-faint">زمان باقی‌مونده</div>
                 <div className="font-display tnum text-2xl font-bold text-washi">
-                  {(q.budget / 1000).toFixed(0)}s
+                  {faDigits((q.budget / 1000).toFixed(0))} ثانیه
                 </div>
               </div>
             </div>
@@ -338,8 +339,8 @@ export function MathTrial() {
             <div className="relative mt-3 h-[6px] w-full overflow-hidden bg-washi/12">
               <div
                 ref={drainRef}
-                className="absolute inset-0 h-full w-full bg-gradient-to-r from-gold via-shu to-shu-bright"
-                style={{ transformOrigin: "left", transform: "scaleX(1)" }}
+                className="absolute inset-0 h-full w-full bg-gradient-to-l from-gold via-shu to-shu-bright"
+                style={{ transformOrigin: "right", transform: "scaleX(1)" }}
               />
             </div>
 
@@ -354,8 +355,8 @@ export function MathTrial() {
                 className="mt-10"
               >
                 <div className="font-display tnum text-center text-[clamp(2.8rem,10vw,6rem)] leading-none font-extrabold text-washi">
-                  {q.text}
-                  <span className="ml-4 text-shu-bright">=</span>
+                  {faDigits(q.text)}
+                  <span className="mr-4 text-shu-bright">=</span>
                 </div>
 
                 <div className="mt-10 grid grid-cols-2 gap-3 md:gap-4">
@@ -378,7 +379,7 @@ export function MathTrial() {
                                 : "border-washi/22 bg-ink-2/80 text-washi hover:-translate-y-1 hover:border-gold hover:bg-ink-3"
                         }`}
                       >
-                        {opt}
+                        {faDigits(opt)}
                         {isRight && (
                           <span className="smallcaps absolute right-3 top-2 text-gold">✓</span>
                         )}
@@ -406,15 +407,15 @@ export function MathTrial() {
                         }`}
                       >
                         {timedOut
-                          ? "The candle went out"
+                          ? "وقتت تموم شد"
                           : chosen === q.answer
-                            ? "Correct stroke"
-                            : `Answer: ${q.answer}`}
+                            ? "درست جواب دادی"
+                            : `جواب درست: ${faDigits(q.answer)}`}
                       </motion.span>
                     )}
                     {!answered && (
                       <span className="smallcaps text-washi-faint">
-                        choose your answer
+                        یکی از جواب‌ها رو انتخاب کن
                       </span>
                     )}
                   </AnimatePresence>

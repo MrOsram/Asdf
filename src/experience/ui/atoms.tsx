@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
+import { faDigits } from "@/lib/format";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /* ------------------------------------------------------------- headings -- */
@@ -92,7 +93,7 @@ export function CountNumber({
   const { value: v, ref } = useCountUp(value, duration);
   return (
     <span ref={ref} className={`tnum ${className}`}>
-      {v}
+      {faDigits(v)}
       {suffix}
     </span>
   );
@@ -129,7 +130,7 @@ export function StatBlock({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
-      className="border-l border-washi/15 pl-4"
+      className="border-r border-washi/15 pr-4"
     >
       <div className="smallcaps text-washi-faint">{label}</div>
       <div className={`font-display tnum mt-1 text-3xl font-bold md:text-4xl ${color}`}>
@@ -200,7 +201,7 @@ export function Meter({
       {label && (
         <div className="mb-1.5 flex items-baseline justify-between">
           <span className="smallcaps text-washi-dim">{label}</span>
-          <span className="tnum text-xs text-washi-faint">{Math.round(value)}%</span>
+          <span className="tnum text-xs text-washi-faint">{faDigits(Math.round(value))}٪</span>
         </div>
       )}
       <div className="relative h-[7px] w-full overflow-hidden bg-washi/10">
@@ -209,7 +210,7 @@ export function Meter({
           whileInView={{ scaleX: Math.max(0, Math.min(1, value / 100)) }}
           viewport={{ once: true }}
           transition={{ duration: 1, delay, ease: [0.16, 1, 0.3, 1] }}
-          className={`absolute inset-y-0 left-0 w-full origin-left bg-gradient-to-r ${bg}`}
+          className={`absolute inset-y-0 right-0 w-full origin-right bg-gradient-to-l ${bg}`}
         />
       </div>
     </div>

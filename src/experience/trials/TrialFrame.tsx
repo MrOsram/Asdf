@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import { faDigits } from "@/lib/format";
 import { CountNumber, ease } from "../ui/atoms";
 import { sfx } from "@/lib/sfx";
 import type { TrialResult } from "@/lib/types";
@@ -14,8 +15,6 @@ export interface StatRow {
   hint?: string;
   tone?: "washi" | "gold" | "shu" | "moss";
 }
-
-const JP_NUM = ["一", "二", "三", "四", "五", "六"];
 
 export function TrialFrame({
   index,
@@ -57,7 +56,7 @@ export function TrialFrame({
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${image})` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/40" />
+        <div className="absolute inset-0 bg-gradient-to-l from-ink via-ink/85 to-ink/40" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/60" />
 
         <div className="relative grid min-h-[calc(100vh-3rem)] items-end gap-8 px-5 py-10 md:min-h-[calc(100vh-52px)] md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-center md:px-14 md:py-14">
@@ -69,7 +68,7 @@ export function TrialFrame({
             <div className="flex items-center gap-4">
               <span className="font-display text-5xl text-shu">{kanji}</span>
                 <span className="smallcaps text-gold">
-                Trial {JP_NUM[index - 1]} · {index} of 5
+                آزمون {faDigits(index)} از ۵
               </span>
             </div>
             <h2 className="font-display mt-4 text-[clamp(2.2rem,6vw,4.4rem)] leading-[1] font-extrabold text-washi">
@@ -87,10 +86,10 @@ export function TrialFrame({
                 }}
                 className="btn-primary"
               >
-                Begin Trial <span aria-hidden>→</span>
+                شروع آزمون <span aria-hidden>←</span>
               </button>
               <span className="smallcaps self-center text-washi-faint">
-                measurements are recorded
+                نتیجه‌ات همین‌جا ثبت می‌شه
               </span>
             </div>
           </motion.div>
@@ -102,19 +101,19 @@ export function TrialFrame({
             transition={{ duration: 0.6, delay: 0.14, ease }}
             className="panel cut-tr p-6"
           >
-            <div className="smallcaps mb-4 text-gold">Rules · 定め</div>
+            <div className="smallcaps mb-4 text-gold">قانون‌های آزمون</div>
             <ol className="space-y-3">
               {rules.map((r, i) => (
                 <li key={i} className="flex gap-3 text-sm leading-relaxed text-washi">
                   <span className="font-display mt-0.5 text-shu-bright">
-                    {JP_NUM[i]}
+                    {faDigits(i + 1)}
                   </span>
                   <span>{r}</span>
                 </li>
               ))}
             </ol>
             <div className="mt-6 border-t border-washi/12 pt-4">
-              <div className="smallcaps mb-2 text-washi-faint">Recorded</div>
+              <div className="smallcaps mb-2 text-washi-faint">توی این آزمون می‌سنجیم</div>
               <div className="flex flex-wrap gap-2">
                 {measures.map((m) => (
                   <span
@@ -155,7 +154,7 @@ export function TrialFrame({
       <div className="relative mx-auto max-w-6xl">
         <div className="flex items-baseline gap-4">
           <span className="font-display text-3xl text-shu">{kanji}</span>
-          <span className="smallcaps text-gold">Trial recorded · 記録</span>
+          <span className="smallcaps text-gold">آزمون تموم شد · نتیجه‌ات آماده‌ست</span>
         </div>
         <h2 className="font-display mt-3 text-[clamp(1.9rem,5vw,3.4rem)] leading-tight font-extrabold">
           {title}
@@ -195,22 +194,22 @@ export function TrialFrame({
                     className="font-display block text-5xl font-extrabold text-washi"
                     duration={1300}
                   />
-                  <div className="smallcaps text-washi-faint">trial score</div>
+                  <div className="smallcaps text-washi-faint">امتیاز آزمون</div>
                 </div>
               </div>
             </div>
 
             <div className="grid w-full grid-cols-2 gap-4">
-              <div className="border-l border-shu/60 pl-3">
-                <div className="smallcaps text-washi-faint">Accuracy</div>
+              <div className="border-r border-shu/60 pr-3">
+                <div className="smallcaps text-washi-faint">دقت</div>
                 <div className="font-display tnum text-2xl font-bold text-shu-bright">
-                  {acc}%
+                  {faDigits(acc)}٪
                 </div>
               </div>
-              <div className="border-l border-gold/60 pl-3">
-                <div className="smallcaps text-washi-faint">Speed</div>
+              <div className="border-r border-gold/60 pr-3">
+                <div className="smallcaps text-washi-faint">سرعت</div>
                 <div className="font-display tnum text-2xl font-bold text-gold-bright">
-                  {spd}
+                  {faDigits(spd)}
                 </div>
               </div>
             </div>
@@ -218,7 +217,7 @@ export function TrialFrame({
 
           {/* measurements */}
           <div className="panel cut-bl p-7">
-            <div className="smallcaps mb-4 text-gold">Measurements · 計測</div>
+            <div className="smallcaps mb-4 text-gold">جزئیات نتیجه</div>
             <div className="grid gap-x-8 sm:grid-cols-2">
               {stats.map((s, i) => (
                 <motion.div
@@ -249,11 +248,10 @@ export function TrialFrame({
 
             <div className="mt-7 flex items-center justify-between gap-4">
               <p className="max-w-sm text-xs leading-relaxed text-washi-faint">
-                Saved to your profile. Nothing here is estimated — every number
-                came from this run.
+                این نتیجه از همین اجرا به دست اومده؛ چیزی رو حدس نزدیم.
               </p>
               <button onClick={onContinue} className="btn-primary">
-                Next <span aria-hidden>→</span>
+                آزمون بعدی <span aria-hidden>←</span>
               </button>
             </div>
           </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { assetUrl } from "@/lib/site";
+import { faDigits } from "@/lib/format";
 
 import { motion } from "framer-motion";
 import { useMemo, useRef, useState } from "react";
@@ -18,15 +19,18 @@ const AVATAR: Record<string, string> = {
   neutral: assetUrl("portrait-neutral.jpg"),
 };
 
-const cleanPhone = (v: string) => v.replace(/[\s\-().]/g, "");
+const cleanPhone = (value: string) => value
+  .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+  .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+  .replace(/[\s\-().]/g, "");
 
 function validate(name: string, phone: string): string | null {
   const n = name.trim();
-  if (n.length < 2) return "Please enter the name you want on your card.";
-  if (n.length > 80) return "That name is too long (80 characters max).";
+  if (n.length < 2) return "اسمی که دوست داری روی پروفایلت باشه رو بنویس.";
+  if (n.length > 80) return "اسم خیلی طولانیه؛ کوتاه‌ترش کن.";
   const p = cleanPhone(phone);
   if (p && !/^\+?\d{7,15}$/.test(p)) {
-    return "Enter 7–15 digits and an optional leading +, or leave this field blank.";
+    return "شماره رو با ۷ تا ۱۵ رقم وارد کن؛ یا اگه نمی‌خوای، خالی بذارش.";
   }
   return null;
 }
@@ -81,14 +85,14 @@ export function RegisterScene() {
         <div>
           <StageHeading
             kanji="名"
-            kicker="The Register · 最終"
-            title="Sign the register."
-            lead="Give your profile a name. A contact number is optional; nothing is sent, and you can complete the journey without one."
+            kicker="پایان مسیر · ۰۵"
+            title="پروفایلت رو بساز."
+            lead="یه اسم برای پروفایلت انتخاب کن. شمارهٔ همراه کاملاً اختیاریه؛ بدون اون هم می‌تونی مسیر رو تموم کنی."
           />
 
           <form onSubmit={submit} className="mt-8 max-w-lg border border-white/10 bg-ink-2/75 p-5 shadow-2xl backdrop-blur-md sm:p-7" noValidate>
             <label className="smallcaps block text-gold" htmlFor="reg-name">
-              Name on the card
+              اسم روی پروفایل
             </label>
             <input
               id="reg-name"
@@ -98,14 +102,14 @@ export function RegisterScene() {
                 setName(e.target.value);
                 setError(null);
               }}
-              placeholder="The name on your profile"
+              placeholder="مثلاً: سارا یا آرش"
               autoComplete="name"
               maxLength={80}
               required
             />
 
             <label className="smallcaps mt-6 flex items-center justify-between text-gold" htmlFor="reg-phone">
-              <span>Mobile number</span><span className="text-[9px] text-washi-faint">OPTIONAL</span>
+              <span>شمارهٔ همراه</span><span className="text-[9px] text-washi-faint">اختیاری</span>
             </label>
             <input
               id="reg-phone"
@@ -115,7 +119,7 @@ export function RegisterScene() {
                 setPhone(e.target.value);
                 setError(null);
               }}
-              placeholder="+81 90 1234 5678"
+              placeholder="+۹۸ ۹۱۲ ۱۲۳ ۴۵۶۷"
               inputMode="tel"
               autoComplete="tel"
             />
@@ -123,8 +127,8 @@ export function RegisterScene() {
             <div className="mt-4 flex items-start gap-3 border border-white/[0.07] bg-white/[0.025] p-4">
               <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border border-gold/30 text-xs text-gold" aria-hidden>i</span>
               <p className="text-xs leading-relaxed text-washi-dim">
-                <span className="font-semibold text-washi">Private by default.</span>{" "}
-                This number is optional, never verified, and stays in this browser session. Nothing is uploaded and no message is sent.
+                <span className="font-semibold text-washi">اطلاعاتت پیش خودت می‌مونه.</span>{" "}
+                شماره اختیاریه و فقط توی همین نشست مرورگر ذخیره می‌شه؛ نه پیامکی میاد، نه اطلاعاتی جایی فرستاده می‌شه.
               </p>
             </div>
 
@@ -141,38 +145,38 @@ export function RegisterScene() {
 
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <button type="submit" disabled={busy} className="btn-primary">
-                {busy ? "Creating profile…" : "Create my profile"}
-                {!busy && <span aria-hidden>→</span>}
+                {busy ? "دارم پروفایلت رو می‌سازم…" : "ساخت پروفایل"}
+                {!busy && <span aria-hidden>←</span>}
               </button>
               <button
                 type="button"
                 onClick={() => go("reveal")}
                 className="smallcaps text-washi-faint transition hover:text-washi"
               >
-                ← back to results
+                برگشت به نتیجه‌ها ←
               </button>
             </div>
 
             <p className="mt-6 text-xs leading-relaxed text-washi-faint">
-              Saving: {Object.keys(state.results).length} trial results ·{" "}
-              {state.heightCm} cm · {state.weightKg} kg ·{" "}
-              {state.gender ?? "undisclosed"}.
+              تا اینجا {faDigits(Object.keys(state.results).length)} آزمون انجام دادی ·{" "}
+              قد: {faDigits(state.heightCm)} سانتی‌متر · وزن: {faDigits(state.weightKg)} کیلو ·{" "}
+              {state.gender === "male" ? "مرد" : state.gender === "female" ? "زن" : "ترجیح ندادی بگی"}
             </p>
           </form>
         </div>
 
         <div className="mx-auto self-start lg:sticky lg:top-24">
           <PlayerCard
-            name={name.trim() || "Unnamed"}
+            name={name.trim() || "بی‌نام"}
             portrait={AVATAR[avatar]}
             rank={profile.rank}
             overall={profile.overall}
             axes={profile.axes}
             achievements={achievementsFor(state.results)}
-            subtitle="Awaiting signature"
+            subtitle="پیش‌نمایش پروفایل"
           />
           <p className="mt-4 max-w-[340px] text-center text-xs text-washi-faint">
-            Your card updates live as you type.
+            با عوض کردن اسمت، پیش‌نمایش هم همون لحظه به‌روز می‌شه.
           </p>
         </div>
       </div>
@@ -204,24 +208,24 @@ export function SealedScene() {
           transition={{ duration: 0.7, ease }}
           className="text-center"
         >
-          <div className="smallcaps text-gold">Register signed · 完了</div>
+          <div className="smallcaps text-gold">پروفایلت آماده‌ست · 完了</div>
           <h1 className="font-display mt-3 text-[clamp(2rem,6vw,4rem)] leading-tight font-extrabold">
-            {state.displayName}, your trial is complete.
+            خب {state.displayName}، مسیرت رو تموم کردی!
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-washi-dim">
-            Your five trial results are now part of a profile created for this browser session.
-            {state.phone ? " Your optional number remains private, unverified, and on this device." : " Nothing was uploaded and no contact details were needed."}
+            نتیجهٔ پنج آزمونت توی پروفایلی که فقط همین نشست مرورگر بهش دسترسی داره ثبت شد.
+            {state.phone ? " شمارهٔ همراهت هم خصوصی و تأییدنشده می‌مونه." : " هیچ اطلاعاتی هم جایی فرستاده نشده."}
           </p>
         </motion.div>
 
         <PlayerCard
-          name={state.displayName || "Unnamed"}
+          name={state.displayName || "بی‌نام"}
           portrait={AVATAR[avatar]}
           rank={profile.rank}
           overall={profile.overall}
           axes={profile.axes}
           achievements={achievementsFor(state.results)}
-          subtitle={`Rank ${profile.rank.grade} · ${profile.rank.name}`}
+          subtitle={`رتبهٔ ${profile.rank.grade} · ${profile.rank.name}`}
         />
 
         <motion.div
@@ -234,10 +238,10 @@ export function SealedScene() {
             onClick={() => router.push(`/home?p=${state.playerId ?? ""}`)}
             className="btn-primary"
           >
-            Enter LaLaMoz <span aria-hidden>→</span>
+            دیدن پروفایلم <span aria-hidden>←</span>
           </button>
           <button onClick={reset} className="btn-ghost">
-            Run the trials again
+            دوباره از اول شروع کن
           </button>
         </motion.div>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { assetUrl } from "@/lib/site";
+import { faDigits } from "@/lib/format";
 
 import { motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
@@ -13,12 +14,12 @@ import { achievementsFor } from "@/lib/achievements";
 import { sfx } from "@/lib/sfx";
 import type { TrialKey } from "@/lib/types";
 
-const TRIAL_TITLES: Record<TrialKey, { jp: string; en: string }> = {
-  reaction: { jp: "果", en: "Fruit & Shadow" },
-  math: { jp: "算", en: "Mind of the Strategist" },
-  memory: { jp: "記", en: "The Memory Temple" },
-  focus: { jp: "心", en: "Discipline of the Mind" },
-  attention: { jp: "視", en: "The Unseen Blade" },
+const TRIAL_TITLES: Record<TrialKey, { jp: string; fa: string }> = {
+  reaction: { jp: "果", fa: "میوه و سایه" },
+  math: { jp: "算", fa: "ذهن راهبردی" },
+  memory: { jp: "記", fa: "معبد حافظه" },
+  focus: { jp: "心", fa: "تمرکز ذهن" },
+  attention: { jp: "視", fa: "تیغهٔ نادیدنی" },
 };
 
 const AVATAR: Record<string, string> = {
@@ -74,15 +75,15 @@ export function RevealScene() {
         >
           <div className="flex items-baseline gap-4">
             <span className="font-display text-3xl text-shu md:text-4xl">開</span>
-            <span className="smallcaps text-gold">The Reveal · 你的測定</span>
+            <span className="smallcaps text-gold">جمع‌بندی مسیر · نتیجهٔ آزمون‌ها</span>
           </div>
           <h1 className="font-display mt-3 text-[clamp(2.2rem,6vw,4.4rem)] leading-[1.02] font-extrabold text-washi">
-            This is your measure.
+            این تصویرِ امروز توئه.
           </h1>
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-washi-dim md:text-base">
             {present === 6
-              ? "All six axes were measured from your own runs — nothing here was estimated."
-              : `${present} of 6 axes were measured. Unplayed trials are shown as “—” rather than guessed.`}
+              ? "هر شش مهارت از روی آزمون‌هایی که انجام دادی حساب شدن؛ چیزی رو حدس نزدیم."
+              : `${faDigits(present)} تا از ۶ مهارت اندازه‌گیری شدن. برای آزمون‌هایی که انجام ندادی، امتیازی نساختیم.`}
           </p>
           <div className="mt-6 h-px w-full max-w-xl bg-gradient-to-r from-shu via-gold/60 to-transparent" />
         </motion.div>
@@ -92,13 +93,13 @@ export function RevealScene() {
           <div className="panel cut-tr p-4 md:p-7">
             <div className="mb-2 flex items-end justify-between">
               <div>
-                <div className="smallcaps text-gold">Six-axis profile · 六芒</div>
+                <div className="smallcaps text-gold">نمای شش‌مهارتی</div>
                 <div className="font-display mt-1 text-lg font-bold text-washi">
-                  Reaction · Calculation · Memory · Focus · Accuracy · Speed
+                  واکنش · حل مسئله · حافظه · تمرکز · دقت · سرعت عمل
                 </div>
               </div>
               <div className="text-right">
-                <div className="smallcaps text-washi-faint">Overall</div>
+                <div className="smallcaps text-washi-faint">امتیاز کلی</div>
                 <div className="font-display tnum text-5xl font-extrabold text-shu-bright">
                   <CountNumber value={profile.overall ?? 0} duration={1500} />
                 </div>
@@ -111,7 +112,7 @@ export function RevealScene() {
                 className="border px-3 py-1.5 font-display text-sm font-bold"
                 style={{ borderColor: profile.rank.hex, color: profile.rank.hex }}
               >
-                Rank {profile.rank.grade} — {profile.rank.name}
+                رتبهٔ {profile.rank.grade} — {profile.rank.name}
               </span>
               <span className="smallcaps self-center text-washi-faint">
                 {profile.rank.note}
@@ -121,7 +122,7 @@ export function RevealScene() {
 
           <div className="mx-auto">
             <PlayerCard
-              name="Name reserved"
+              name="اسم تو"
               portrait={AVATAR[avatar]}
               rank={profile.rank}
               overall={profile.overall}
@@ -129,7 +130,7 @@ export function RevealScene() {
               achievements={achievementsFor(state.results)}
             />
             <p className="mt-4 max-w-[340px] text-center text-xs leading-relaxed text-washi-faint">
-              Sign the register to seal your name onto this card.
+              اسمت رو وارد کن تا پروفایل شخصی‌ات کامل بشه.
             </p>
           </div>
         </div>
@@ -149,34 +150,34 @@ export function RevealScene() {
               >
                 <div className="flex items-baseline gap-3">
                   <span className="font-display text-2xl text-shu">{t.jp}</span>
-                  <span className="smallcaps text-washi-faint">Trial {i + 1}</span>
+                  <span className="smallcaps text-washi-faint">آزمون {faDigits(i + 1)}</span>
                 </div>
                 <div className="font-display mt-1 text-lg font-bold text-washi">
-                  {t.en}
+                  {t.fa}
                 </div>
                 <div className="mt-3 flex items-end gap-3">
                   <div>
-                    <div className="smallcaps text-washi-faint">Score</div>
+                    <div className="smallcaps text-washi-faint">امتیاز</div>
                     <div className="font-display tnum text-2xl font-extrabold text-gold-bright">
-                      {r?.score ?? "—"}
+                      {r ? faDigits(r.score) : "—"}
                     </div>
                   </div>
                   <div>
-                    <div className="smallcaps text-washi-faint">Acc</div>
+                    <div className="smallcaps text-washi-faint">دقت</div>
                     <div className="font-display tnum text-2xl font-extrabold text-washi">
-                      {r ? `${r.accuracy}%` : "—"}
+                      {r ? `٪${faDigits(r.accuracy)}` : "—"}
                     </div>
                   </div>
                   <div>
-                    <div className="smallcaps text-washi-faint">Spd</div>
+                    <div className="smallcaps text-washi-faint">سرعت</div>
                     <div className="font-display tnum text-2xl font-extrabold text-washi-dim">
-                      {r?.speed ?? "—"}
+                      {r ? faDigits(r.speed) : "—"}
                     </div>
                   </div>
                 </div>
                 <div className="mt-3 h-1.5 w-full bg-washi/12">
                   <motion.div
-                    className="h-full bg-gradient-to-r from-gold to-shu"
+                    className="h-full bg-gradient-to-l from-gold to-shu"
                     initial={{ width: 0 }}
                     animate={{ width: `${r?.score ?? 0}%` }}
                     transition={{ duration: 1, delay: 0.4 + i * 0.1, ease }}
@@ -190,11 +191,11 @@ export function RevealScene() {
         {/* ------------------------------------------------------- method -- */}
         <details className="panel cut-tr mt-8 p-5">
           <summary className="smallcaps cursor-pointer text-gold">
-            How these numbers were calculated
+            این امتیازها چطور حساب شدن؟
           </summary>
           <dl className="mt-4 grid gap-3 md:grid-cols-2">
             {SCORING_METHOD.map((m) => (
-              <div key={m.term} className="border-l border-shu/50 pl-3">
+              <div key={m.term} className="border-r border-shu/50 pr-3">
                 <dt className="font-display text-sm font-bold text-washi">{m.term}</dt>
                 <dd className="mt-1 text-xs leading-relaxed text-washi-dim">{m.how}</dd>
               </div>
@@ -204,11 +205,10 @@ export function RevealScene() {
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-5">
           <p className="max-w-md text-sm leading-relaxed text-washi-dim">
-            One step remains: your name and number, so this profile can be waiting
-            for you when you return.
+            فقط یه قدم مونده: برای پروفایلت اسم بذار. شمارهٔ همراه هم اختیاریه و هیچ اطلاعاتی جایی فرستاده نمی‌شه.
           </p>
           <button onClick={next} className="btn-primary">
-            Seal the Profile <span aria-hidden>→</span>
+            کامل کردن پروفایل <span aria-hidden>←</span>
           </button>
         </div>
       </div>

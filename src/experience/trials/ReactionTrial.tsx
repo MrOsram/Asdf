@@ -1,6 +1,7 @@
 "use client";
 
 import { assetUrl } from "@/lib/site";
+import { faDigits } from "@/lib/format";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useJourney } from "../JourneyContext";
@@ -245,7 +246,7 @@ function FruitGame({ onDone }: { onDone: (m: Record<string, number>) => void }) 
           burst(o.x, o.y, "#f0654a", 46, 520);
           burst(o.x, o.y, "#eccd87", 26, 380);
           sfx.boom();
-          setFlash("HIT THE SHADOW");
+          setFlash("سایه رو زدی!");
           finish();
           return;
         }
@@ -272,7 +273,7 @@ function FruitGame({ onDone }: { onDone: (m: Record<string, number>) => void }) 
         }
         burst(o.x, o.y, col, 18, 300);
         sfx.slice();
-        setFlash(`+1  ${s.hits}/${TARGET_HITS}`);
+        setFlash(`+۱  ${faDigits(s.hits)}/${faDigits(TARGET_HITS)}`);
 
         if (s.hits >= TARGET_HITS) {
           finish();
@@ -545,37 +546,37 @@ function FruitGame({ onDone }: { onDone: (m: Record<string, number>) => void }) 
       <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-4 md:p-6">
         <div className="flex gap-4 md:gap-6">
           <div>
-            <div className="smallcaps text-gold">Sliced</div>
+            <div className="smallcaps text-gold">زده‌شده</div>
             <div className="font-display tnum text-3xl font-extrabold text-washi md:text-4xl">
-              {hud.hits}
-              <span className="text-washi-faint">/{TARGET_HITS}</span>
+              {faDigits(hud.hits)}
+              <span className="text-washi-faint">/{faDigits(TARGET_HITS)}</span>
             </div>
           </div>
           <div>
-            <div className="smallcaps text-washi-faint">Missed</div>
+            <div className="smallcaps text-washi-faint">از دست‌رفته</div>
             <div className="font-display tnum text-3xl font-extrabold text-washi-dim md:text-4xl">
-              {hud.missed}
+              {faDigits(hud.missed)}
             </div>
           </div>
           <div>
-            <div className="smallcaps text-washi-faint">Shadows hit</div>
+            <div className="smallcaps text-washi-faint">برخورد با سایه</div>
             <div
               className={`font-display tnum text-3xl font-extrabold md:text-4xl ${
                 hud.bombs ? "text-shu-bright" : "text-washi-dim"
               }`}
             >
-              {hud.bombs}
+              {faDigits(hud.bombs)}
             </div>
           </div>
         </div>
         <div className="text-right">
-          <div className="smallcaps text-washi-faint">Time</div>
+          <div className="smallcaps text-washi-faint">زمان</div>
           <div
             className={`font-display tnum text-3xl font-extrabold md:text-4xl ${
               hud.left <= 8 ? "text-shu-bright" : "text-washi"
             }`}
           >
-            {hud.left}s
+            {faDigits(hud.left)} ثانیه
           </div>
         </div>
       </div>
@@ -584,7 +585,7 @@ function FruitGame({ onDone }: { onDone: (m: Record<string, number>) => void }) 
         <div className="pointer-events-none absolute inset-x-0 top-1/3 grid place-items-center">
           <span
             className={`font-display animate-[pulse_0.5s_ease-out] text-3xl font-extrabold tracking-[0.14em] md:text-5xl ${
-              flash.startsWith("HIT") ? "text-shu-bright" : "text-gold-bright"
+              flash.startsWith("سایه") ? "text-shu-bright" : "text-gold-bright"
             }`}
           >
             {flash}
@@ -594,7 +595,7 @@ function FruitGame({ onDone }: { onDone: (m: Record<string, number>) => void }) 
 
       <div className="pointer-events-none absolute inset-x-0 bottom-4 text-center">
         <span className="smallcaps text-washi-dim">
-          Drag across fruit to slice · avoid the shadows
+          روی میوه‌ها بکش تا نصف بشن؛ به سایه‌ها دست نزن.
         </span>
       </div>
     </div>
@@ -620,26 +621,26 @@ export function ReactionTrial() {
       const r: TrialResult = { ...base, ...parts };
       const rows: StatRow[] = [
         {
-          label: "Average reaction",
-          value: `${m.avgReactionMs} ms`,
-          hint: "from first sight of the fruit to your blade",
+          label: "میانگین زمان واکنش",
+          value: `${faDigits(m.avgReactionMs)} میلی‌ثانیه`,
+          hint: "از لحظهٔ دیده‌شدن میوه تا رسیدن تیغه",
           tone: "gold",
         },
-        { label: "Fastest slice", value: `${m.bestReactionMs} ms` },
-        { label: "Fruits sliced", value: `${m.hits} / 10`, tone: "moss" },
-        { label: "Missed targets", value: `${m.missed}` },
-        { label: "Shadows struck", value: `${m.bombs}`, tone: m.bombs ? "shu" : "washi" },
+        { label: "سریع‌ترین واکنش", value: `${faDigits(m.bestReactionMs)} میلی‌ثانیه` },
+        { label: "میوه‌های زده‌شده", value: `${faDigits(m.hits)} از ۱۰`, tone: "moss" },
+        { label: "میوه‌های ازدست‌رفته", value: faDigits(m.missed) },
+        { label: "برخورد با سایه", value: faDigits(m.bombs), tone: m.bombs ? "shu" : "washi" },
         {
-          label: "Accuracy",
-          value: `${m.accuracyPct}%`,
-          hint: "hits ÷ (hits + misses + bombs)",
+          label: "دقت",
+          value: `٪${faDigits(m.accuracyPct)}`,
+          hint: "میوه‌های زده‌شده تقسیم بر کل برخوردها",
         },
         {
-          label: "Outcome",
-          value: m.completed ? "Completed" : m.bombs ? "Cut down" : "Time out",
+          label: "نتیجه",
+          value: m.completed ? "آزمون کامل شد" : m.bombs ? "به سایه خوردی" : "وقت تموم شد",
           tone: m.completed ? "moss" : "shu",
         },
-        { label: "Run length", value: `${(m.durationMs / 1000).toFixed(1)} s` },
+        { label: "مدت آزمون", value: `${faDigits((m.durationMs / 1000).toFixed(1))} ثانیه` },
       ];
       setStats(rows);
       setResult(r);
@@ -653,21 +654,21 @@ export function ReactionTrial() {
     <TrialFrame
       index={1}
       kanji="果"
-      title="Fruit & Shadow"
-      subtitle="Lanterns rise over the bamboo court carrying fruit — and shadows. Ten slices and you pass; one touch of a shadow and the trial is over."
+      title="میوه و سایه"
+      subtitle="میوه‌ها و سایه‌ها توی محوطه بالا میان. ده میوه رو بزن تا رد بشی؛ اگه به سایه بخوری، آزمون همون‌جا تموم می‌شه."
       rules={[
-        "Slice ten pieces of fruit to complete the trial.",
-        "Shadows (bombs) end the run immediately — they cost you accuracy.",
-        "Fruit you let fall counts as a miss.",
-        "Sixty seconds. Slice with a drag, not a tap.",
+        "برای رد شدن، ده میوه رو با کشیدن انگشت نصف کن.",
+        "به سایه‌ها دست نزن؛ برخورد با هرکدوم آزمون رو تموم می‌کنه.",
+        "اگه میوه‌ای از دستت در بره، خطا حساب می‌شه.",
+        "شصت ثانیه وقت داری؛ انگشتت رو بکش، فقط ضربه نزن.",
       ]}
       measures={[
-        "Average reaction (ms)",
-        "Hits",
-        "Misses",
-        "Bomb collisions",
-        "Accuracy",
-        "Run length",
+        "میانگین واکنش",
+        "میوه‌های زده‌شده",
+        "خطاها",
+        "برخورد با سایه",
+        "دقت",
+        "مدت آزمون",
       ]}
       image={assetUrl("trial-fruit.svg")}
       phase={phase}

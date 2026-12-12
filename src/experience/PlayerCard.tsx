@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { assetUrl } from "@/lib/site";
+import { faDigits } from "@/lib/format";
 import type { RadarAxis } from "@/lib/scoring";
 import type { RankBadge } from "@/lib/scoring";
 
@@ -15,7 +16,7 @@ export function PlayerCard({
   rank,
   overall,
   axes,
-  subtitle = "Trial of the Four Blades",
+  subtitle = "آزمون‌های پنج‌گانه",
   animate = true,
   className = "",
   achievements = [],
@@ -63,9 +64,9 @@ export function PlayerCard({
         {/* header */}
         <div className="flex items-start justify-between">
           <div>
-            <div className="smallcaps text-[9px] text-washi-faint">LaLaMoz · 拉</div>
+            <div className="smallcaps text-[9px] text-washi-faint">لالاموز · 拉</div>
             <div className="font-display text-[13px] font-bold tracking-[0.24em] text-washi">
-              {subtitle.toUpperCase()}
+              {subtitle}
             </div>
           </div>
           <div
@@ -92,12 +93,12 @@ export function PlayerCard({
           {/* overall */}
           <div className="absolute bottom-2 left-3 right-3 flex items-end justify-between">
             <div className="min-w-0">
-              <div className="smallcaps text-[9px] text-gold">Overall</div>
+              <div className="smallcaps text-[9px] text-gold">امتیاز کلی</div>
               <div
                 className="font-display tnum text-[64px] leading-[0.85] font-extrabold"
                 style={{ color: rank.hex, textShadow: "0 6px 26px rgba(0,0,0,0.85)" }}
               >
-                {overall ?? "—"}
+                {overall === null ? "—" : faDigits(overall)}
               </div>
             </div>
             <div
@@ -145,7 +146,7 @@ export function PlayerCard({
               </span>
               <span className="relative h-[5px] flex-1 bg-washi/15">
                 <motion.span
-                  className="absolute inset-y-0 left-0"
+                  className="absolute inset-y-0 right-0"
                   style={{ background: rank.hex }}
                   initial={{ width: 0 }}
                   animate={{ width: `${a.value ?? 0}%` }}
@@ -153,7 +154,7 @@ export function PlayerCard({
                 />
               </span>
               <span className="tnum w-6 text-right text-[11px] font-bold text-washi">
-                {a.value ?? "—"}
+                {a.value === null ? "—" : faDigits(a.value)}
               </span>
             </div>
           ))}

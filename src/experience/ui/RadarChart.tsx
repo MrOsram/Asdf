@@ -42,7 +42,7 @@ export function RadarChart({
   return (
     <div className="relative mx-auto w-full max-w-[440px]">
       <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="w-full" role="img"
-        aria-label="Six axis skill radar">
+        aria-label="نمودار شش‌محورهٔ مهارت‌ها">
         <defs>
           <radialGradient id="radarFill" cx="50%" cy="50%">
             <stop offset="0%" stopColor="#f0654a" stopOpacity="0.55" />

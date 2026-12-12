@@ -22,24 +22,24 @@ const OPTIONS: {
     avatar: "male",
     img: assetUrl("portrait-male.jpg"),
     jp: "男",
-    en: "Male",
-    desc: "Steady stance, drawn blade — the front-line discipline.",
+    en: "مرد",
+    desc: "آمادهٔ روبه‌رو شدن با هر آزمونی.",
   },
   {
     key: "female",
     avatar: "female",
     img: assetUrl("portrait-female.jpg"),
     jp: "女",
-    en: "Female",
-    desc: "Light on the stone — precision over brute force.",
+    en: "زن",
+    desc: "با دقت و تمرکز، قدم‌به‌قدم جلو می‌ره.",
   },
   {
     key: "undisclosed",
     avatar: "neutral",
     img: assetUrl("portrait-neutral.jpg"),
     jp: "無",
-    en: "Prefer not to disclose",
-    desc: "The hooded wanderer — identity stays behind the veil.",
+    en: "ترجیح می‌دم نگم",
+    desc: "انتخابش با خودته؛ این گزینه هم کاملاً اوکیه.",
   },
 ];
 
@@ -59,15 +59,9 @@ export function IdentityScene() {
     <section className="min-h-[calc(100vh-3rem)] px-5 py-10 md:min-h-[calc(100vh-52px)] md:px-14 md:py-14">
       <StageHeading
         kanji="魂"
-        kicker="Character Creation · 01"
-        title={
-          <>
-            Who walks
-            <br />
-            through the gate?
-          </>
-        }
-        lead="Your choice sets the artwork that carries your profile through every trial and onto your final card. It is cosmetic — the trials measure only what you do."
+        kicker="ساخت پروفایل · ۰۱"
+        title="چه کسی قراره این راه رو بره؟"
+        lead="این انتخاب فقط ظاهر شخصیتت رو عوض می‌کنه؛ نتیجهٔ آزمون‌ها به انتخابت ربطی نداره."
       />
 
       <div className="mt-9 grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
@@ -119,7 +113,7 @@ export function IdentityScene() {
                   onBlur={() => setHover(null)}
                   onClick={() => pick(o.key)}
                   aria-pressed={isChosen}
-                  className={`group relative flex items-center gap-4 border p-3 text-left transition-all duration-300 ${
+                  className={`group relative flex items-center gap-4 border p-3 text-right transition-all duration-300 ${
                     isChosen
                       ? "border-shu bg-shu/10"
                       : "border-washi/15 bg-ink-2/70 hover:border-gold/60 hover:bg-ink-3"
@@ -162,14 +156,14 @@ export function IdentityScene() {
 
           <div className="flex flex-wrap items-center justify-between gap-4">
             <p className="max-w-xs text-xs leading-relaxed text-washi-faint">
-              You can change this before you sign the register at the end.
+              تا آخر مسیر می‌تونی انتخابت رو عوض کنی.
             </p>
             <button
               disabled={!chosen}
               onClick={next}
               className="btn-primary disabled:opacity-35"
             >
-              Lock Identity <span aria-hidden>→</span>
+              انتخابم همینه <span aria-hidden>←</span>
             </button>
           </div>
         </div>

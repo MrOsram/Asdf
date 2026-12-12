@@ -1,5 +1,7 @@
 "use client";
 
+import { faDigits } from "@/lib/format";
+
 import { assetUrl } from "@/lib/site";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -11,23 +13,23 @@ import { sfx } from "@/lib/sfx";
 import type { TrialResult } from "@/lib/types";
 
 /* =========================================================================
-   TRIAL 03 — SHORT-TERM MEMORY · "The Memory Temple"
+   TRIAL 03 — SHORT-TERM MEMORY · "معبد حافظه"
    Four elemental lanterns fire in a sequence; you reproduce it exactly.
    Three levels × three attempts. Two correct reproductions clear a level;
    two failures inside a level end the trial. Speed only counts correct runs.
    ========================================================================= */
 
 const PADS = [
-  { kanji: "火", name: "Fire", color: "#d8452f", glow: "#f0654a" },
-  { kanji: "月", name: "Moon", color: "#c9a44c", glow: "#eccd87" },
-  { kanji: "水", name: "Water", color: "#46688f", glow: "#7ea4d0" },
-  { kanji: "木", name: "Tree", color: "#7f9160", glow: "#a3b781" },
+  { kanji: "火", name: "آتش", color: "#d8452f", glow: "#f0654a" },
+  { kanji: "月", name: "ماه", color: "#c9a44c", glow: "#eccd87" },
+  { kanji: "水", name: "آب", color: "#46688f", glow: "#7ea4d0" },
+  { kanji: "木", name: "درخت", color: "#7f9160", glow: "#a3b781" },
 ];
 
 const LEVELS = [
-  { name: "Easy", jp: "易", lengths: [3, 3, 4], on: 680, off: 300 },
-  { name: "Medium", jp: "中", lengths: [4, 5, 5], on: 560, off: 250 },
-  { name: "Hard", jp: "難", lengths: [6, 6, 7], on: 480, off: 210 },
+  { name: "آسون", jp: "易", lengths: [3, 3, 4], on: 680, off: 300 },
+  { name: "معمولی", jp: "中", lengths: [4, 5, 5], on: 560, off: 250 },
+  { name: "سخت", jp: "難", lengths: [6, 6, 7], on: 480, off: 210 },
 ];
 
 type GamePhase = "intro" | "show" | "input" | "feedback";
@@ -99,27 +101,27 @@ export function MemoryTrial() {
       const r: TrialResult = { ...base, ...scoreTrial(base) };
       setStats([
         {
-          label: "Levels cleared",
-          value: `${passed} / 3`,
+          label: "مرحله‌های ردشده",
+          value: `${faDigits(passed)} از ۳`,
           tone: passed === 3 ? "moss" : "shu",
         },
         {
-          label: "Highest difficulty",
+          label: "بالاترین درجه",
           value: passed === 0 ? "—" : `${LEVELS[passed - 1].name} ${LEVELS[passed - 1].jp}`,
           tone: "gold",
         },
-        { label: "Longest sequence held", value: `${st.longest} lanterns`, tone: "gold" },
-        { label: "Correct attempts", value: `${st.correct} / ${st.attempts}`, tone: "moss" },
-        { label: "Incorrect attempts", value: `${st.attempts - st.correct}`, tone: "shu" },
-        { label: "Memory accuracy", value: `${m.accuracyPct}%` },
+        { label: "بلندترین الگوی به‌خاطرسپرده‌شده", value: `${faDigits(st.longest)} فانوس`, tone: "gold" },
+        { label: "تلاش‌های درست", value: `${faDigits(st.correct)} از ${faDigits(st.attempts)}`, tone: "moss" },
+        { label: "تلاش‌های اشتباه", value: faDigits(st.attempts - st.correct), tone: "shu" },
+        { label: "دقت حافظه", value: `${faDigits(m.accuracyPct)}٪` },
         {
-          label: "Reproduction speed",
-          value: `${m.reproduceSpeedPct}`,
-          hint: "time kept while entering a correct sequence",
+          label: "سرعت پاسخ‌گویی",
+          value: `${faDigits(m.reproduceSpeedPct)}٪`,
+          hint: "سرعتت هنگام واردکردن الگوی درست",
         },
         {
-          label: "Outcome",
-          value: completed ? "Temple mastered" : passed === 0 ? "First hall" : `${LEVELS[passed - 1].name} cleared`,
+          label: "نتیجه",
+          value: completed ? "معبد رو فتح کردی" : passed === 0 ? "راهرو اول" : `${LEVELS[passed - 1].name} رد شد`,
         },
       ]);
       setResult(r);
@@ -235,15 +237,15 @@ export function MemoryTrial() {
     <TrialFrame
       index={3}
       kanji="記"
-      title="The Memory Temple"
-      subtitle="Four elemental lanterns burn in sequence. Hold the pattern in your mind, then strike them back in exactly the same order. Two clean reproductions and the level opens."
+      title="معبد حافظه"
+      subtitle="چهار فانوس یکی‌یکی روشن می‌شن. ترتیبشون رو به خاطر بسپار و دقیقاً همون‌جوری انتخابشون کن. با دو بار پاسخ درست، از این مرحله رد می‌شی."
       rules={[
-        "Three levels — Easy, Medium, Hard — with three attempts each.",
-        "Two correct reproductions clear a level; two failures end the trial.",
-        "Sequences grow longer at every level: 3 lanterns up to 7.",
-        "Watch closely: the lanterns give no hints once you must answer.",
+        "سه درجه داریم: آسون، معمولی و سخت؛ برای هرکدوم سه بار فرصت داری.",
+        "با دو پاسخ درست از هر مرحله رد می‌شی؛ دو بار اشتباه هم آزمون رو تموم می‌کنه.",
+        "هرچی جلوتر بری، الگوها طولانی‌تر می‌شن؛ از سه تا فانوس تا هفت‌تا.",
+        "خوب حواست رو جمع کن؛ موقع پاسخ‌دادن دیگه راهنمایی‌ای نمی‌بینی.",
       ]}
-      measures={["Levels cleared", "Longest sequence", "Correct", "Incorrect", "Accuracy"]}
+      measures={["مرحله‌های ردشده", "بلندترین الگو", "درست", "اشتباه", "دقت"]}
       image={assetUrl("trial-temple.svg")}
       phase={frame}
       onStart={start}
@@ -263,29 +265,29 @@ export function MemoryTrial() {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <div className="smallcaps text-gold">
-                  {LEVELS[level].name} {LEVELS[level].jp} · Attempt {attempt + 1} of 3
+                  {LEVELS[level].name} {LEVELS[level].jp} · تلاش {faDigits(attempt + 1)} از ۳
                 </div>
                 <div className="font-display mt-2 text-3xl font-extrabold text-washi md:text-4xl">
                   {watching
-                    ? "Watch the lanterns"
+                    ? "به فانوس‌ها دقت کن"
                     : gp === "input"
-                      ? "Repeat the sequence"
+                      ? "الگو رو تکرار کن"
                       : outcome === "correct"
-                        ? "Held in mind"
-                        : "The pattern broke"}
+                        ? "درست یادت موند"
+                        : "ترتیب یادت رفت"}
                 </div>
               </div>
               <div className="flex gap-6">
                 <div>
-                  <div className="smallcaps text-washi-faint">Length</div>
+                  <div className="smallcaps text-washi-faint">تعداد</div>
                   <div className="font-display tnum text-3xl font-bold text-washi">
-                    {seq.length}
+                    {faDigits(seq.length)}
                   </div>
                 </div>
                 <div>
-                  <div className="smallcaps text-washi-faint">Cleared</div>
+                  <div className="smallcaps text-washi-faint">ردشده</div>
                   <div className="font-display tnum text-3xl font-bold text-gold-bright">
-                    {levelsCleared}/3
+                    {faDigits(levelsCleared)}/۳
                   </div>
                 </div>
               </div>
@@ -296,7 +298,7 @@ export function MemoryTrial() {
                 <div key={l.name} className="flex-1">
                   <div className="h-1.5 w-full bg-washi/14">
                     <div
-                      className="h-full bg-gradient-to-r from-gold to-shu transition-all duration-500"
+                      className="h-full bg-gradient-to-l from-gold to-shu transition-all duration-500"
                       style={{
                         width:
                           li < level
@@ -370,17 +372,17 @@ export function MemoryTrial() {
                 >
                   {gp === "intro" && (
                     <span className="smallcaps-lg text-gold">
-                      {LEVELS[level].name} {LEVELS[level].jp} — {seq.length} lanterns
+                      {LEVELS[level].name} {LEVELS[level].jp} — {faDigits(seq.length)} فانوس
                     </span>
                   )}
                   {gp === "show" && (
                     <span className="smallcaps-lg tnum text-washi-dim">
-                      {showIdx >= 0 ? `${showIdx + 1} / ${seq.length}` : "…"}
+                      {showIdx >= 0 ? `${showIdx + 1} / ${faDigits(seq.length)}` : "…"}
                     </span>
                   )}
                   {gp === "input" && (
                     <span className="smallcaps-lg tnum text-shu-bright">
-                      {entered.length} / {seq.length}
+                      {entered.length} / {faDigits(seq.length)}
                     </span>
                   )}
                   {gp === "feedback" && (
@@ -389,7 +391,7 @@ export function MemoryTrial() {
                         outcome === "correct" ? "text-gold-bright" : "text-shu-bright"
                       }`}
                     >
-                      {outcome === "correct" ? "Sequence reproduced" : "Wrong lantern"}
+                      {outcome === "correct" ? "الگو رو درست تکرار کردی" : "فانوس اشتباه رو زدی"}
                     </span>
                   )}
                 </motion.div>
