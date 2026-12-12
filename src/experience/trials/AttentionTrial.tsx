@@ -1,5 +1,7 @@
 "use client";
 
+import { faDigits } from "@/lib/format";
+
 import { assetUrl } from "@/lib/site";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -12,7 +14,7 @@ import { sfx } from "@/lib/sfx";
 import type { TrialResult } from "@/lib/types";
 
 /* =========================================================================
-   TRIAL 05 — SELECTIVE ATTENTION (bonus) · "The Unseen Blade"
+   TRIAL 05 — SELECTIVE ATTENTION (bonus) · "تیغهٔ تیزبین"
    Shadows and sealed targets cross the courtyard together. Strike only the
    gold seals: a wrong strike or a target you let pass both cost accuracy.
    25 seconds. Its accuracy and speed feed the Accuracy / Processing Speed
@@ -68,21 +70,21 @@ export function AttentionTrial() {
     const base = { key: "attention" as const, metrics: m, completedAt: Date.now() };
     const r: TrialResult = { ...base, ...scoreTrial(base) };
     setStats([
-      { label: "Seals struck", value: `${t.hits}`, tone: "moss" },
-      { label: "Shadows struck by mistake", value: `${t.wrong}`, tone: "shu" },
-      { label: "Seals let pass", value: `${t.missed}`, tone: "shu" },
+      { label: "نشان‌های زده‌شده", value: faDigits(t.hits), tone: "moss" },
+      { label: "برخورد اشتباه با سایه", value: faDigits(t.wrong), tone: "shu" },
+      { label: "نشان‌های ازدست‌رفته", value: faDigits(t.missed), tone: "shu" },
       {
-        label: "Average strike latency",
-        value: avg ? `${avg} ms` : "—",
-        hint: "from entering the courtyard to your strike",
+        label: "میانگین زمان واکنش",
+        value: avg ? `${faDigits(avg)} میلی‌ثانیه` : "—",
+        hint: "از ورود شکل به محوطه تا وقتی که می‌زنی",
         tone: "gold",
       },
-      { label: "Fastest strike", value: t.lats.length ? `${m.bestTapMs} ms` : "—" },
-      { label: "Accuracy", value: `${m.accuracyPct}%` },
-      { label: "Targets offered", value: `${total}` },
+      { label: "سریع‌ترین واکنش", value: t.lats.length ? `${faDigits(m.bestTapMs)} میلی‌ثانیه` : "—" },
+      { label: "دقت", value: `${faDigits(m.accuracyPct)}٪` },
+      { label: "تعداد شکل‌ها", value: faDigits(total) },
       {
-        label: "Outcome",
-        value: m.accuracyPct >= 80 ? "Unseen blade" : m.accuracyPct >= 60 ? "Steady hand" : "Wild swing",
+        label: "نتیجه",
+        value: m.accuracyPct >= 80 ? "تیغهٔ تیزبین" : m.accuracyPct >= 60 ? "دستت روونه" : "ضربه‌ها خطا رفت",
         tone: "gold",
       },
     ]);
@@ -174,15 +176,15 @@ export function AttentionTrial() {
     <TrialFrame
       index={5}
       kanji="視"
-      title="The Unseen Blade"
-      subtitle="The courtyard fills with moving shapes. Sealed marks are yours to strike; shadows must be allowed to pass. One wrong strike and your accuracy pays for it."
+      title="تیغهٔ تیزبین"
+      subtitle="شکل‌های مختلف از جلوت رد می‌شن. نشان‌های طلایی رو بزن و بذار سایه‌ها رد بشن. هر ضربهٔ اشتباه از دقتت کم می‌کنه."
       rules={[
-        "Strike only the figures carrying the gold seal.",
-        "Let every shadow pass — striking one is a penalty.",
-        "A seal you let cross the courtyard is counted as a miss.",
-        "Twenty-five seconds, no pauses, no second chances.",
+        "فقط شکل‌هایی رو بزن که نشان طلایی دارن.",
+        "بذار همهٔ سایه‌ها رد بشن؛ زدنشون جریمه داره.",
+        "اگه نشانی از محوطه رد بشه، خطا حساب می‌شه.",
+        "بیست‌وپنج ثانیه وقت داری؛ مکث و فرصت دوباره‌ای در کار نیست.",
       ]}
-      measures={["Seals struck", "Wrong strikes", "Missed seals", "Strike latency", "Accuracy"]}
+      measures={["نشان‌های زده‌شده", "ضربه‌های اشتباه", "نشان‌های ازدست‌رفته", "زمان واکنش", "دقت"]}
       image={assetUrl("trial-attention.svg")}
       phase={frame}
       onStart={start}
@@ -202,36 +204,36 @@ export function AttentionTrial() {
           <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between p-4 md:p-6">
             <div className="flex gap-5 md:gap-7">
               <div>
-                <div className="smallcaps text-gold">Seals</div>
+                <div className="smallcaps text-gold">نشان‌ها</div>
                 <div className="font-display tnum text-3xl font-extrabold text-washi md:text-4xl">
-                  {tally.current.hits}
+                  {faDigits(tally.current.hits)}
                 </div>
               </div>
               <div>
-                <div className="smallcaps text-washi-faint">Wrong</div>
+                <div className="smallcaps text-washi-faint">اشتباه</div>
                 <div
                   className={`font-display tnum text-3xl font-extrabold md:text-4xl ${
                     tally.current.wrong ? "text-shu-bright" : "text-washi-dim"
                   }`}
                 >
-                  {tally.current.wrong}
+                  {faDigits(tally.current.wrong)}
                 </div>
               </div>
               <div>
-                <div className="smallcaps text-washi-faint">Passed</div>
+                <div className="smallcaps text-washi-faint">ردشده</div>
                 <div className="font-display tnum text-3xl font-extrabold text-washi-dim md:text-4xl">
-                  {tally.current.missed}
+                  {faDigits(tally.current.missed)}
                 </div>
               </div>
             </div>
             <div className="text-right">
-              <div className="smallcaps text-washi-faint">Time</div>
+              <div className="smallcaps text-washi-faint">زمان</div>
               <div
                 className={`font-display tnum text-3xl font-extrabold md:text-4xl ${
                   left <= 5 ? "text-shu-bright" : "text-washi"
                 }`}
               >
-                {Math.ceil(left)}s
+                {faDigits(Math.ceil(left))} ثانیه
               </div>
             </div>
           </div>
@@ -240,8 +242,8 @@ export function AttentionTrial() {
           <div className="pointer-events-none absolute inset-x-0 top-[68px] z-30 mx-4 h-[5px] overflow-hidden bg-washi/12 md:mx-6">
             <div
               ref={drainRef}
-              className="h-full w-full bg-gradient-to-r from-gold via-shu to-shu-bright"
-              style={{ transformOrigin: "left", transform: "scaleX(1)" }}
+              className="h-full w-full bg-gradient-to-l from-gold via-shu to-shu-bright"
+              style={{ transformOrigin: "right", transform: "scaleX(1)" }}
             />
           </div>
 
@@ -269,7 +271,7 @@ export function AttentionTrial() {
                     touchAction: "manipulation",
                   }}
                   role="button"
-                  aria-label={s.kind === "target" ? "Sealed mark" : "Shadow"}
+                  aria-label={s.kind === "target" ? "نشان طلایی" : "سایه"}
                   tabIndex={-1}
                 >
                   <div style={{ animation: "bob 1.15s ease-in-out infinite alternate" }}>
@@ -318,8 +320,8 @@ export function AttentionTrial() {
 
           <div className="pointer-events-none absolute inset-x-0 bottom-5 z-30 text-center">
             <span className="smallcaps text-washi">
-              Strike the <span className="text-gold-bright">seals</span> · let the{" "}
-              <span className="text-ai-bright">shadows</span> pass
+              نشان‌های <span className="text-gold-bright">طلایی</span> رو بزن · بذار{" "}
+              <span className="text-ai-bright">سایه‌ها</span> رد بشن
             </span>
           </div>
         </div>

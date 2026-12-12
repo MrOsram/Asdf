@@ -1,5 +1,7 @@
 "use client";
 
+import { faDigits } from "@/lib/format";
+
 import { assetUrl } from "@/lib/site";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -12,17 +14,17 @@ import { sfx } from "@/lib/sfx";
 import type { TrialResult } from "@/lib/types";
 
 /* =========================================================================
-   TRIAL 04 — FOCUS & COGNITIVE CONTROL · "Discipline of the Mind"
+   TRIAL 04 — FOCUS & COGNITIVE CONTROL · "تمرکز ذهن"
    A Stroop interference task: the word spells one colour, the ink is
    another. You must name the INK. Five trials, 6 s each, randomised, with
    at least three incongruent (conflicting) items.
    ========================================================================= */
 
 const INK = [
-  { name: "Red", jp: "赤", hex: "#e2553c" },
-  { name: "Blue", jp: "青", hex: "#5b83b8" },
-  { name: "Green", jp: "緑", hex: "#8fa56e" },
-  { name: "Yellow", jp: "黄", hex: "#d9b25c" },
+  { name: "قرمز", jp: "赤", hex: "#e2553c" },
+  { name: "آبی", jp: "青", hex: "#5b83b8" },
+  { name: "سبز", jp: "緑", hex: "#8fa56e" },
+  { name: "زرد", jp: "黄", hex: "#d9b25c" },
 ];
 
 const BUDGET = 6000;
@@ -93,25 +95,25 @@ export function FocusTrial() {
     const base = { key: "focus" as const, metrics: m, completedAt: Date.now() };
     const r: TrialResult = { ...base, ...scoreTrial(base) };
     setStats([
-      { label: "Correct answers", value: `${t.correct} / ${COUNT}`, tone: "moss" },
-      { label: "Incorrect answers", value: `${t.incorrect}`, tone: "shu" },
+      { label: "جواب‌های درست", value: `${faDigits(t.correct)} از ${faDigits(COUNT)}`, tone: "moss" },
+      { label: "جواب‌های اشتباه", value: faDigits(t.incorrect), tone: "shu" },
       {
-        label: "Average response",
-        value: t.msCount ? `${m.avgMs} ms` : "—",
+        label: "میانگین زمان پاسخ",
+        value: t.msCount ? `${faDigits(m.avgMs)} میلی‌ثانیه` : "—",
         tone: "gold",
-        hint: "timeouts excluded from the mean",
+        hint: "جواب‌های بی‌پاسخ توی میانگین حساب نمی‌شن",
       },
-      { label: "Accuracy", value: `${m.accuracyPct}%` },
+      { label: "دقت", value: `${faDigits(m.accuracyPct)}٪` },
       {
-        label: "Under time pressure",
-        value: `${COUNT - t.timeouts}/${COUNT} answered`,
-        hint: `${BUDGET / 1000}s per item`,
+        label: "پاسخ در زمان محدود",
+        value: `${faDigits(COUNT - t.timeouts)} از ${faDigits(COUNT)} پاسخ داده شد`,
+        hint: `${faDigits(BUDGET / 1000)} ثانیه برای هر سؤال`,
       },
-      { label: "Timed out", value: `${t.timeouts}`, tone: t.timeouts ? "shu" : "washi" },
-      { label: "Conflicting items", value: `${t.incongruent} of ${COUNT}` },
+      { label: "بی‌پاسخ", value: faDigits(t.timeouts), tone: t.timeouts ? "shu" : "washi" },
+      { label: "سؤال‌های با رنگ متناقض", value: `${faDigits(t.incongruent)} از ${faDigits(COUNT)}` },
       {
-        label: "Outcome",
-        value: m.accuracyPct >= 80 ? "Disciplined mind" : m.accuracyPct >= 60 ? "Held the line" : "Mind wandered",
+        label: "نتیجه",
+        value: m.accuracyPct >= 80 ? "ذهن متمرکز" : m.accuracyPct >= 60 ? "خوب دوام آوردی" : "حواست پرت شد",
         tone: "gold",
       },
     ]);
@@ -191,15 +193,15 @@ export function FocusTrial() {
     <TrialFrame
       index={4}
       kanji="心"
-      title="Discipline of the Mind"
-      subtitle="Five words, each burning in a colour that contradicts its meaning. Name the ink, never the word. This is where the mind betrays the hand."
+      title="تمرکز ذهن"
+      subtitle="پنج کلمه می‌بینی که رنگ نوشته با معنی‌شون فرق داره. رنگ نوشته رو انتخاب کن، نه خود کلمه رو؛ اینجا ذهن ممکنه گولت بزنه."
       rules={[
-        "Five questions, six seconds each.",
-        "The word says one colour; the ink says another. Answer the INK.",
-        "Answer by choosing the colour you actually see.",
-        "Wrong and timed-out answers both advance you — accuracy is what matters.",
+        "پنج سؤال داری و برای هرکدوم شش ثانیه وقت.",
+        "کلمه یه رنگ رو می‌گه، ولی خودش رنگ دیگه‌ای داره؛ رنگ نوشته رو انتخاب کن.",
+        "همون رنگی رو بزن که واقعاً می‌بینی.",
+        "با جواب اشتباه یا تموم‌شدن وقت هم می‌ری سؤال بعد؛ چیزی که مهمه دقته.",
       ]}
-      measures={["Correct", "Incorrect", "Avg response", "Accuracy", "Time pressure"]}
+      measures={["درست", "اشتباه", "میانگین پاسخ", "دقت", "زمان محدود"]}
       image={assetUrl("trial-temple.svg")}
       phase={frame}
       onStart={start}
@@ -226,7 +228,7 @@ export function FocusTrial() {
             <div className="flex items-end justify-between">
               <div>
                 <div className="smallcaps text-gold">
-                  Item {idx + 1} of {COUNT} · discipline
+                  سؤال {faDigits(idx + 1)} از {faDigits(COUNT)} · تمرکز
                 </div>
                 <div className="mt-2 flex gap-1.5">
                   {Array.from({ length: COUNT }, (_, i) => (
@@ -240,9 +242,9 @@ export function FocusTrial() {
                 </div>
               </div>
               <div className="text-right">
-                <div className="smallcaps text-washi-faint">Window</div>
+                <div className="smallcaps text-washi-faint">زمان</div>
                 <div className="font-display tnum text-2xl font-bold text-washi">
-                  {(BUDGET / 1000).toFixed(0)}s
+                  {faDigits((BUDGET / 1000).toFixed(0))} ثانیه
                 </div>
               </div>
             </div>
@@ -250,8 +252,8 @@ export function FocusTrial() {
             <div className="relative mt-3 h-[6px] w-full overflow-hidden bg-washi/12">
               <div
                 ref={drainRef}
-                className="absolute inset-0 h-full w-full bg-gradient-to-r from-gold via-shu to-shu-bright"
-                style={{ transformOrigin: "left", transform: "scaleX(1)" }}
+                className="absolute inset-0 h-full w-full bg-gradient-to-l from-gold via-shu to-shu-bright"
+                style={{ transformOrigin: "right", transform: "scaleX(1)" }}
               />
             </div>
 
@@ -266,7 +268,7 @@ export function FocusTrial() {
               >
                 <div className="text-center">
                   <div className="smallcaps text-washi-faint">
-                    What colour is the ink?
+                    رنگ نوشته چیه؟
                   </div>
                   <div
                     className="font-display mt-4 text-[clamp(3.4rem,15vw,9rem)] leading-none font-extrabold tracking-[0.04em] uppercase transition-colors duration-200"
@@ -275,7 +277,7 @@ export function FocusTrial() {
                     {INK[item.word].name}
                   </div>
                   <div className="mt-3 font-display text-xl text-washi-dim">
-                    {INK[item.word].jp} — but look at the ink, not the word
+                    {INK[item.word].jp} — به رنگ نوشته نگاه کن، نه خود کلمه
                   </div>
                 </div>
 
@@ -307,7 +309,7 @@ export function FocusTrial() {
                           {c.name}
                         </span>
                         {isTruth && (
-                          <span className="smallcaps ml-auto text-gold md:ml-0">✓</span>
+                          <span className="smallcaps mr-auto text-gold md:mr-0">✓</span>
                         )}
                       </button>
                     );
@@ -324,15 +326,15 @@ export function FocusTrial() {
                       }`}
                     >
                       {answered === -1
-                        ? "The bell rang — time gone"
+                        ? "وقتت تموم شد"
                         : answered === item.ink
-                          ? "Correct — you read the ink"
-                          : `Ink was ${INK[item.ink].name}`}
+                          ? "آفرین، رنگ نوشته رو درست دیدی"
+                          : `رنگ نوشته ${INK[item.ink].name} بود`}
                     </motion.span>
                   )}
                   {!locked && (
                     <span className="smallcaps text-washi-faint">
-                      {remaining} remaining
+                      {faDigits(remaining)} سؤال مونده
                     </span>
                   )}
                 </div>

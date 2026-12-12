@@ -8,11 +8,11 @@ import { sfx, unlockAudio } from "@/lib/sfx";
 import { ease } from "../ui/atoms";
 
 const LINES = [
-  { who: "Kagemaru", jp: "影丸", text: "Above the cloud line, a temple keeps no record of names — only of the trials you choose to face." },
-  { who: "Kagemaru", jp: "影丸", text: "I am Kagemaru. I once stood where you stand now, certain I already knew my own measure." },
-  { who: "Kagemaru", jp: "影丸", text: "Five trials wait beyond this gate: the hand, the mind, memory, stillness, and sight." },
-  { who: "Kagemaru", jp: "影丸", text: "They will not flatter you. They will give you something more useful: a place to begin." },
-  { who: "Kagemaru", jp: "影丸", text: "Step forward. Your story is yours to write." },
+  { who: "کامه‌مارو", jp: "影丸", text: "بالای ابرها معبدی هست که توش اسم کسی رو نمی‌نویسن؛ فقط معلوم می‌شه از پس چه چیزهایی برمیای." },
+  { who: "کامه‌مارو", jp: "影丸", text: "من کامه‌مارو هستم. یه روزی خودم جای تو ایستاده بودم و فکر می‌کردم خودم رو خوب می‌شناسم." },
+  { who: "کامه‌مارو", jp: "影丸", text: "پنج آزمون پیش روت هست: سرعت دست، حساب‌وکتاب، حافظه، تمرکز و دقت." },
+  { who: "کامه‌مارو", jp: "影丸", text: "اینجا خبری از تعریف الکی نیست؛ در عوض، یه نقطهٔ شروع واقعی پیدا می‌کنی." },
+  { who: "کامه‌مارو", jp: "影丸", text: "حالا نوبت توئه. داستان خودت رو از همین‌جا شروع کن." },
 ] as const;
 
 type Phase = "title" | "dialogue" | "invite";
@@ -106,54 +106,54 @@ export function IntroScene() {
               <motion.div key="title" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.65, ease }}>
                 <div className="mb-7 flex items-center gap-3">
                   <span className="h-px w-8 bg-shu-bright" />
-                  <span className="smallcaps text-gold-bright">A quiet test of who you are</span>
+                  <span className="smallcaps text-gold-bright">یه فرصت برای شناختن خودت</span>
                 </div>
                 <p className="font-display text-sm tracking-[0.54em] text-washi/65">L A L A M O Z</p>
                 <h1 className="font-display mt-4 text-[clamp(3.25rem,7vw,6.6rem)] font-medium leading-[0.92] tracking-[-0.045em] text-washi">
-                  The art of<br /><span className="text-gold-bright">your measure.</span>
+                  خودت رو<br /><span className="text-gold-bright">از نو بشناس.</span>
                 </h1>
                 <p className="mt-7 max-w-md text-[15px] leading-7 text-washi/72 md:text-base">
-                  Five small trials. A clearer view of the strengths you carry — and the ones still waiting to emerge.
+                  پنج آزمون کوتاه؛ یه نگاه روشن‌تر به توانایی‌هایی که داری و اون‌هایی که هنوز کشفشون نکردی.
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-4">
                   <button onClick={begin} className="btn-primary group">
-                    <span>Begin the journey</span>
-                    <span aria-hidden className="text-lg transition-transform group-hover:translate-x-1">↗</span>
+                    <span>بزن بریم</span>
+                    <span aria-hidden className="text-lg transition-transform group-hover:-translate-x-1">←</span>
                   </button>
-                  <span className="smallcaps text-washi/45">About 5 minutes · No account</span>
+                  <span className="smallcaps text-washi/45">حدود ۵ دقیقه · بدون ساخت حساب</span>
                 </div>
                 <div className="mt-12 flex items-center gap-5 border-t border-washi/15 pt-5">
-                  <div><div className="font-display text-xl text-washi">05</div><div className="smallcaps mt-1 text-[9px] text-washi/45">Trials</div></div>
+                  <div><div className="font-display text-xl text-washi">۰۵</div><div className="smallcaps mt-1 text-[9px] text-washi/45">آزمون</div></div>
                   <span className="h-8 w-px bg-washi/15" />
-                  <div><div className="font-display text-xl text-washi">06</div><div className="smallcaps mt-1 text-[9px] text-washi/45">Attributes</div></div>
+                  <div><div className="font-display text-xl text-washi">۰۶</div><div className="smallcaps mt-1 text-[9px] text-washi/45">مهارت</div></div>
                   <span className="h-8 w-px bg-washi/15" />
-                  <div><div className="font-display text-xl text-washi">01</div><div className="smallcaps mt-1 text-[9px] text-washi/45">Personal profile</div></div>
+                  <div><div className="font-display text-xl text-washi">۰۱</div><div className="smallcaps mt-1 text-[9px] text-washi/45">پروفایل شخصی</div></div>
                 </div>
               </motion.div>
             )}
 
             {phase === "dialogue" && (
               <motion.div key="dialogue" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.45, ease }}>
-                <div className="smallcaps mb-7 text-gold-bright">Before the first step <span className="ml-2 text-washi/40">— A word from your guide</span></div>
-                <motion.div key={line} initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45, ease }} className="border-l border-gold/45 pl-5 sm:pl-8">
+                <div className="smallcaps mb-7 text-gold-bright">قبل از شروع <span className="mr-2 text-washi/40">— حرفی از راهنمای تو</span></div>
+                <motion.div key={line} initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45, ease }} className="border-r border-gold/45 pr-5 sm:pr-8">
                   <div className="flex items-center gap-3">
                     <div className="h-12 w-12 overflow-hidden rounded-full border border-gold/35 bg-ink-3 sm:h-14 sm:w-14">
                       <div className="h-full w-full bg-cover bg-[center_20%]" style={{ backgroundImage: `url(${assetUrl("portrait-neutral.jpg")})` }} />
                     </div>
-                    <div><div className="smallcaps text-gold">{LINES[line].who}</div><div className="mt-1 font-display text-sm text-washi/50">{LINES[line].jp} <span className="ml-2 font-ui text-xs">Keeper of the pass</span></div></div>
+                    <div><div className="smallcaps text-gold">{LINES[line].who}</div><div className="mt-1 font-display text-sm text-washi/50">{LINES[line].jp} <span className="mr-2 font-ui text-xs">نگهبان گذرگاه</span></div></div>
                   </div>
                   <p aria-live="polite" className="font-display mt-7 min-h-[8rem] text-[clamp(1.55rem,3.5vw,2.65rem)] leading-[1.32] text-washi">
                     <Typewriter text={LINES[line].text} onDone={() => setTyped(true)} />
                   </p>
                 </motion.div>
                 <div className="mt-8 flex flex-wrap items-center justify-between gap-5 border-t border-washi/15 pt-5">
-                  <div className="flex items-center gap-2" aria-label={`Story ${line + 1} of ${LINES.length}`}>
+                  <div className="flex items-center gap-2" aria-label={`بخش ${"۰۱۲۳۴۵"[line + 1]} از ${"۰۱۲۳۴۵"[LINES.length]}`}>
                     {LINES.map((_, index) => <span key={index} className={`h-1 transition-all duration-500 ${index === line ? "w-8 bg-gold" : index < line ? "w-4 bg-gold/50" : "w-4 bg-washi/15"}`} />)}
-                    <span className="tnum ml-2 text-xs text-washi/45">0{line + 1} / 0{LINES.length}</span>
+                    <span className="tnum mr-2 text-xs text-washi/45">{"۰۱۲۳۴۵"[line + 1]} / ۰۵</span>
                   </div>
                   <button onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)} onTouchStart={() => setHeld(true)} onTouchEnd={() => setHeld(false)} onClick={() => typed ? advance() : setTyped(true)} className="btn-ghost min-w-36">
-                    {typed ? line === LINES.length - 1 ? "Finish story" : "Continue" : "Reveal line"}
-                    <span aria-hidden>{typed ? "→" : "⌄"}</span>
+                    {typed ? line === LINES.length - 1 ? "داستان رو تموم کن" : "ادامه" : "نمایش ادامه"}
+                    <span aria-hidden>{typed ? "←" : "⌄"}</span>
                   </button>
                 </div>
               </motion.div>
@@ -161,11 +161,11 @@ export function IntroScene() {
 
             {phase === "invite" && (
               <motion.div key="invite" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease }}>
-                <div className="mb-7 flex items-center gap-3"><span className="h-px w-8 bg-shu-bright" /><span className="smallcaps text-gold-bright">The gate is open</span></div>
-                <p className="font-display text-sm tracking-[0.36em] text-washi/55">FIVE TRIALS · ONE PERSONAL JOURNEY</p>
-                <h2 className="font-display mt-5 text-[clamp(2.8rem,6vw,5.4rem)] font-medium leading-[0.98] tracking-[-0.035em]">First, choose<br /><span className="text-gold-bright">how you arrive.</span></h2>
-                <p className="mt-6 max-w-md text-base leading-7 text-washi/70">There is no perfect score here. Just your own starting point — and a chance to see it more clearly.</p>
-                <button onClick={next} className="btn-primary group mt-9"><span>Choose your profile</span><span aria-hidden className="text-lg transition-transform group-hover:translate-x-1">↗</span></button>
+                <div className="mb-7 flex items-center gap-3"><span className="h-px w-8 bg-shu-bright" /><span className="smallcaps text-gold-bright">دروازه بازه</span></div>
+                <p className="font-display text-sm tracking-[0.2em] text-washi/55">پنج آزمون کوتاه · یه مسیر مخصوص خودت</p>
+                <h2 className="font-display mt-5 text-[clamp(2.8rem,6vw,5.4rem)] font-medium leading-[0.98] tracking-[-0.035em]">اول انتخاب کن<br /><span className="text-gold-bright">چطور شروع می‌کنی.</span></h2>
+                <p className="mt-6 max-w-md text-base leading-7 text-washi/70">اینجا جواب درست و غلطی وجود نداره؛ فقط قراره نقطهٔ شروع خودت رو بهتر بشناسی.</p>
+                <button onClick={next} className="btn-primary group mt-9"><span>انتخاب پروفایل</span><span aria-hidden className="text-lg transition-transform group-hover:-translate-x-1">←</span></button>
               </motion.div>
             )}
           </AnimatePresence>
@@ -173,9 +173,9 @@ export function IntroScene() {
       </div>
 
       <div className="absolute bottom-7 left-8 z-10 hidden items-center gap-3 md:flex">
-        <span className="h-px w-8 bg-washi/40" /><span className="smallcaps text-[9px] text-washi/45">Walk your own path</span>
+        <span className="h-px w-8 bg-washi/40" /><span className="smallcaps text-[9px] text-washi/45">مسیر خودت رو برو</span>
       </div>
-      {phase !== "invite" && <button onClick={() => { unlockAudio(); next(); }} className="smallcaps absolute right-8 top-7 z-20 rounded-full border border-white/15 bg-ink/30 px-4 py-2.5 text-[9px] text-washi/70 backdrop-blur-md transition hover:border-gold/50 hover:text-washi">Skip introduction <span aria-hidden className="ml-2">↗</span></button>}
+      {phase !== "invite" && <button onClick={() => { unlockAudio(); next(); }} className="smallcaps absolute right-8 top-7 z-20 rounded-full border border-white/15 bg-ink/30 px-4 py-2.5 text-[9px] text-washi/70 backdrop-blur-md transition hover:border-gold/50 hover:text-washi">رد کردن مقدمه <span aria-hidden className="mr-2">↗</span></button>}
     </section>
   );
 }
