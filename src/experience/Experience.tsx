@@ -3,7 +3,6 @@
 import { MotionConfig } from "framer-motion";
 import { Chrome, StageCut } from "./ui/Chrome";
 import { useJourney } from "./JourneyContext";
-import { IntroScene } from "./scenes/IntroScene";
 import { IdentityScene } from "./scenes/IdentityScene";
 import { HeightScene } from "./scenes/HeightScene";
 import { WeightScene } from "./scenes/WeightScene";
@@ -18,8 +17,6 @@ import type { Stage } from "@/lib/types";
 
 function render(stage: Stage) {
   switch (stage) {
-    case "intro":
-      return <IntroScene />;
     case "identity":
       return <IdentityScene />;
     case "height":
@@ -43,7 +40,7 @@ function render(stage: Stage) {
     case "sealed":
       return <SealedScene />;
     default:
-      return <IntroScene />;
+      return <IdentityScene />;
   }
 }
 
