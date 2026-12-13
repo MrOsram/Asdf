@@ -331,7 +331,7 @@ export function MemoryTrial() {
                     style={{
                       background: isLit
                         ? `radial-gradient(circle at 50% 42%, ${p.glow}, ${p.color} 72%)`
-                        : "linear-gradient(180deg, rgba(22,26,33,0.95), rgba(8,9,11,0.95))",
+                        : `linear-gradient(145deg, ${p.glow} 0%, ${p.color} 100%)`,
                       boxShadow: isLit
                         ? `0 0 60px -6px ${p.glow}, inset 0 0 40px rgba(255,255,255,0.25)`
                         : isEntered
@@ -340,15 +340,6 @@ export function MemoryTrial() {
                       transform: isLit ? "scale(1.05)" : "scale(1)",
                     }}
                   >
-                    <span
-                      className="font-display absolute inset-0 grid place-items-center text-5xl font-bold transition-colors md:text-7xl"
-                      style={{ color: isLit ? "#08090b" : p.color }}
-                    >
-                      {p.symbol}
-                    </span>
-                    <span className="smallcaps absolute inset-x-0 bottom-2 text-[10px] text-washi-faint">
-                      {p.name}
-                    </span>
                     {isEntered && (
                       <span
                         className="absolute right-2 top-2 h-3 w-3 rounded-full"
