@@ -543,25 +543,25 @@ function FruitGame({ onDone }: { onDone: (m: Record<string, number>) => void }) 
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
 
       {/* HUD */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-4 md:p-6">
-        <div className="flex gap-4 md:gap-6">
+      <div className="pointer-events-none absolute inset-x-0 top-0 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 p-4 md:flex md:justify-between md:p-6">
+        <div className="grid min-w-0 grid-cols-3 gap-2 md:flex md:gap-6">
           <div>
-            <div className="smallcaps text-gold">زده‌شده</div>
-            <div className="font-display tnum text-3xl font-extrabold text-washi md:text-4xl">
+            <div className="smallcaps min-h-6 leading-tight text-gold md:min-h-0">زده‌شده</div>
+            <div className="font-display tnum min-w-[4ch] whitespace-nowrap text-3xl font-extrabold text-washi md:text-4xl">
               {faDigits(hud.hits)}
               <span className="text-washi-faint">/{faDigits(TARGET_HITS)}</span>
             </div>
           </div>
           <div>
-            <div className="smallcaps text-washi-faint">از دست‌رفته</div>
-            <div className="font-display tnum text-3xl font-extrabold text-washi-dim md:text-4xl">
+            <div className="smallcaps min-h-6 leading-tight text-washi-faint md:min-h-0">از دست‌رفته</div>
+            <div className="font-display tnum min-w-[3ch] text-3xl font-extrabold text-washi-dim md:text-4xl">
               {faDigits(hud.missed)}
             </div>
           </div>
           <div>
-            <div className="smallcaps text-washi-faint">برخورد با سایه</div>
+            <div className="smallcaps min-h-6 leading-tight text-washi-faint md:min-h-0">برخورد با سایه</div>
             <div
-              className={`font-display tnum text-3xl font-extrabold md:text-4xl ${
+              className={`font-display tnum min-w-[3ch] text-3xl font-extrabold md:text-4xl ${
                 hud.bombs ? "text-shu-bright" : "text-washi-dim"
               }`}
             >
@@ -570,9 +570,9 @@ function FruitGame({ onDone }: { onDone: (m: Record<string, number>) => void }) 
           </div>
         </div>
         <div className="text-right">
-          <div className="smallcaps text-washi-faint">زمان</div>
+          <div className="smallcaps min-h-6 leading-tight text-washi-faint md:min-h-0">زمان</div>
           <div
-            className={`font-display tnum text-3xl font-extrabold md:text-4xl ${
+            className={`font-display tnum min-w-[9ch] whitespace-nowrap text-3xl font-extrabold md:text-4xl ${
               hud.left <= 8 ? "text-shu-bright" : "text-washi"
             }`}
           >

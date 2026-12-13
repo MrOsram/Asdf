@@ -306,8 +306,8 @@ export function MathTrial() {
           <div className="relative mx-auto flex min-h-[calc(100dvh-3rem)] max-w-4xl flex-col justify-center px-5 py-10 md:min-h-[calc(100dvh-52px)] md:px-10">
             {/* progress + timer */}
             <div className="flex items-end justify-between gap-6">
-              <div>
-                <div className="smallcaps text-gold">
+              <div className="min-h-12">
+                <div className="smallcaps min-h-5 leading-5 text-gold">
                   سؤال {faDigits(qi + 1)} از ۶ · {LEVEL_NAME[q.level]}
                 </div>
                 <div className="mt-2 flex gap-1.5">
@@ -327,7 +327,7 @@ export function MathTrial() {
               </div>
               <div className="text-right">
                 <div className="smallcaps text-washi-faint">زمان باقی‌مونده</div>
-                <div className="font-display tnum text-2xl font-bold text-washi">
+                <div className="font-display tnum min-w-[8ch] whitespace-nowrap text-2xl font-bold text-washi">
                   {faDigits((q.budget / 1000).toFixed(0))} ثانیه
                 </div>
               </div>
@@ -367,7 +367,7 @@ export function MathTrial() {
                         key={opt}
                         onClick={() => answer(opt)}
                         disabled={answered}
-                        className={`font-display tnum relative border py-5 text-2xl font-bold transition-all duration-200 md:py-7 md:text-4xl ${
+                        className={`font-display tnum relative flex h-20 items-center justify-center border text-2xl font-bold transition-all duration-200 md:h-28 md:text-4xl ${
                           isRight
                             ? "border-gold bg-gold/20 text-gold-bright"
                             : revealWrong
@@ -389,7 +389,7 @@ export function MathTrial() {
                   })}
                 </div>
 
-                <div className="mt-7 text-center">
+                <div className="mt-7 grid min-h-12 place-items-center text-center">
                   <AnimatePresence>
                     {answered && (
                       <motion.span
