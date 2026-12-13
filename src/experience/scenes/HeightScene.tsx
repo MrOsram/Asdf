@@ -18,6 +18,13 @@ const avatarFor = (gender: string | null): AvatarKey =>
 const MIN = 130;
 const MAX = 215;
 
+const imperial = (cm: number) => {
+  const total = Math.round(cm / 2.54);
+  const feet = Math.floor(total / 12);
+  const inches = total % 12;
+  return `${faDigits(feet)} فوت و ${faDigits(inches)} اینچ`;
+};
+
 export function HeightScene() {
   const { state, patch, next } = useJourney();
   const centimeters = state.heightCm;
@@ -26,14 +33,14 @@ export function HeightScene() {
   const gateHeight = 330;
 
   return (
-    <section className="min-h-[calc(100dvh-3.5rem)] px-4 py-4 sm:px-5 md:px-10 md:py-5">
+    <section className="min-h-[calc(100svh-3rem)] px-5 py-8 md:min-h-[calc(100svh-52px)] md:px-14 md:py-12">
       <StageHeading
         title="قدت چقدره؟"
-        lead="این عدد فقط برای نمایش پروفایله، نه ارزیابی سلامتی."
+        lead="خط‌کش رو جابه‌جا کن و قدت رو تنظیم کن. تصویر شخصیتت بدون پس‌زمینه‌ست و هم‌زمان با عدد قدت تغییر می‌کنه؛ این عدد فقط برای نمایش پروفایله."
       />
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.9fr)]">
-        <div className="panel relative hidden overflow-hidden p-4 sm:p-6 lg:block">
+      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.9fr)]">
+        <div className="panel relative overflow-hidden p-4 sm:p-6">
           <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_120%,rgba(216,69,47,0.12),transparent_62%)]" />
           <div className="relative flex items-end justify-center gap-3 pt-3 sm:gap-6" style={{ height: gateHeight + 36 }}>
             <svg className="absolute right-0 top-0 h-full w-14 sm:w-16" viewBox="0 0 60 400" preserveAspectRatio="none" aria-hidden="true">
@@ -70,13 +77,17 @@ export function HeightScene() {
         </div>
 
         <div className="flex flex-col justify-between gap-5">
-          <div className="panel p-4 sm:p-5">
+          <div className="panel p-5 sm:p-6">
             <div className="flex items-end justify-between gap-4">
               <div>
                 <div className="smallcaps text-washi-faint">قد شما</div>
                 <div className="font-display tnum mt-1 text-[clamp(3.5rem,11vw,5.5rem)] leading-none font-extrabold text-washi">
                   {faDigits(centimeters)}<span className="mr-2 font-ui text-lg font-medium text-gold">سانتی‌متر</span>
                 </div>
+              </div>
+              <div className="text-right">
+                <div className="smallcaps text-washi-faint">واحد دیگر</div>
+                <div className="font-display tnum mt-1 text-base text-washi-dim">{imperial(centimeters)}</div>
               </div>
             </div>
             <input
@@ -93,9 +104,17 @@ export function HeightScene() {
             <div className="mt-1 flex justify-between text-[11px] text-washi-faint">
               <span>{faDigits(MIN)} سانتی‌متر</span><span className="smallcaps">بکش تا تنظیم بشه</span><span>{faDigits(MAX)} سانتی‌متر</span>
             </div>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {[155, 165, 172, 180, 190].map((value) => (
+                <button key={value} onClick={() => { patch({ heightCm: value }); sfx.tick(); }} aria-pressed={centimeters === value} className={`tnum rounded-sm border px-3 py-1.5 text-xs transition ${centimeters === value ? "border-gold bg-gold/15 text-gold-bright" : "border-washi/18 text-washi-dim hover:border-washi/50 hover:text-washi"}`}>
+                  {faDigits(value)}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="mt-3 flex justify-start">
-            <button onClick={next} className="btn-primary w-full sm:w-auto">بریم سراغ وزن <span aria-hidden>←</span></button>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <p className="max-w-xs text-xs leading-relaxed text-washi-faint">این عدد برای قضاوت پزشکی یا سنجش سلامتی نیست.</p>
+            <button onClick={next} className="btn-primary">بریم سراغ وزن <span aria-hidden>←</span></button>
           </div>
         </div>
       </div>

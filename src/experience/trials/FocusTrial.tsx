@@ -191,6 +191,8 @@ export function FocusTrial() {
 
   return (
     <TrialFrame
+      index={4}
+      kanji="ت"
       title="تمرکز ذهن"
       subtitle="پنج کلمه می‌بینی که رنگ نوشته با معنی‌شون فرق داره. رنگ نوشته رو انتخاب کن، نه خود کلمه رو؛ اینجا ذهن ممکنه گولت بزنه."
       rules={[
@@ -199,6 +201,7 @@ export function FocusTrial() {
         "همون رنگی رو بزن که واقعاً می‌بینی.",
         "با جواب اشتباه یا تموم‌شدن وقت هم می‌ری سؤال بعد؛ چیزی که مهمه دقته.",
       ]}
+      measures={["درست", "اشتباه", "میانگین پاسخ", "دقت", "زمان محدود"]}
       image={assetUrl("trial-temple.svg")}
       phase={frame}
       onStart={start}
@@ -207,7 +210,7 @@ export function FocusTrial() {
       onContinue={() => next()}
     >
       {frame === "play" && item && (
-        <div className="relative min-h-[calc(100dvh-3.5rem)] md:min-h-[calc(100dvh-3.5rem)]">
+        <div className="relative min-h-[calc(100vh-3rem)] md:min-h-[calc(100vh-52px)]">
           {/* ink-wash field: no photo, this trial is purely typographic */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,#161a21_0%,#08090b_72%)]" />
           <motion.div
@@ -221,7 +224,7 @@ export function FocusTrial() {
             transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
           />
 
-          <div className="relative mx-auto flex min-h-[calc(100dvh-3.5rem)] max-w-4xl flex-col justify-center px-5 py-10 md:min-h-[calc(100dvh-3.5rem)] md:px-10">
+          <div className="relative mx-auto flex min-h-[calc(100vh-3rem)] max-w-4xl flex-col justify-center px-5 py-10 md:min-h-[calc(100vh-52px)] md:px-10">
             <div className="flex items-end justify-between">
               <div>
                 <div className="smallcaps text-gold">

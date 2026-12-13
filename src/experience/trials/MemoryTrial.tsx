@@ -235,6 +235,8 @@ export function MemoryTrial() {
 
   return (
     <TrialFrame
+      index={3}
+      kanji="ح"
       title="معبد حافظه"
       subtitle="چهار فانوس یکی‌یکی روشن می‌شن. ترتیبشون رو به خاطر بسپار و دقیقاً همون‌جوری انتخابشون کن. با دو بار پاسخ درست، از این مرحله رد می‌شی."
       rules={[
@@ -243,6 +245,7 @@ export function MemoryTrial() {
         "هرچی جلوتر بری، الگوها طولانی‌تر می‌شن؛ از سه تا فانوس تا هفت‌تا.",
         "خوب حواست رو جمع کن؛ موقع پاسخ‌دادن دیگه راهنمایی‌ای نمی‌بینی.",
       ]}
+      measures={["مرحله‌های ردشده", "بلندترین الگو", "درست", "اشتباه", "دقت"]}
       image={assetUrl("trial-temple.svg")}
       phase={frame}
       onStart={start}
@@ -251,14 +254,14 @@ export function MemoryTrial() {
       onContinue={() => next()}
     >
       {frame === "play" && (
-        <div className="relative min-h-[calc(100dvh-3.5rem)] md:min-h-[calc(100dvh-3.5rem)]">
+        <div className="relative min-h-[calc(100vh-3rem)] md:min-h-[calc(100vh-52px)]">
           <div
             className="absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: `url(${assetUrl("trial-temple.svg")})` }}
           />
           <div className="absolute inset-0 bg-ink/82" />
 
-          <div className="relative mx-auto flex min-h-[calc(100dvh-3.5rem)] max-w-4xl flex-col justify-center px-5 py-10 md:min-h-[calc(100dvh-3.5rem)] md:px-10">
+          <div className="relative mx-auto flex min-h-[calc(100vh-3rem)] max-w-4xl flex-col justify-center px-5 py-10 md:min-h-[calc(100vh-52px)] md:px-10">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <div className="smallcaps text-gold">

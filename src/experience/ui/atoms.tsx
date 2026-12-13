@@ -19,7 +19,7 @@ export function StageHeading({
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.06 }}
-        className="font-display text-[clamp(1.75rem,4.6vw,3.4rem)] leading-[1.16] font-extrabold text-washi"
+        className="font-display mt-3 text-[clamp(2rem,5.4vw,3.9rem)] leading-[1.18] font-extrabold text-washi"
       >
         {title}
       </motion.h1>
@@ -28,11 +28,17 @@ export function StageHeading({
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.16 }}
-          className="mt-2 max-w-xl text-sm leading-relaxed text-washi-dim md:text-base"
+          className="mt-4 max-w-xl text-[15px] leading-relaxed text-washi-dim md:text-base"
         >
           {lead}
         </motion.p>
       )}
+      <motion.div
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: 1 }}
+        transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        className="mt-6 h-px origin-right bg-gradient-to-l from-shu via-gold/60 to-transparent"
+      />
     </div>
   );
 }
