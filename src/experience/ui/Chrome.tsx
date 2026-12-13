@@ -32,7 +32,7 @@ export function Chrome({ children }: { children: ReactNode }) {
   const restart = () => {
     if (window.confirm("می‌خوای مسیر رو پاک کنی و از اول شروع کنی؟")) {
       reset();
-      go("intro");
+      go("identity");
     }
   };
 
@@ -43,7 +43,7 @@ export function Chrome({ children }: { children: ReactNode }) {
       <Petals />
 
       <aside className="fixed right-0 top-0 z-30 hidden h-full w-16 flex-col items-center justify-between border-l border-white/[0.08] bg-ink-2/75 py-4 backdrop-blur-sm md:flex">
-        <button onClick={() => go("intro")} className="group flex flex-col items-center gap-3" title="برگشت به دروازهٔ شروع">
+        <button onClick={() => go("identity")} className="group flex flex-col items-center gap-3" title="بازگشت به انتخاب پروفایل">
           <span className="grid h-7 w-7 rotate-45 place-items-center border border-gold/55 transition group-hover:border-gold"><span className="-rotate-45 font-display text-[10px] text-gold">ل</span></span>
           <span className="font-display text-center text-[11px] text-washi/80 group-hover:text-gold-bright">لالاموز</span>
         </button>

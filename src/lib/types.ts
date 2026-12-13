@@ -18,7 +18,6 @@ export type Gender = "male" | "female" | "undisclosed";
 export type AvatarKey = "male" | "female" | "neutral";
 
 export type Stage =
-  | "intro"
   | "identity"
   | "height"
   | "weight"
@@ -32,7 +31,6 @@ export type Stage =
   | "sealed";
 
 export const STAGE_FLOW: Stage[] = [
-  "intro",
   "identity",
   "height",
   "weight",
@@ -75,7 +73,7 @@ export interface JourneyState {
 
 export const EMPTY_JOURNEY: JourneyState = {
   v: 1,
-  stage: "intro",
+  stage: "identity",
   gender: null,
   heightCm: 172,
   weightKg: 68,

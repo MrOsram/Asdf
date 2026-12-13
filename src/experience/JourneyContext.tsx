@@ -43,11 +43,13 @@ function load(): JourneyState {
   try {
     const raw = window.sessionStorage.getItem(KEY);
     if (!raw) return { ...EMPTY_JOURNEY, startedAt: Date.now() };
-    const parsed = JSON.parse(raw) as JourneyState;
-    if (parsed.v !== 1 || !STAGE_FLOW.includes(parsed.stage)) {
+    const parsed = JSON.parse(raw) as Omit<JourneyState, "stage"> & { stage: string };
+    const stage: Stage | undefined =
+      parsed.stage === "intro" ? "identity" : (parsed.stage as Stage);
+    if (parsed.v !== 1 || !stage || !STAGE_FLOW.includes(stage)) {
       return { ...EMPTY_JOURNEY, startedAt: Date.now() };
     }
-    return { ...EMPTY_JOURNEY, ...parsed };
+    return { ...EMPTY_JOURNEY, ...parsed, stage };
   } catch {
     return { ...EMPTY_JOURNEY, startedAt: Date.now() };
   }
@@ -80,7 +82,7 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
     (stage: Stage) => {
       unlockAudio();
       setState((s) => {
-        if (s.stage !== stage && stage !== "intro") sfx.tick();
+        if (s.stage !== stage) sfx.tick();
         return { ...s, stage };
       });
       window.scrollTo({ top: 0, behavior: "auto" });
