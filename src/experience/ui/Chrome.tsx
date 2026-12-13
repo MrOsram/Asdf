@@ -19,7 +19,6 @@ function Petals() {
 export function Chrome({ children }: { children: ReactNode }) {
   const { state, stageIndex, progress, go, back, reset } = useJourney();
   const [muted, setMutedState] = useState(false);
-  const trialIndex = TRIAL_STAGES.indexOf(state.stage);
 
   useEffect(() => setMutedState(isMuted()), []);
 
@@ -108,7 +107,6 @@ export function Chrome({ children }: { children: ReactNode }) {
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /></svg>
             </button>
           </div>
-          {trialIndex >= 0 && <span className="smallcaps hidden text-gold sm:inline">آزمون {faDigits(trialIndex + 1)} از {faDigits(TRIAL_STAGES.length)}</span>}
           <div
             className="relative h-[3px] w-8 bg-washi/12 sm:w-16 md:w-40"
             role="progressbar"

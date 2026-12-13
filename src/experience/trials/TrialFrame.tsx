@@ -17,7 +17,6 @@ export interface StatRow {
 }
 
 export function TrialFrame({
-  index,
   kanji,
   title,
   subtitle,
@@ -31,7 +30,6 @@ export function TrialFrame({
   onContinue,
   children,
 }: {
-  index: number;
   kanji: string;
   title: string;
   subtitle: string;
@@ -67,9 +65,6 @@ export function TrialFrame({
           >
             <div className="flex items-center gap-4">
               <span className="font-display text-5xl text-shu">{kanji}</span>
-                <span className="smallcaps text-gold">
-                آزمون {faDigits(index)} از ۵
-              </span>
             </div>
             <h2 className="font-display mt-4 text-[clamp(2.2rem,6vw,4.4rem)] leading-[1.16] font-extrabold text-washi">
               {title}

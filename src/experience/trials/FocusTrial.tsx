@@ -191,7 +191,6 @@ export function FocusTrial() {
 
   return (
     <TrialFrame
-      index={4}
       kanji="ت"
       title="تمرکز ذهن"
       subtitle="پنج کلمه می‌بینی که رنگ نوشته با معنی‌شون فرق داره. رنگ نوشته رو انتخاب کن، نه خود کلمه رو؛ اینجا ذهن ممکنه گولت بزنه."
