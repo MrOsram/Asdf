@@ -74,7 +74,7 @@ export function RegisterScene() {
     "w-full rounded-sm border border-white/10 bg-ink/55 px-4 py-3.5 font-ui text-base text-washi outline-none transition placeholder:text-washi-faint/70 focus:border-gold/70 focus:bg-ink-2";
 
   return (
-    <section className="relative min-h-[calc(100vh-3rem)] overflow-hidden md:min-h-[calc(100vh-52px)]">
+    <section className="relative min-h-[calc(100dvh-3rem)] overflow-hidden md:min-h-[calc(100dvh-52px)]">
       <div
         className="absolute inset-0 bg-cover bg-center opacity-45"
         style={{ backgroundImage: `url(${assetUrl("journey-hero.jpg")})` }}
@@ -192,7 +192,7 @@ export function SealedScene() {
     state.gender === "male" ? "male" : state.gender === "female" ? "female" : "neutral";
 
   return (
-    <section className="relative min-h-[calc(100vh-3rem)] overflow-hidden md:min-h-[calc(100vh-52px)]">
+    <section className="relative min-h-[calc(100dvh-3rem)] overflow-hidden md:min-h-[calc(100dvh-52px)]">
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: `url(${assetUrl("journey-hero.jpg")})` }}

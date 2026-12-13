@@ -254,14 +254,14 @@ export function MemoryTrial() {
       onContinue={() => next()}
     >
       {frame === "play" && (
-        <div className="relative min-h-[calc(100vh-3rem)] md:min-h-[calc(100vh-52px)]">
+        <div className="relative min-h-[calc(100dvh-3rem)] md:min-h-[calc(100dvh-52px)]">
           <div
             className="absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: `url(${assetUrl("trial-temple.svg")})` }}
           />
           <div className="absolute inset-0 bg-ink/82" />
 
-          <div className="relative mx-auto flex min-h-[calc(100vh-3rem)] max-w-4xl flex-col justify-center px-5 py-10 md:min-h-[calc(100vh-52px)] md:px-10">
+          <div className="relative mx-auto flex min-h-[calc(100dvh-3rem)] max-w-4xl flex-col justify-center px-5 py-10 md:min-h-[calc(100dvh-52px)] md:px-10">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <div className="smallcaps text-gold">

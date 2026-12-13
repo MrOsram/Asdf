@@ -27,7 +27,7 @@ export function WeightScene() {
   const pounds = Math.round(kilograms * 2.20462);
 
   return (
-    <section className="min-h-[calc(100svh-3rem)] px-5 py-8 md:min-h-[calc(100svh-52px)] md:px-14 md:py-12">
+    <section className="min-h-[calc(100dvh-3rem)] px-5 py-8 md:min-h-[calc(100dvh-52px)] md:px-14 md:py-12">
       <StageHeading
         title="وزنت چقدره؟"
         lead="عدد رو با خط‌کش تنظیم کن. تصویر شخصیتت بدون پس‌زمینه‌ست؛ این اطلاعات هم فقط توی همین پروفایل می‌مونه و برای قضاوت یا سنجش سلامتی استفاده نمی‌شه."

@@ -48,7 +48,7 @@ export function TrialFrame({
   /* ------------------------------------------------------------ briefing */
   if (phase === "brief") {
     return (
-      <section className="relative min-h-[calc(100vh-3rem)] overflow-hidden md:min-h-[calc(100vh-52px)]">
+      <section className="relative min-h-[calc(100dvh-3rem)] overflow-hidden md:min-h-[calc(100dvh-52px)]">
         <motion.div
           initial={{ scale: 1.14, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
@@ -59,7 +59,7 @@ export function TrialFrame({
         <div className="absolute inset-0 bg-gradient-to-l from-ink via-ink/85 to-ink/40" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/60" />
 
-        <div className="relative grid min-h-[calc(100vh-3rem)] items-end gap-8 px-5 py-10 md:min-h-[calc(100vh-52px)] md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-center md:px-14 md:py-14">
+        <div className="relative grid min-h-[calc(100dvh-3rem)] items-end gap-8 px-5 py-10 md:min-h-[calc(100dvh-52px)] md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-center md:px-14 md:py-14">
           <motion.div
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
@@ -134,7 +134,7 @@ export function TrialFrame({
   /* -------------------------------------------------------------- play -- */
   if (phase === "play") {
     return (
-      <section className="relative min-h-[calc(100vh-3rem)] overflow-hidden md:min-h-[calc(100vh-52px)]">
+      <section className="relative min-h-[calc(100dvh-3rem)] overflow-hidden md:min-h-[calc(100dvh-52px)]">
         {children}
       </section>
     );
@@ -148,7 +148,7 @@ export function TrialFrame({
   const circ = 2 * Math.PI * R;
 
   return (
-    <section className="relative min-h-[calc(100vh-3rem)] px-5 py-10 md:min-h-[calc(100vh-52px)] md:px-14 md:py-14">
+    <section className="relative min-h-[calc(100dvh-3rem)] px-5 py-10 md:min-h-[calc(100dvh-52px)] md:px-14 md:py-14">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(216,69,47,0.14),transparent_55%)]" />
 
       <div className="relative mx-auto max-w-6xl">

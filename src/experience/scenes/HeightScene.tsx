@@ -33,7 +33,7 @@ export function HeightScene() {
   const gateHeight = 330;
 
   return (
-    <section className="min-h-[calc(100svh-3rem)] px-5 py-8 md:min-h-[calc(100svh-52px)] md:px-14 md:py-12">
+    <section className="min-h-[calc(100dvh-3rem)] px-5 py-8 md:min-h-[calc(100dvh-52px)] md:px-14 md:py-12">
       <StageHeading
         title="قدت چقدره؟"
         lead="خط‌کش رو جابه‌جا کن و قدت رو تنظیم کن. تصویر شخصیتت بدون پس‌زمینه‌ست و هم‌زمان با عدد قدت تغییر می‌کنه؛ این عدد فقط برای نمایش پروفایله."

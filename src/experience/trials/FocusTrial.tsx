@@ -210,7 +210,7 @@ export function FocusTrial() {
       onContinue={() => next()}
     >
       {frame === "play" && item && (
-        <div className="relative min-h-[calc(100vh-3rem)] md:min-h-[calc(100vh-52px)]">
+        <div className="relative min-h-[calc(100dvh-3rem)] md:min-h-[calc(100dvh-52px)]">
           {/* ink-wash field: no photo, this trial is purely typographic */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,#161a21_0%,#08090b_72%)]" />
           <motion.div
@@ -224,7 +224,7 @@ export function FocusTrial() {
             transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
           />
 
-          <div className="relative mx-auto flex min-h-[calc(100vh-3rem)] max-w-4xl flex-col justify-center px-5 py-10 md:min-h-[calc(100vh-52px)] md:px-10">
+          <div className="relative mx-auto flex min-h-[calc(100dvh-3rem)] max-w-4xl flex-col justify-center px-5 py-10 md:min-h-[calc(100dvh-52px)] md:px-10">
             <div className="flex items-end justify-between">
               <div>
                 <div className="smallcaps text-gold">
