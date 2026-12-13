@@ -71,7 +71,7 @@ export function RegisterScene() {
   };
 
   const field =
-    "w-full rounded-sm border border-white/10 bg-ink/55 px-4 py-3.5 font-ui text-base text-washi outline-none transition placeholder:text-washi-faint/70 focus:border-gold/70 focus:bg-ink-2";
+    "w-full rounded-sm border border-white/10 bg-ink/55 px-4 py-3.5 font-ui text-base text-washi outline-none transition placeholder:text-washi-faint focus:border-gold/70 focus:bg-ink-2";
 
   return (
     <section className="relative min-h-[calc(100dvh-3rem)] overflow-hidden md:min-h-[calc(100dvh-52px)]">
