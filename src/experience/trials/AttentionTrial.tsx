@@ -174,7 +174,6 @@ export function AttentionTrial() {
 
   return (
     <TrialFrame
-      index={5}
       kanji="د"
       title="تیغهٔ تیزبین"
       subtitle="شکل‌های مختلف از جلوت رد می‌شن. نشان‌های طلایی رو بزن و بذار سایه‌ها رد بشن. هر ضربهٔ اشتباه از دقتت کم می‌کنه."

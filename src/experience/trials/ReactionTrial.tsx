@@ -652,7 +652,6 @@ export function ReactionTrial() {
 
   return (
     <TrialFrame
-      index={1}
       kanji="و"
       title="میوه و سایه"
       subtitle="میوه‌ها و سایه‌ها توی محوطه بالا میان. ده میوه رو بزن تا رد بشی؛ اگه به سایه بخوری، آزمون همون‌جا تموم می‌شه."
