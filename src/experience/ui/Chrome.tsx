@@ -116,7 +116,6 @@ export function Chrome({ children }: { children: ReactNode }) {
             aria-valuenow={Math.round(progress * 100)}
             aria-valuetext={`${faDigits(Math.round(progress * 100))} درصد`}
           ><motion.div className="absolute inset-y-0 right-0 bg-gradient-to-l from-gold via-shu to-shu-bright" animate={{ width: `${progress * 100}%` }} transition={{ type: "spring", stiffness: 130, damping: 26 }} /></div>
-          <span className="tnum smallcaps hidden text-washi-faint sm:inline">٪{faDigits(Math.round(progress * 100))}</span>
         </div>
       </header>
 
