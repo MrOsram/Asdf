@@ -52,15 +52,17 @@ export function IdentityScene() {
   };
 
   return (
-    <section className="min-h-[calc(100dvh-3.5rem)] px-4 py-4 sm:px-5 md:px-10 md:py-6">
+    <section className="min-h-[calc(100vh-3rem)] px-5 py-10 md:min-h-[calc(100vh-52px)] md:px-14 md:py-14">
       <StageHeading
+        kanji="ه"
+        kicker="ساخت پروفایل · ۰۱"
         title="چه کسی قراره این راه رو بره؟"
         lead="این انتخاب فقط ظاهر شخصیتت رو عوض می‌کنه؛ نتیجهٔ آزمون‌ها به انتخابت ربطی نداره."
       />
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+      <div className="mt-9 grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
         {/* ------------------------------------------- large portrait plate */}
-        <div className="relative hidden min-h-[420px] overflow-hidden border border-washi/15 bg-ink-2 lg:order-none lg:block">
+        <div className="relative order-1 min-h-[380px] overflow-hidden border border-washi/15 bg-ink-2 lg:order-none lg:min-h-[520px]">
           <motion.div
             key={activeOpt.key}
             initial={{ opacity: 0, scale: 1.08 }}
@@ -84,12 +86,15 @@ export function IdentityScene() {
                 </span>
               )}
             </div>
+            <p className="mt-3 max-w-sm text-xs leading-relaxed text-washi-faint">
+              {activeOpt.desc}
+            </p>
           </div>
         </div>
 
         {/* ------------------------------------------------------ selector */}
         <div className="order-2 flex flex-col justify-between gap-6 lg:order-none">
-          <div className="grid gap-2">
+          <div className="grid gap-3">
             {OPTIONS.map((o, i) => {
               const isChosen = chosen === o.key;
               return (
@@ -104,13 +109,13 @@ export function IdentityScene() {
                   onBlur={() => setHover(null)}
                   onClick={() => pick(o.key)}
                   aria-pressed={isChosen}
-                  className={`group relative flex min-h-16 items-center gap-3 border p-2.5 text-right transition-all duration-300 sm:gap-4 sm:p-3 ${
+                  className={`group relative flex items-center gap-4 border p-3 text-right transition-all duration-300 ${
                     isChosen
                       ? "border-shu bg-shu/10"
                       : "border-washi/15 bg-ink-2/70 hover:border-gold/60 hover:bg-ink-3"
                   }`}
                 >
-                  <span className="relative h-12 w-10 shrink-0 overflow-hidden border border-washi/15 sm:h-16 sm:w-12">
+                  <span className="relative h-20 w-16 shrink-0 overflow-hidden border border-washi/15">
                     <span
                       className="absolute inset-0 bg-cover bg-[center_20%] transition duration-500 group-hover:scale-105"
                       style={{
@@ -121,7 +126,7 @@ export function IdentityScene() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="font-display text-lg font-bold text-washi">{o.label}</span>
-                    <span className="mt-1 hidden text-xs leading-relaxed text-washi-dim sm:block">
+                    <span className="mt-1 block text-xs leading-relaxed text-washi-dim">
                       {o.desc}
                     </span>
                   </span>
@@ -141,10 +146,13 @@ export function IdentityScene() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4">
+            <p className="max-w-xs text-xs leading-relaxed text-washi-faint">
+              تا آخر مسیر می‌تونی انتخابت رو عوض کنی.
+            </p>
             <button
               disabled={!chosen}
               onClick={next}
-              className="btn-primary w-full disabled:opacity-35 sm:w-auto"
+              className="btn-primary disabled:opacity-35"
             >
               انتخابم همینه <span aria-hidden>←</span>
             </button>

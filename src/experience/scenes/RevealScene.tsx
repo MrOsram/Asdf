@@ -2,81 +2,212 @@
 
 import { assetUrl } from "@/lib/site";
 import { faDigits } from "@/lib/format";
+
 import { motion } from "framer-motion";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useJourney } from "../JourneyContext";
+import { PlayerCard } from "../PlayerCard";
 import { RadarChart } from "../ui/RadarChart";
-import { CountNumber } from "../ui/atoms";
-import { computeProfile } from "@/lib/scoring";
+import { CountNumber, ease } from "../ui/atoms";
+import { SCORING_METHOD, computeProfile } from "@/lib/scoring";
+import { achievementsFor } from "@/lib/achievements";
 import { sfx } from "@/lib/sfx";
+import type { TrialKey } from "@/lib/types";
+
+const TRIAL_TITLES: Record<TrialKey, { fa: string }> = {
+  reaction: { fa: "میوه و سایه" },
+  math: { fa: "ذهن راهبردی" },
+  memory: { fa: "معبد حافظه" },
+  focus: { fa: "تمرکز ذهن" },
+  attention: { fa: "تیغهٔ نادیدنی" },
+};
+
+const AVATAR: Record<string, string> = {
+  male: assetUrl("portrait-male.jpg"),
+  female: assetUrl("portrait-female.jpg"),
+  neutral: assetUrl("portrait-neutral.jpg"),
+};
 
 export function RevealScene() {
   const { state, next } = useJourney();
+  const [opened, setOpened] = useState(false);
   const profile = useMemo(() => computeProfile(state.results), [state.results]);
-  const present = profile.axes.filter((axis) => axis.value !== null).length;
+  const avatar =
+    state.gender === "male" ? "male" : state.gender === "female" ? "female" : "neutral";
 
   useEffect(() => {
-    sfx.flourish();
+    const id = window.setTimeout(() => {
+      setOpened(true);
+      sfx.flourish();
+    }, 1500);
+    return () => window.clearTimeout(id);
   }, []);
 
+  const present = profile.axes.filter((a) => a.value !== null).length;
+
   return (
-    <section className="relative flex min-h-[calc(100dvh-3.5rem)] flex-col overflow-hidden px-4 py-4 sm:px-5 md:px-10 md:py-5">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-cover bg-center opacity-25"
+    <section className="relative overflow-hidden">
+      {/* ------------------------------------------- the blade opens the sky */}
+      <motion.div
+        initial={{ clipPath: "inset(50% 0% 50% 0%)" }}
+        animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+        transition={{ duration: 1.5, delay: 0.45, ease }}
+        className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: `url(${assetUrl("journey-hero.jpg")})` }}
       />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-ink/80 to-ink" />
+      <motion.div
+        initial={{ scaleY: 0, opacity: 0 }}
+        animate={{ scaleY: 1, opacity: [0, 1, 1, 0] }}
+        transition={{ duration: 1.6, times: [0, 0.25, 0.7, 1], ease }}
+        className="absolute left-1/2 top-0 z-20 h-full w-[3px] -translate-x-1/2 bg-shu-bright"
+        style={{ boxShadow: "0 0 40px 8px rgba(240,101,74,0.75)" }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/55 to-ink" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_20%,transparent_20%,rgba(8,9,11,0.7)_85%)]" />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col">
-        <div className="flex items-baseline gap-3">
-          <span className="smallcaps text-gold">جمع‌بندی مسیر</span>
-          <span className="text-xs text-washi-faint">{faDigits(present)} مهارت از ۶</span>
-        </div>
-        <h1 className="font-display mt-1 text-[clamp(1.8rem,4.8vw,3.2rem)] leading-tight font-extrabold text-washi">
-          این تصویرِ امروز توئه.
-        </h1>
-        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-washi-dim">
-          نتیجه فقط از آزمون‌هایی حساب شده که انجام دادی؛ مهارت‌های دیگر امتیاز نگرفته‌اند.
-        </p>
+      <div className="relative z-10 mx-auto max-w-6xl px-5 py-14 md:px-10 md:py-20">
+        {/* ------------------------------------------------------- headline */}
+        <motion.div
+          initial={{ opacity: 0, y: 26 }}
+          animate={{ opacity: opened ? 1 : 0, y: opened ? 0 : 26 }}
+          transition={{ duration: 0.8, ease }}
+          className="max-w-3xl"
+        >
+          <div className="flex items-baseline gap-4">
+            <span className="font-display text-3xl text-shu md:text-4xl">ن</span>
+            <span className="smallcaps text-gold">جمع‌بندی مسیر · نتیجهٔ آزمون‌ها</span>
+          </div>
+          <h1 className="font-display mt-3 text-[clamp(2.2rem,6vw,4.4rem)] leading-[1.18] font-extrabold text-washi">
+            این تصویرِ امروز توئه.
+          </h1>
+          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-washi-dim md:text-base">
+            {present === 6
+              ? "هر شش مهارت از روی آزمون‌هایی که انجام دادی حساب شدن؛ چیزی رو حدس نزدیم."
+              : `${faDigits(present)} تا از ۶ مهارت اندازه‌گیری شدن. برای آزمون‌هایی که انجام ندادی، امتیازی نساختیم.`}
+          </p>
+          <div className="mt-6 h-px w-full max-w-xl bg-gradient-to-l from-shu via-gold/60 to-transparent" />
+        </motion.div>
 
-        <div className="mt-4 grid min-h-0 flex-1 items-center gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)]">
-          <div className="panel mx-auto flex w-full max-w-[440px] flex-col items-center p-3 sm:p-5 lg:max-w-none">
-            <div className="mb-2 flex w-full items-center justify-between gap-3">
+        {/* --------------------------------------------------- radar + card */}
+        <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+          <div className="panel cut-tr p-4 md:p-7">
+            <div className="mb-2 flex items-end justify-between">
               <div>
+                <div className="smallcaps text-gold">نمای شش‌مهارتی</div>
+                <div className="font-display mt-1 text-lg font-bold text-washi">
+                  واکنش · حل مسئله · حافظه · تمرکز · دقت · سرعت عمل
+                </div>
+              </div>
+              <div className="text-right">
                 <div className="smallcaps text-washi-faint">امتیاز کلی</div>
-                <div className="font-display tnum text-4xl font-extrabold text-shu-bright">
-                  <CountNumber value={profile.overall ?? 0} duration={900} />
-                </div>
-              </div>
-              <div className="text-left">
-                <div className="smallcaps text-washi-faint">رتبه</div>
-                <div className="font-display text-xl font-bold" style={{ color: profile.rank.hex }}>
-                  {profile.rank.grade} · {profile.rank.name}
+                <div className="font-display tnum text-5xl font-extrabold text-shu-bright">
+                  <CountNumber value={profile.overall ?? 0} duration={1500} />
                 </div>
               </div>
             </div>
-            <div className="w-full max-w-[270px] sm:max-w-[340px] lg:max-w-[400px]">
-              <RadarChart axes={profile.axes} />
+            <RadarChart axes={profile.axes} />
+
+            <div className="mt-2 flex flex-wrap gap-3">
+              <span
+                className="border px-3 py-1.5 font-display text-sm font-bold"
+                style={{ borderColor: profile.rank.hex, color: profile.rank.hex }}
+              >
+                رتبهٔ {profile.rank.grade} — {profile.rank.name}
+              </span>
+              <span className="smallcaps self-center text-washi-faint">
+                {profile.rank.note}
+              </span>
             </div>
-            <p className="mt-1 text-center text-xs leading-relaxed text-washi-dim">
-              {profile.rank.note}
-            </p>
           </div>
 
-          <div className="hidden text-center lg:block">
-            <div className="mx-auto grid h-20 w-20 place-items-center rounded-full border text-3xl font-bold" style={{ borderColor: profile.rank.hex, color: profile.rank.hex }}>
-              {profile.rank.symbol}
-            </div>
-            <p className="font-display mt-4 text-2xl font-bold text-washi">پروفایل تو آمادهٔ تکمیله</p>
-            <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-washi-dim">
-              برای دیدن کارنامهٔ کامل، فقط یک اسم برای پروفایلت انتخاب کن.
+          <div className="mx-auto">
+            <PlayerCard
+              name="اسم تو"
+              portrait={AVATAR[avatar]}
+              rank={profile.rank}
+              overall={profile.overall}
+              axes={profile.axes}
+              achievements={achievementsFor(state.results)}
+            />
+            <p className="mt-4 max-w-[340px] text-center text-xs leading-relaxed text-washi-faint">
+              اسمت رو وارد کن تا پروفایل شخصی‌ات کامل بشه.
             </p>
           </div>
         </div>
 
-        <div className="relative z-10 mt-3 flex justify-center">
-          <button onClick={next} className="btn-primary w-full sm:w-auto">
+        {/* ------------------------------------------------ trial breakdown */}
+        <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+          {(Object.keys(TRIAL_TITLES) as TrialKey[]).map((k, i) => {
+            const r = state.results[k];
+            const t = TRIAL_TITLES[k];
+            return (
+              <motion.div
+                key={k}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: opened ? 1 : 0, y: opened ? 0 : 20 }}
+                transition={{ duration: 0.55, delay: 0.15 + i * 0.08, ease }}
+                className="panel cut-bl p-5"
+              >
+                <div className="flex items-baseline gap-3">
+                  <span className="font-display text-2xl text-shu">{faDigits(i + 1)}</span>
+                  <span className="smallcaps text-washi-faint">آزمون</span>
+                </div>
+                <div className="font-display mt-1 text-lg font-bold text-washi">
+                  {t.fa}
+                </div>
+                <div className="mt-3 flex items-end gap-3">
+                  <div>
+                    <div className="smallcaps text-washi-faint">امتیاز</div>
+                    <div className="font-display tnum text-2xl font-extrabold text-gold-bright">
+                      {r ? faDigits(r.score) : "—"}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="smallcaps text-washi-faint">دقت</div>
+                    <div className="font-display tnum text-2xl font-extrabold text-washi">
+                      {r ? `٪${faDigits(r.accuracy)}` : "—"}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="smallcaps text-washi-faint">سرعت</div>
+                    <div className="font-display tnum text-2xl font-extrabold text-washi-dim">
+                      {r ? faDigits(r.speed) : "—"}
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-3 h-1.5 w-full bg-washi/12">
+                  <motion.div
+                    className="h-full bg-gradient-to-l from-gold to-shu"
+                    initial={{ width: 0 }}
+                    animate={{ width: `${r?.score ?? 0}%` }}
+                    transition={{ duration: 1, delay: 0.4 + i * 0.1, ease }}
+                  />
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* ------------------------------------------------------- method -- */}
+        <details className="panel cut-tr mt-8 p-5">
+          <summary className="smallcaps cursor-pointer text-gold">
+            این امتیازها چطور حساب شدن؟
+          </summary>
+          <dl className="mt-4 grid gap-3 md:grid-cols-2">
+            {SCORING_METHOD.map((m) => (
+              <div key={m.term} className="border-r border-shu/50 pr-3">
+                <dt className="font-display text-sm font-bold text-washi">{m.term}</dt>
+                <dd className="mt-1 text-xs leading-relaxed text-washi-dim">{m.how}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-5">
+          <p className="max-w-md text-sm leading-relaxed text-washi-dim">
+            فقط یه قدم مونده: برای پروفایلت اسم بذار. شمارهٔ همراه هم اختیاریه و هیچ اطلاعاتی جایی فرستاده نمی‌شه.
+          </p>
+          <button onClick={next} className="btn-primary">
             کامل کردن پروفایل <span aria-hidden>←</span>
           </button>
         </div>

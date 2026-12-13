@@ -278,6 +278,8 @@ export function MathTrial() {
 
   return (
     <TrialFrame
+      index={2}
+      kanji="ح"
       title="ذهن راهبردی"
       subtitle="شش سؤال پیش روته؛ دو تا آسون، دو تا معمولی و دو تا سخت. برای هرکدوم زمان محدودی داری. جواب بده و برو سراغ بعدی؛ یه اشتباه قرار نیست متوقفت کنه."
       rules={[
@@ -286,6 +288,7 @@ export function MathTrial() {
         "یکی از چهار جواب رو انتخاب کن؛ حتی اگه اشتباه کنی یا وقتت تموم بشه، آزمون ادامه پیدا می‌کنه.",
         "هم دقتت مهمه هم سرعتت؛ پس عجله کن، ولی شانسی جواب نده.",
       ]}
+      measures={["جواب درست", "جواب اشتباه", "زمان پاسخ", "دقت", "سخت‌ترین مرحله"]}
       image={assetUrl("trial-strategist.svg")}
       phase={phase}
       onStart={start}
@@ -294,14 +297,14 @@ export function MathTrial() {
       onContinue={() => next()}
     >
       {phase === "play" && q && (
-        <div className="relative min-h-[calc(100dvh-3.5rem)] md:min-h-[calc(100dvh-3.5rem)]">
+        <div className="relative min-h-[calc(100vh-3rem)] md:min-h-[calc(100vh-52px)]">
           <div
             className="absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: `url(${assetUrl("trial-strategist.svg")})` }}
           />
           <div className="absolute inset-0 bg-ink/78" />
 
-          <div className="relative mx-auto flex min-h-[calc(100dvh-3.5rem)] max-w-4xl flex-col justify-center px-5 py-10 md:min-h-[calc(100dvh-3.5rem)] md:px-10">
+          <div className="relative mx-auto flex min-h-[calc(100vh-3rem)] max-w-4xl flex-col justify-center px-5 py-10 md:min-h-[calc(100vh-52px)] md:px-10">
             {/* progress + timer */}
             <div className="flex items-end justify-between gap-6">
               <div>
