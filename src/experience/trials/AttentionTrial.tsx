@@ -193,7 +193,7 @@ export function AttentionTrial() {
       onContinue={() => next()}
     >
       {frame === "play" && (
-        <div className="relative h-[calc(100vh-3rem)] overflow-hidden md:h-[calc(100vh-52px)]">
+        <div className="relative h-[calc(100dvh-3rem)] overflow-hidden md:h-[calc(100dvh-52px)]">
           <div
             className="absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: `url(${assetUrl("trial-attention.svg")})` }}

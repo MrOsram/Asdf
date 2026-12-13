@@ -85,7 +85,7 @@ export function IntroScene() {
   };
 
   return (
-    <section className="relative isolate min-h-[calc(100svh-3rem)] overflow-hidden bg-ink md:min-h-[calc(100svh-52px)]">
+    <section className="relative isolate min-h-[calc(100dvh-3rem)] overflow-hidden bg-ink md:min-h-[calc(100dvh-52px)]">
       <motion.div
         aria-hidden
         initial={{ scale: 1.08, opacity: 0.55 }}
@@ -99,7 +99,7 @@ export function IntroScene() {
       <div aria-hidden className="pointer-events-none absolute inset-5 border border-white/[0.07] md:inset-8" />
       <div aria-hidden className="pointer-events-none absolute bottom-8 left-8 top-8 hidden w-px bg-gradient-to-b from-transparent via-gold/40 to-transparent md:block" />
 
-      <div className="relative mx-auto flex min-h-[calc(100svh-3rem)] max-w-[1600px] items-center px-6 pb-16 pt-20 sm:px-10 md:min-h-[calc(100svh-52px)] md:justify-end md:px-16 lg:px-24">
+      <div className="relative mx-auto flex min-h-[calc(100dvh-3rem)] max-w-[1600px] items-center px-6 pb-16 pt-20 sm:px-10 md:min-h-[calc(100dvh-52px)] md:justify-end md:px-16 lg:px-24">
         <div className="w-full max-w-[590px] md:mr-[3vw]">
           <AnimatePresence mode="wait">
             {phase === "title" && (
