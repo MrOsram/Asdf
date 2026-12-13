@@ -174,8 +174,6 @@ export function AttentionTrial() {
 
   return (
     <TrialFrame
-      index={5}
-      kanji="د"
       title="تیغهٔ تیزبین"
       subtitle="شکل‌های مختلف از جلوت رد می‌شن. نشان‌های طلایی رو بزن و بذار سایه‌ها رد بشن. هر ضربهٔ اشتباه از دقتت کم می‌کنه."
       rules={[
@@ -184,7 +182,6 @@ export function AttentionTrial() {
         "اگه نشانی از محوطه رد بشه، خطا حساب می‌شه.",
         "بیست‌وپنج ثانیه وقت داری؛ مکث و فرصت دوباره‌ای در کار نیست.",
       ]}
-      measures={["نشان‌های زده‌شده", "ضربه‌های اشتباه", "نشان‌های ازدست‌رفته", "زمان واکنش", "دقت"]}
       image={assetUrl("trial-attention.svg")}
       phase={frame}
       onStart={start}
@@ -193,7 +190,7 @@ export function AttentionTrial() {
       onContinue={() => next()}
     >
       {frame === "play" && (
-        <div className="relative h-[calc(100vh-3rem)] overflow-hidden md:h-[calc(100vh-52px)]">
+        <div className="relative h-[calc(100dvh-3.5rem)] overflow-hidden md:h-[calc(100dvh-3.5rem)]">
           <div
             className="absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: `url(${assetUrl("trial-attention.svg")})` }}
