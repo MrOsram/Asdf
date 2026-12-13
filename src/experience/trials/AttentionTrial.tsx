@@ -200,18 +200,18 @@ export function AttentionTrial() {
           <div className="absolute inset-0 bg-ink/55" />
 
           {/* HUD */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between p-4 md:p-6">
-            <div className="flex gap-5 md:gap-7">
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-30 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 p-4 md:flex md:justify-between md:p-6">
+            <div className="grid min-w-0 grid-cols-3 gap-2 md:flex md:gap-7">
               <div>
-                <div className="smallcaps text-gold">نشان‌ها</div>
-                <div className="font-display tnum text-3xl font-extrabold text-washi md:text-4xl">
+                <div className="smallcaps min-h-6 leading-tight text-gold md:min-h-0">نشان‌ها</div>
+                <div className="font-display tnum min-w-[3ch] text-3xl font-extrabold text-washi md:text-4xl">
                   {faDigits(tally.current.hits)}
                 </div>
               </div>
               <div>
-                <div className="smallcaps text-washi-faint">اشتباه</div>
+                <div className="smallcaps min-h-6 leading-tight text-washi-faint md:min-h-0">اشتباه</div>
                 <div
-                  className={`font-display tnum text-3xl font-extrabold md:text-4xl ${
+                  className={`font-display tnum min-w-[3ch] text-3xl font-extrabold md:text-4xl ${
                     tally.current.wrong ? "text-shu-bright" : "text-washi-dim"
                   }`}
                 >
@@ -219,16 +219,16 @@ export function AttentionTrial() {
                 </div>
               </div>
               <div>
-                <div className="smallcaps text-washi-faint">ردشده</div>
-                <div className="font-display tnum text-3xl font-extrabold text-washi-dim md:text-4xl">
+                <div className="smallcaps min-h-6 leading-tight text-washi-faint md:min-h-0">ردشده</div>
+                <div className="font-display tnum min-w-[3ch] text-3xl font-extrabold text-washi-dim md:text-4xl">
                   {faDigits(tally.current.missed)}
                 </div>
               </div>
             </div>
             <div className="text-right">
-              <div className="smallcaps text-washi-faint">زمان</div>
+              <div className="smallcaps min-h-6 leading-tight text-washi-faint md:min-h-0">زمان</div>
               <div
-                className={`font-display tnum text-3xl font-extrabold md:text-4xl ${
+                className={`font-display tnum min-w-[9ch] whitespace-nowrap text-3xl font-extrabold md:text-4xl ${
                   left <= 5 ? "text-shu-bright" : "text-washi"
                 }`}
               >
@@ -238,7 +238,7 @@ export function AttentionTrial() {
           </div>
 
           {/* drain */}
-          <div className="pointer-events-none absolute inset-x-0 top-[68px] z-30 mx-4 h-[5px] overflow-hidden bg-washi/12 md:mx-6">
+          <div className="pointer-events-none absolute inset-x-0 top-[84px] z-30 mx-4 h-[5px] overflow-hidden bg-washi/12 md:top-[68px] md:mx-6">
             <div
               ref={drainRef}
               className="h-full w-full bg-gradient-to-l from-gold via-shu to-shu-bright"

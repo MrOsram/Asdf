@@ -261,12 +261,12 @@ export function MemoryTrial() {
           <div className="absolute inset-0 bg-ink/82" />
 
           <div className="relative mx-auto flex min-h-[calc(100dvh-3rem)] max-w-4xl flex-col justify-center px-5 py-10 md:min-h-[calc(100dvh-52px)] md:px-10">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <div className="smallcaps text-gold">
+            <div className="grid grid-cols-[minmax(0,1fr)_6rem] items-start gap-3 md:grid-cols-[minmax(0,1fr)_9rem] md:items-end md:gap-4">
+              <div className="min-w-0">
+                <div className="smallcaps min-h-[2.4em] leading-[1.2] text-gold">
                   {LEVELS[level].name} · تلاش {faDigits(attempt + 1)} از ۳
                 </div>
-                <div className="font-display mt-2 text-3xl font-extrabold text-washi md:text-4xl">
+                <div className="font-display mt-2 line-clamp-2 h-[2.4em] text-2xl leading-[1.2] font-extrabold text-washi md:text-4xl">
                   {watching
                     ? "به فانوس‌ها دقت کن"
                     : gp === "input"
@@ -276,16 +276,16 @@ export function MemoryTrial() {
                         : "ترتیب یادت رفت"}
                 </div>
               </div>
-              <div className="flex gap-6">
+              <div className="grid w-24 grid-cols-2 justify-self-end gap-2 text-center md:w-36 md:gap-4">
                 <div>
-                  <div className="smallcaps text-washi-faint">تعداد</div>
-                  <div className="font-display tnum text-3xl font-bold text-washi">
+                  <div className="smallcaps whitespace-nowrap text-washi-faint">تعداد</div>
+                  <div className="font-display tnum text-2xl font-bold text-washi md:text-3xl">
                     {faDigits(seq.length)}
                   </div>
                 </div>
                 <div>
-                  <div className="smallcaps text-washi-faint">ردشده</div>
-                  <div className="font-display tnum text-3xl font-bold text-gold-bright">
+                  <div className="smallcaps whitespace-nowrap text-washi-faint">ردشده</div>
+                  <div className="font-display tnum whitespace-nowrap text-2xl font-bold text-gold-bright md:text-3xl">
                     {faDigits(levelsCleared)}/۳
                   </div>
                 </div>

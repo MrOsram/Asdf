@@ -265,7 +265,7 @@ export function FocusTrial() {
                 transition={{ duration: 0.34 }}
                 className="mt-10"
               >
-                <div className="text-center">
+                <div className="grid min-h-48 content-center text-center md:min-h-52">
                   <div className="smallcaps text-washi-faint">
                     رنگ نوشته چیه؟
                   </div>
@@ -315,7 +315,7 @@ export function FocusTrial() {
                   })}
                 </div>
 
-                <div className="mt-7 min-h-[24px] text-center">
+                <div className="mt-7 grid min-h-12 place-items-center text-center">
                   {locked && (
                     <motion.span
                       initial={{ opacity: 0, y: 6 }}
