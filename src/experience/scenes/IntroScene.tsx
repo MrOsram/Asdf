@@ -85,7 +85,7 @@ export function IntroScene() {
   };
 
   return (
-    <section className="relative isolate min-h-[calc(100svh-3rem)] overflow-hidden bg-ink md:min-h-[calc(100svh-52px)]">
+    <section className="relative isolate min-h-[calc(100dvh-3.5rem)] overflow-hidden bg-ink md:min-h-[calc(100dvh-3.5rem)]">
       <motion.div
         aria-hidden
         initial={{ scale: 1.08, opacity: 0.55 }}
@@ -95,11 +95,8 @@ export function IntroScene() {
         style={{ backgroundImage: `url(${assetUrl("journey-hero.jpg")})` }}
       />
       <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,9,11,.08)_0%,rgba(8,9,11,.14)_30%,rgba(8,9,11,.78)_53%,#08090b_100%)] max-md:bg-[linear-gradient(180deg,rgba(8,9,11,.16)_0%,rgba(8,9,11,.35)_34%,rgba(8,9,11,.93)_76%,#08090b_100%)]" />
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_25%_45%,transparent_5%,rgba(8,9,11,.42)_75%)]" />
-      <div aria-hidden className="pointer-events-none absolute inset-5 border border-white/[0.07] md:inset-8" />
-      <div aria-hidden className="pointer-events-none absolute bottom-8 left-8 top-8 hidden w-px bg-gradient-to-b from-transparent via-gold/40 to-transparent md:block" />
 
-      <div className="relative mx-auto flex min-h-[calc(100svh-3rem)] max-w-[1600px] items-center px-6 pb-16 pt-20 sm:px-10 md:min-h-[calc(100svh-52px)] md:justify-end md:px-16 lg:px-24">
+      <div className="relative mx-auto flex min-h-[calc(100dvh-3.5rem)] max-w-[1600px] items-center px-6 pb-16 pt-20 sm:px-10 md:min-h-[calc(100dvh-3.5rem)] md:justify-end md:px-16 lg:px-24">
         <div className="w-full max-w-[590px] md:mr-[3vw]">
           <AnimatePresence mode="wait">
             {phase === "title" && (
@@ -121,13 +118,6 @@ export function IntroScene() {
                     <span aria-hidden className="text-lg transition-transform group-hover:-translate-x-1">←</span>
                   </button>
                   <span className="smallcaps text-washi/45">حدود ۵ دقیقه · بدون ساخت حساب</span>
-                </div>
-                <div className="mt-12 flex items-center gap-5 border-t border-washi/15 pt-5">
-                  <div><div className="font-display text-xl text-washi">۰۵</div><div className="smallcaps mt-1 text-[9px] text-washi/45">آزمون</div></div>
-                  <span className="h-8 w-px bg-washi/15" />
-                  <div><div className="font-display text-xl text-washi">۰۶</div><div className="smallcaps mt-1 text-[9px] text-washi/45">مهارت</div></div>
-                  <span className="h-8 w-px bg-washi/15" />
-                  <div><div className="font-display text-xl text-washi">۰۱</div><div className="smallcaps mt-1 text-[9px] text-washi/45">پروفایل شخصی</div></div>
                 </div>
               </motion.div>
             )}
@@ -172,10 +162,7 @@ export function IntroScene() {
         </div>
       </div>
 
-      <div className="absolute bottom-7 left-8 z-10 hidden items-center gap-3 md:flex">
-        <span className="h-px w-8 bg-washi/40" /><span className="smallcaps text-[9px] text-washi/45">مسیر خودت رو برو</span>
-      </div>
-      {phase !== "invite" && <button onClick={() => { unlockAudio(); next(); }} className="smallcaps absolute right-8 top-7 z-20 rounded-full border border-white/15 bg-ink/30 px-4 py-2.5 text-[9px] text-washi/70 backdrop-blur-md transition hover:border-gold/50 hover:text-washi">رد کردن مقدمه <span aria-hidden className="mr-2">↗</span></button>}
+      {phase !== "invite" && <button onClick={() => { unlockAudio(); next(); }} className="smallcaps absolute right-8 top-7 z-20 flex min-h-11 items-center rounded-full border border-white/15 bg-ink/30 px-4 py-2.5 text-[9px] text-washi/70 backdrop-blur-md transition hover:border-gold/50 hover:text-washi">رد کردن مقدمه <span aria-hidden className="mr-2">↗</span></button>}
     </section>
   );
 }

@@ -17,12 +17,9 @@ export interface StatRow {
 }
 
 export function TrialFrame({
-  index,
-  kanji,
   title,
   subtitle,
   rules,
-  measures,
   image,
   phase,
   onStart,
@@ -31,12 +28,9 @@ export function TrialFrame({
   onContinue,
   children,
 }: {
-  index: number;
-  kanji: string;
   title: string;
   subtitle: string;
   rules: string[];
-  measures: string[];
   image: string;
   phase: TrialPhase;
   onStart: () => void;
@@ -48,30 +42,24 @@ export function TrialFrame({
   /* ------------------------------------------------------------ briefing */
   if (phase === "brief") {
     return (
-      <section className="relative min-h-[calc(100vh-3rem)] overflow-hidden md:min-h-[calc(100vh-52px)]">
+      <section className="relative min-h-[calc(100dvh-3.5rem)] overflow-hidden md:min-h-[calc(100dvh-3.5rem)]">
         <motion.div
-          initial={{ scale: 1.14, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1.2, ease }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.45, ease }}
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${image})` }}
         />
         <div className="absolute inset-0 bg-gradient-to-l from-ink via-ink/85 to-ink/40" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/60" />
 
-        <div className="relative grid min-h-[calc(100vh-3rem)] items-end gap-8 px-5 py-10 md:min-h-[calc(100vh-52px)] md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-center md:px-14 md:py-14">
+        <div className="relative grid min-h-[calc(100dvh-3.5rem)] items-end gap-8 px-5 py-10 md:min-h-[calc(100dvh-3.5rem)] md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-center md:px-14 md:py-14">
           <motion.div
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease }}
           >
-            <div className="flex items-center gap-4">
-              <span className="font-display text-5xl text-shu">{kanji}</span>
-                <span className="smallcaps text-gold">
-                آزمون {faDigits(index)} از ۵
-              </span>
-            </div>
-            <h2 className="font-display mt-4 text-[clamp(2.2rem,6vw,4.4rem)] leading-[1.16] font-extrabold text-washi">
+            <h2 className="font-display text-[clamp(2.2rem,6vw,4.4rem)] leading-[1.16] font-extrabold text-washi">
               {title}
             </h2>
             <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-washi-dim md:text-base">
@@ -84,13 +72,10 @@ export function TrialFrame({
                   sfx.gong();
                   onStart();
                 }}
-                className="btn-primary"
+                className="btn-primary w-full sm:w-auto"
               >
                 شروع آزمون <span aria-hidden>←</span>
               </button>
-              <span className="smallcaps self-center text-washi-faint">
-                نتیجه‌ات همین‌جا ثبت می‌شه
-              </span>
             </div>
           </motion.div>
 
@@ -112,19 +97,6 @@ export function TrialFrame({
                 </li>
               ))}
             </ol>
-            <div className="mt-6 border-t border-washi/12 pt-4">
-              <div className="smallcaps mb-2 text-washi-faint">توی این آزمون می‌سنجیم</div>
-              <div className="flex flex-wrap gap-2">
-                {measures.map((m) => (
-                  <span
-                    key={m}
-                    className="border border-washi/18 px-2 py-1 text-xs text-washi-dim"
-                  >
-                    {m}
-                  </span>
-                ))}
-              </div>
-            </div>
           </motion.div>
         </div>
       </section>
@@ -134,7 +106,7 @@ export function TrialFrame({
   /* -------------------------------------------------------------- play -- */
   if (phase === "play") {
     return (
-      <section className="relative min-h-[calc(100vh-3rem)] overflow-hidden md:min-h-[calc(100vh-52px)]">
+      <section className="relative min-h-[calc(100dvh-3.5rem)] overflow-hidden md:min-h-[calc(100dvh-3.5rem)]">
         {children}
       </section>
     );
@@ -142,119 +114,77 @@ export function TrialFrame({
 
   /* ------------------------------------------------------------ debrief - */
   const score = result?.score ?? 0;
-  const acc = result?.accuracy ?? 0;
-  const spd = result?.speed ?? 0;
-  const R = 66;
+  const R = 55;
   const circ = 2 * Math.PI * R;
 
   return (
-    <section className="relative min-h-[calc(100vh-3rem)] px-5 py-10 md:min-h-[calc(100vh-52px)] md:px-14 md:py-14">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(216,69,47,0.14),transparent_55%)]" />
-
-      <div className="relative mx-auto max-w-6xl">
-        <div className="flex items-baseline gap-4">
-          <span className="font-display text-3xl text-shu">{kanji}</span>
-          <span className="smallcaps text-gold">آزمون تموم شد · نتیجه‌ات آماده‌ست</span>
+    <section className="relative min-h-[calc(100dvh-3.5rem)] px-4 py-4 sm:px-5 md:px-10 md:py-6">
+      <div className="mx-auto max-w-5xl">
+        <div className="mb-4">
+          <div className="smallcaps text-gold">نتیجهٔ آزمون آماده‌ست</div>
+          <h2 className="font-display mt-1 text-[clamp(1.75rem,4vw,3rem)] leading-tight font-extrabold">
+            {title}
+          </h2>
         </div>
-        <h2 className="font-display mt-3 text-[clamp(1.9rem,5vw,3.4rem)] leading-tight font-extrabold">
-          {title}
-        </h2>
 
-        <div className="mt-8 grid gap-7 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-          {/* score plate */}
-          <div className="panel cut-tr flex flex-col items-center justify-center gap-5 p-8">
-            <div className="relative grid place-items-center">
-              <svg width="164" height="164" viewBox="0 0 164 164">
-                <circle cx="82" cy="82" r={R} fill="none" stroke="#ede4d3" strokeOpacity="0.14" strokeWidth="10" />
-                <motion.circle
-                  cx="82"
-                  cy="82"
-                  r={R}
-                  fill="none"
-                  stroke="url(#scoreGrad)"
-                  strokeWidth="10"
-                  strokeLinecap="round"
-                  transform="rotate(-90 82 82)"
-                  strokeDasharray={circ}
-                  initial={{ strokeDashoffset: circ }}
-                  animate={{ strokeDashoffset: circ - (circ * score) / 100 }}
-                  transition={{ duration: 1.3, ease, delay: 0.25 }}
-                />
-                <defs>
-                  <linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#c9a44c" />
-                    <stop offset="100%" stopColor="#f0654a" />
-                  </linearGradient>
-                </defs>
-              </svg>
-              <div className="absolute grid place-items-center text-center">
-                <div>
-                  <CountNumber
-                    value={score}
-                    className="font-display block text-5xl font-extrabold text-washi"
-                    duration={1300}
-                  />
-                  <div className="smallcaps text-washi-faint">امتیاز آزمون</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="grid w-full grid-cols-2 gap-4">
-              <div className="border-r border-shu/60 pr-3">
-                <div className="smallcaps text-washi-faint">دقت</div>
-                <div className="font-display tnum text-2xl font-bold text-shu-bright">
-                  {faDigits(acc)}٪
-                </div>
-              </div>
-              <div className="border-r border-gold/60 pr-3">
-                <div className="smallcaps text-washi-faint">سرعت</div>
-                <div className="font-display tnum text-2xl font-bold text-gold-bright">
-                  {faDigits(spd)}
-                </div>
-              </div>
+        <div className="panel grid gap-4 p-4 sm:grid-cols-[150px_minmax(0,1fr)] sm:items-center sm:p-5">
+          <div className="relative mx-auto grid h-[140px] w-[140px] place-items-center">
+            <svg aria-hidden="true" width="140" height="140" viewBox="0 0 140 140">
+              <circle cx="70" cy="70" r={R} fill="none" stroke="#ede4d3" strokeOpacity="0.14" strokeWidth="9" />
+              <motion.circle
+                cx="70"
+                cy="70"
+                r={R}
+                fill="none"
+                stroke="url(#scoreGrad)"
+                strokeWidth="9"
+                strokeLinecap="round"
+                transform="rotate(-90 70 70)"
+                strokeDasharray={circ}
+                initial={{ strokeDashoffset: circ }}
+                animate={{ strokeDashoffset: circ - (circ * score) / 100 }}
+                transition={{ duration: 1, ease, delay: 0.15 }}
+              />
+              <defs>
+                <linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#c9a44c" />
+                  <stop offset="100%" stopColor="#f0654a" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div className="absolute text-center">
+              <CountNumber value={score} className="font-display block text-4xl font-extrabold text-washi" duration={900} />
+              <div className="smallcaps text-washi-faint">از ۱۰۰</div>
             </div>
           </div>
 
-          {/* measurements */}
-          <div className="panel cut-bl p-7">
-            <div className="smallcaps mb-4 text-gold">جزئیات نتیجه</div>
-            <div className="grid gap-x-8 sm:grid-cols-2">
-              {stats.map((s, i) => (
-                <motion.div
-                  key={s.label}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 + i * 0.05, duration: 0.45, ease }}
-                  className="border-b border-washi/10 py-3"
-                >
-                  <div className="smallcaps text-washi-faint">{s.label}</div>
-                  <div
-                    className={`font-display tnum mt-1 text-2xl font-bold ${
-                      s.tone === "gold"
-                        ? "text-gold-bright"
-                        : s.tone === "shu"
-                          ? "text-shu-bright"
-                          : s.tone === "moss"
-                            ? "text-moss"
-                            : "text-washi"
-                    }`}
-                  >
-                    {s.value}
-                  </div>
-                  {s.hint && <div className="mt-0.5 text-[11px] text-washi-faint">{s.hint}</div>}
-                </motion.div>
-              ))}
-            </div>
-
-            <div className="mt-7 flex items-center justify-between gap-4">
-              <p className="max-w-sm text-xs leading-relaxed text-washi-faint">
-                این نتیجه از همین اجرا به دست اومده؛ چیزی رو حدس نزدیم.
-              </p>
-              <button onClick={onContinue} className="btn-primary">
-                آزمون بعدی <span aria-hidden>←</span>
-              </button>
-            </div>
+          <div className="grid min-w-0 grid-cols-2 gap-x-4">
+            {stats.slice(0, 4).map((stat, i) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.08 + i * 0.05, duration: 0.35, ease }}
+                className="min-w-0 border-b border-washi/10 py-2.5"
+              >
+                <div className="text-[11px] leading-snug text-washi-faint">{stat.label}</div>
+                <div className={`font-display tnum mt-1 break-words text-lg font-bold sm:text-xl ${
+                  stat.tone === "gold" ? "text-gold-bright" :
+                  stat.tone === "shu" ? "text-shu-bright" :
+                  stat.tone === "moss" ? "text-moss" : "text-washi"
+                }`}>
+                  {stat.value}
+                </div>
+                {stat.hint && <div className="mt-0.5 text-[11px] text-washi-faint">{stat.hint}</div>}
+              </motion.div>
+            ))}
           </div>
+        </div>
+
+        <div className="mt-4 flex justify-start">
+          <button onClick={onContinue} className="btn-primary w-full sm:w-auto">
+            ادامهٔ مسیر <span aria-hidden>←</span>
+          </button>
         </div>
       </div>
     </section>
