@@ -39,10 +39,10 @@ export default function HomePage() {
   const avatar = journey.gender === "male" ? "male" : journey.gender === "female" ? "female" : "neutral";
   const completed = Object.keys(journey.results).length;
 
-  if (!ready) return <main className="min-h-screen bg-ink" aria-busy="true" />;
+  if (!ready) return <main className="h-dvh overflow-hidden bg-ink" aria-busy="true" />;
 
   return (
-    <main className="min-h-screen bg-ink text-washi">
+    <main className="h-dvh overflow-y-auto overscroll-y-contain bg-ink text-washi">
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-50 grain" />
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-40 vignette" />
       <header className="relative z-10 border-b border-white/[0.08] bg-ink/75 px-5 backdrop-blur-xl md:px-10">

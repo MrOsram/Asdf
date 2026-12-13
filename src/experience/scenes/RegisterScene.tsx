@@ -84,8 +84,6 @@ export function RegisterScene() {
       <div className="relative mx-auto grid max-w-6xl gap-10 px-5 py-12 md:px-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]">
         <div>
           <StageHeading
-            kanji="پ"
-            kicker="پایان مسیر · ۰۵"
             title="پروفایلت رو بساز."
             lead="یه اسم برای پروفایلت انتخاب کن. شمارهٔ همراه کاملاً اختیاریه؛ بدون اون هم می‌تونی مسیر رو تموم کنی."
           />

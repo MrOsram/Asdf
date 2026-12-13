@@ -7,21 +7,6 @@ import { STAGE_FLOW, type Stage } from "@/lib/types";
 import { useJourney } from "../JourneyContext";
 import { sfx, setMuted, isMuted, unlockAudio } from "@/lib/sfx";
 
-const CHAPTERS: Record<Stage, { short: string; fa: string }> = {
-  intro: { short: "آغاز", fa: "دروازهٔ شروع" },
-  identity: { short: "هویت", fa: "انتخاب شخصیت" },
-  height: { short: "قد", fa: "اندازهٔ قد" },
-  weight: { short: "وزن", fa: "اندازهٔ وزن" },
-  reaction: { short: "واکنش", fa: "آزمون واکنش" },
-  math: { short: "محاسبه", fa: "آزمون حساب‌وکتاب" },
-  memory: { short: "حافظه", fa: "آزمون حافظه" },
-  focus: { short: "تمرکز", fa: "آزمون تمرکز" },
-  attention: { short: "دقت", fa: "آزمون توجه" },
-  reveal: { short: "نتیجه", fa: "جمع‌بندی مسیر" },
-  register: { short: "پروفایل", fa: "ثبت مشخصات" },
-  sealed: { short: "پایان", fa: "پروفایل تو" },
-};
-
 const TRIAL_STAGES: Stage[] = ["reaction", "math", "memory", "focus", "attention"];
 
 function Petals() {
@@ -34,7 +19,6 @@ function Petals() {
 export function Chrome({ children }: { children: ReactNode }) {
   const { state, stageIndex, progress, go, reset } = useJourney();
   const [muted, setMutedState] = useState(false);
-  const chapter = CHAPTERS[state.stage] ?? CHAPTERS.intro;
   const trialIndex = TRIAL_STAGES.indexOf(state.stage);
 
   useEffect(() => setMutedState(isMuted()), []);
@@ -47,7 +31,7 @@ export function Chrome({ children }: { children: ReactNode }) {
   };
 
   return (
-    <div className="relative min-h-screen bg-ink text-washi">
+    <div className="relative h-dvh overflow-hidden bg-ink text-washi">
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-50 grain" />
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-40 vignette" />
       <Petals />
@@ -83,11 +67,7 @@ export function Chrome({ children }: { children: ReactNode }) {
 
       <header className="fixed right-0 top-0 z-30 flex h-12 w-full items-center justify-between border-b border-white/[0.08] bg-ink/80 px-4 shadow-[0_8px_32px_rgba(0,0,0,.12)] backdrop-blur-xl md:right-16 md:h-[52px] md:w-[calc(100%-4rem)] md:px-7">
         <div className="flex min-w-0 items-center gap-3 md:gap-5">
-          <div className="hidden items-center gap-2.5 sm:flex"><span className="grid h-7 w-7 rotate-45 place-items-center border border-gold/45"><span className="-rotate-45 font-display text-[10px] text-gold">ل</span></span><span className="smallcaps whitespace-nowrap text-[9px] tracking-[0.16em] text-washi/65">لالاموز</span></div>
-          <span className="hidden h-4 w-px bg-washi/15 sm:block" />
-          <span className="font-display text-[11px] tracking-[0.12em] text-shu-bright md:text-xs">{chapter.short}</span>
-          <span className="h-3 w-px bg-washi/20" />
-          <AnimatePresence mode="wait"><motion.span key={chapter.fa} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.28 }} className="smallcaps truncate text-washi-dim">{chapter.fa}</motion.span></AnimatePresence>
+          <div className="flex items-center gap-2.5"><span className="grid h-7 w-7 rotate-45 place-items-center border border-gold/45"><span className="-rotate-45 font-display text-[10px] text-gold">ل</span></span><span className="smallcaps whitespace-nowrap text-[9px] tracking-[0.16em] text-washi/65">لالاموز</span></div>
         </div>
 
         <div className="flex items-center gap-3 md:gap-5">
@@ -97,7 +77,7 @@ export function Chrome({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main className="relative z-10 pt-12 md:pr-16 md:pt-[52px]">{children}</main>
+      <main className="app-viewport relative z-10 h-dvh overflow-x-hidden overflow-y-auto overscroll-y-contain pt-12 md:pr-16 md:pt-[52px]">{children}</main>
     </div>
   );
 }

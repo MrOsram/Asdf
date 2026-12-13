@@ -35,8 +35,6 @@ export function HeightScene() {
   return (
     <section className="min-h-[calc(100svh-3rem)] px-5 py-8 md:min-h-[calc(100svh-52px)] md:px-14 md:py-12">
       <StageHeading
-        kanji="قد"
-        kicker="ساخت پروفایل · ۰۲"
         title="قدت چقدره؟"
         lead="خط‌کش رو جابه‌جا کن و قدت رو تنظیم کن. تصویر شخصیتت بدون پس‌زمینه‌ست و هم‌زمان با عدد قدت تغییر می‌کنه؛ این عدد فقط برای نمایش پروفایله."
       />

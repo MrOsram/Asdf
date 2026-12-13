@@ -7,22 +7,14 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 /* ------------------------------------------------------------- headings -- */
 
 export function StageHeading({
-  kanji,
-  kicker,
   title,
   lead,
 }: {
-  kanji: string;
-  kicker: string;
   title: ReactNode;
   lead?: ReactNode;
 }) {
   return (
     <div className="max-w-3xl">
-      <div className="flex items-baseline gap-4">
-        <span className="font-display text-3xl text-shu md:text-4xl">{kanji}</span>
-        <span className="smallcaps text-gold">{kicker}</span>
-      </div>
       <motion.h1
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}

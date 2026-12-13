@@ -54,8 +54,6 @@ export function IdentityScene() {
   return (
     <section className="min-h-[calc(100vh-3rem)] px-5 py-10 md:min-h-[calc(100vh-52px)] md:px-14 md:py-14">
       <StageHeading
-        kanji="ه"
-        kicker="ساخت پروفایل · ۰۱"
         title="چه کسی قراره این راه رو بره؟"
         lead="این انتخاب فقط ظاهر شخصیتت رو عوض می‌کنه؛ نتیجهٔ آزمون‌ها به انتخابت ربطی نداره."
       />

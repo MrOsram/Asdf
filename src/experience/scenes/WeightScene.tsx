@@ -29,8 +29,6 @@ export function WeightScene() {
   return (
     <section className="min-h-[calc(100svh-3rem)] px-5 py-8 md:min-h-[calc(100svh-52px)] md:px-14 md:py-12">
       <StageHeading
-        kanji="وزن"
-        kicker="ساخت پروفایل · ۰۳"
         title="وزنت چقدره؟"
         lead="عدد رو با خط‌کش تنظیم کن. تصویر شخصیتت بدون پس‌زمینه‌ست؛ این اطلاعات هم فقط توی همین پروفایل می‌مونه و برای قضاوت یا سنجش سلامتی استفاده نمی‌شه."
       />
